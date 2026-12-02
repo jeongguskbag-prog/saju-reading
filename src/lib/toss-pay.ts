@@ -70,6 +70,9 @@ export async function requestTossPayment(order: TossOrder, method: "CARD" | "MOB
   await widgetCheckout(toss, order, common);
 }
 
+/** 카드사 심사가 덜 끝난 동안 결제창에 보여 줄 안내 (모든 카드 승인 후 빈 문자열로 바꾸면 사라짐) — 2026-12-02 국민·삼성 심사중 */
+const CARD_NOTICE = "국민·삼성카드는 카드사 심사 중이에요. 그 카드를 쓰시면 카카오페이·토스페이·네이버페이로 결제해 주세요.";
+
 /** 결제위젯: 화면 위 창에 결제 수단·약관을 그리고, '결제하기'로 결제한다. 닫으면 USER_CANCEL. */
 function widgetCheckout(toss: TossPaymentsInstance, order: TossOrder, common: Record<string, unknown>): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -89,6 +92,7 @@ function widgetCheckout(toss: TossPaymentsInstance, order: TossOrder, common: Re
         <div id="toss-widget-methods"></div>
         <div id="toss-widget-agreement"></div>
         <div style="padding:0 20px">
+          ${CARD_NOTICE ? `<p style="font-size:13px;color:#4e5968;background:#f2f4f6;border-radius:8px;padding:8px 10px;margin:0 0 10px">${escapeHtml(CARD_NOTICE)}</p>` : ""}
           <button type="button" data-pay disabled style="width:100%;padding:15px;border:0;border-radius:10px;background:#3182f6;color:#fff;font-size:17px;font-weight:700;cursor:pointer">
             ${order.amount.toLocaleString("ko-KR")}원 결제하기
           </button>
