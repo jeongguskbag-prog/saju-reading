@@ -1420,3 +1420,7 @@ input[aria-invalid="true"] { border-color: var(--danger); }
 
 /* 감정서 쪽수 안내 */
 .plan-pages { font-weight: 600; color: var(--accent, #2b4a7a); white-space: nowrap; }
+
+/* 한눈에 보기 */
+.glance-card .glance-keys { margin: 0 0 10px; font-size: 17px; font-weight: 700; color: var(--accent, #2b4a7a); }
+@media print { .glance-card { break-inside: avoid; page-break-inside: avoid; } }

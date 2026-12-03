@@ -56,6 +56,38 @@ function coverBirth(chart: SajuChart, t: Messages) {
 }
 
 /** PDF 표지(한 쪽 전체). 쪽빛 고서 표지에 이중 테두리, 天機錄 제목, 의뢰인 명식 카드, 낙관 직인. */
+/** 감정서 첫머리 "한눈에 보기"(한국어만). 만세력 계산값과 발간사의 핵심어만 쓰므로 AI 글을 더 만들지 않는다. */
+function GlanceCard({ chart, intro }: { chart: SajuChart; intro: Intro }) {
+  const a = chart.analysis;
+  const rows = a.reportYears.map((year) => {
+    const ms = a.monthly.filter((m) => m.year === year);
+    const pick = (mark: "좋음" | "주의") => ms.filter((m) => m.mark === mark).map((m) => `${Number(m.startDate.slice(5, 7))}월`);
+    return { year, good: pick("좋음"), care: pick("주의") };
+  });
+  const list = (xs: string[]) => (xs.length ? xs.join(", ") : "뚜렷한 달 없음");
+  return (
+    <section className="card glance-card">
+      <h2>한눈에 보기</h2>
+      <p className="glance-keys">{intro.coverKeywords.slice(0, 3).join(" · ")}</p>
+      <table className="table months">
+        <thead>
+          <tr><th>해</th><th>좋은 흐름의 달</th><th>살펴볼 달</th></tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.year}>
+              <td>{r.year}년</td>
+              <td className="mark 좋음">{list(r.good)}</td>
+              <td className="mark 주의">{list(r.care)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="muted" style={{ margin: "8px 0 0" }}>달은 절기(절입일) 기준이며, 자세한 달별 풀이는 뒤쪽 월별 흐름표에 있습니다.</p>
+    </section>
+  );
+}
+
 export function Cover({
   chart,
   intro,
@@ -228,7 +260,8 @@ function ChapterText({ chapter }: { chapter: Chapter }) {
 
 export default function ReportView({ chart, aiEnabled, parts, onRetry, afterGrade, include = CHAPTER_KEYS, title }: Props) {
   const t = useT();
-  const CHAPTERS = chaptersFor(useLocale());
+  const locale = useLocale();
+  const CHAPTERS = chaptersFor(locale);
   const years = chart.analysis.reportYears;
   const intro = introOf(parts);
   const hz = useHanja();
@@ -271,6 +304,8 @@ export default function ReportView({ chart, aiEnabled, parts, onRetry, afterGrad
           )}
         </section>
       )}
+
+      {aiEnabled && intro && locale === "ko" && <GlanceCard chart={chart} intro={intro} />}
 
       <Toc chart={chart} keys={include} />
 
