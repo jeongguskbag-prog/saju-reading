@@ -129,6 +129,13 @@ export const PRODUCTS: Record<ProductId, Product> = {
   },
 };
 
+/** 감정서 쪽수 안내(한국어 화면). 견본 PDF와 SamplePreview의 '실제 감정서는 보통 N쪽' 문구와 같은 값을 쓴다. */
+export const PAGE_HINT: Partial<Record<ProductId, string>> = {
+  full: "A4 책자 약 18~22쪽",
+  core: "A4 책자 약 12~15쪽",
+  naming: "A4 책자 약 11~15쪽",
+};
+
 /** 화면에 보여 줄 순서(사주 감정서 줄) */
 export const PRODUCT_ORDER: CoreProductId[] = ["core", "full", "naming"];
 /** 추가 상품 줄 */

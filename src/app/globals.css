@@ -1417,3 +1417,6 @@ input[aria-invalid="true"] { border-color: var(--danger); }
 .topic-banner .topic-title { font-family: var(--display); font-size: 24px; margin: 0 0 8px; color: var(--text); }
 .topic-banner .topic-lead { margin: 0 0 16px; color: var(--text-2); word-break: keep-all; }
 .topic-banner .topic-note { margin: 10px 0 0; font-size: 13px; color: var(--text-3); }
+
+/* 감정서 쪽수 안내 */
+.plan-pages { font-weight: 600; color: var(--accent, #2b4a7a); white-space: nowrap; }

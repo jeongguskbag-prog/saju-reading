@@ -5,7 +5,7 @@ import TasteBanner from "./TasteBanner";
 import TrackVisit from "./TrackVisit";
 import { releaseMinutes, waitLabel } from "@/lib/release";
 import ConsultIntro from "./ConsultIntro";
-import { BRAND, PRODUCT_ORDER, PRODUCTS, withProductYears, won } from "@/lib/product";
+import { BRAND, PAGE_HINT, PRODUCT_ORDER, PRODUCTS, withProductYears, won } from "@/lib/product";
 import { CHAPTER_KEYS, withYears } from "@/lib/report-shared";
 import { chaptersFor } from "@/lib/report-shared";
 import { gradeTiers } from "@/lib/saju/grade";
@@ -202,7 +202,7 @@ export default function Landing({ form, checkoutOpen = false, site = "ko", revie
                 {/* 해외 화면은 현지 화폐 가격이 정해질 때까지 가격을 적지 않는다 */}
                 {sales && <p className="lp-price">{won(p.price)}</p>}
                 {site === "ko" && available && <p className="lp-wait">⏳ 결제 후 약 {waitLabel(releaseMinutes(id))} 뒤 발송 · 명식 미리보기는 바로</p>}
-                <p className="lp-plan-sum">{withProductYears(text.summary, years)}</p>
+                <p className="lp-plan-sum">{withProductYears(text.summary, years)}{site === "ko" && PAGE_HINT[id] && <b className="plan-pages"> · {PAGE_HINT[id]}</b>}</p>
                 {available ? (
                   <p className="lp-plan-parts">
                     {p.id === "naming" ? L.partsNaming : `${p.parts.length - 1 === 5 ? L.partsAll : L.partsCore} · ${L.partsExtra}`}

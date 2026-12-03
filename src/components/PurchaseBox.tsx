@@ -14,7 +14,7 @@ import { isExtraKind } from "@/lib/extras/kinds";
 import { newyearChoices } from "@/lib/extras/requests";
 import IchingFields, { emptyIchingForm, toIchingRequest, type IchingForm } from "./extras/IchingFields";
 import TaekilFields, { emptyTaekilForm, toTaekilRequest, type TaekilForm } from "./extras/TaekilFields";
-import { DEFAULT_PRODUCT, PRODUCTS, REPORT_VALID_DAYS, sellableProducts, withProductYears, won, type ProductId } from "@/lib/product";
+import { DEFAULT_PRODUCT, PAGE_HINT, PRODUCTS, REPORT_VALID_DAYS, sellableProducts, withProductYears, won, type ProductId } from "@/lib/product";
 import OpeningSoon from "./OpeningSoon";
 import { requestTossPayment } from "@/lib/toss-pay";
 
@@ -264,7 +264,7 @@ export default function PurchaseBox({
                 <input type="radio" name="product" value={p.id} checked={productId === p.id} onChange={() => setProductId(p.id)} />
                 <span className="plan-name">{p.name}</span>
                 <span className="plan-price">{won(p.price)}</span>
-                <span className="plan-sum">{withProductYears(p.summary, years)}</span>
+                <span className="plan-sum">{withProductYears(p.summary, years)}{PAGE_HINT[p.id] && <b className="plan-pages"> · {PAGE_HINT[p.id]}</b>}</span>
                 {waitLine(p.id)}
               </label>
             ))}
@@ -276,7 +276,7 @@ export default function PurchaseBox({
                     <input type="radio" name="product" value={p.id} checked={productId === p.id} onChange={() => setProductId(p.id)} />
                     <span className="plan-name">{p.name}</span>
                     <span className="plan-price">{won(p.price)}</span>
-                    <span className="plan-sum">{withProductYears(p.summary, years)}</span>
+                    <span className="plan-sum">{withProductYears(p.summary, years)}{PAGE_HINT[p.id] && <b className="plan-pages"> · {PAGE_HINT[p.id]}</b>}</span>
                     {waitLine(p.id)}
                   </label>
                 ))}
