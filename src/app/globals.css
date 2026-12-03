@@ -1424,3 +1424,9 @@ input[aria-invalid="true"] { border-color: var(--danger); }
 /* 한눈에 보기 */
 .glance-card .glance-keys { margin: 0 0 10px; font-size: 17px; font-weight: 700; color: var(--accent, #2b4a7a); }
 @media print { .glance-card { break-inside: avoid; page-break-inside: avoid; } }
+
+/* 가장 궁금한 것 */
+.segmented.wrap { flex-wrap: wrap; }
+.segmented.wrap button { flex: 1 1 auto; border-left: 0; border-top: 0; box-shadow: 0 0 0 0.5px var(--border); }
+.glance-concern, .preface-concern { margin: 0 0 10px; font-size: 14px; color: var(--text-2); }
+.glance-concern b, .preface-concern b { color: var(--accent, #2b4a7a); }

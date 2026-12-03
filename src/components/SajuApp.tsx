@@ -1,5 +1,6 @@
 "use client";
 
+import { CONCERNS, CONCERN_LABEL, type Concern } from "@/lib/concern";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { BirthInput, SajuChart } from "@/lib/saju/calc";
 import { CHAPTER_KEYS, PART_KEYS, type ChapterKey, type PartKey, type PartResult } from "@/lib/report-shared";
@@ -103,6 +104,7 @@ export default function SajuApp({ aiEnabled, checkout, regions = ["KR"], product
   const [dayBoundary, setDayBoundary] = useState<"at23" | "at0">(initial?.options?.dayBoundary ?? "at23");
   // 결혼·자녀(선택, 한국어 화면). 애정·가족 풀이를 상황에 맞추는 데만 쓴다. 같은 버튼을 다시 누르면 선택이 풀린다.
   const [marital, setMarital] = useState<"" | "married" | "dating" | "single">(initial?.life?.marital ?? "");
+  const [concern, setConcern] = useState<"" | Concern>(initial?.concern ?? "");
   const [children, setChildren] = useState<"" | "yes" | "no">(initial?.life?.children === undefined ? "" : initial.life.children ? "yes" : "no");
   const formRef = useRef<HTMLFormElement>(null);
   useEffect(() => {
@@ -197,6 +199,7 @@ export default function SajuApp({ aiEnabled, checkout, regions = ["KR"], product
       // 한국어 웹은 예전과 같은 요청 모양을 유지한다.
       ...(locale === "ko" ? {} : { locale }),
       ...(region === "KR" ? {} : { region }),
+      ...(locale === "ko" && concern ? { concern } : {}),
       ...(locale === "ko" && (marital || children)
         ? { life: { ...(marital ? { marital } : {}), ...(children ? { children: children === "yes" } : {}) } }
         : {}),
@@ -328,6 +331,18 @@ export default function SajuApp({ aiEnabled, checkout, regions = ["KR"], product
             </label>
           </div>
         </div>
+
+        {locale === "ko" && (
+          <div className="field concern-fields">
+            <span className="label">가장 궁금한 것 <span className="muted">(선택)</span></span>
+            <div className="segmented wrap" role="group" aria-label="가장 궁금한 것">
+              {CONCERNS.map((v) => (
+                <button key={v} type="button" aria-pressed={concern === v} onClick={() => setConcern(concern === v ? "" : v)}>{CONCERN_LABEL[v]}</button>
+              ))}
+            </div>
+            <p className="muted">고르시면 유료 감정서 첫머리에서 이 주제의 결론부터 말씀드립니다. 명식 계산에는 쓰지 않습니다.</p>
+          </div>
+        )}
 
         {locale === "ko" && (
           <div className="field life-fields">

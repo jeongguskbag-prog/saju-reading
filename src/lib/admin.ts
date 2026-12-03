@@ -1,3 +1,4 @@
+import { CONCERN_LABEL } from "./concern";
 // 관리 화면(주문 내역) 로그인과 주문 표(서버 전용). ADMIN_PASSWORD가 있어야 열린다.
 import { extraRequestSummary } from "./extras/summary";
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
@@ -91,6 +92,7 @@ export const ORDER_COLUMNS = [
   "진태양시 보정",
   "결혼",
   "자녀",
+  "가장 궁금한 것",
   "작명 신청",
   "추가 신청",
   "이메일",
@@ -125,6 +127,7 @@ export function orderRow(o: Order, origin: string): OrderRow {
     "출생 지역": REGION_LABEL[i.region ?? "KR"] ?? String(i.region ?? "KR"),
     "진태양시 보정": i.options?.solarTimeCorrection === false ? "안 함" : "함",
     결혼: i.life?.marital ? { married: "기혼", dating: "연애", single: "싱글" }[i.life.marital] : "",
+    "가장 궁금한 것": i.concern ? CONCERN_LABEL[i.concern] : "",
     자녀: i.life?.children === undefined ? "" : i.life.children ? "있음" : "없음",
     "작명 신청": n
       ? [

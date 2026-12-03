@@ -1,3 +1,4 @@
+import { CONCERN_LABEL } from "./concern";
 import { timingSafeEqual } from "node:crypto";
 import Anthropic from "@anthropic-ai/sdk";
 import { TEN_GOD_MODERN } from "./saju/analysis";
@@ -27,6 +28,7 @@ const SYSTEM_PROMPT = `당신은 정통 명리학에 밝고, 그 개념을 현�
 - 공포심을 주는 표현(흉살 때문에 망한다, 단명, 큰 사고, 이혼수 단정 등)을 쓰지 않습니다. 약점은 반드시 구체적인 행동 개운법(Action Plan)과 함께 제시합니다.
 - 건강은 오행 균형에 따른 생활 습관 제안까지만 쓰고, 특정 질병을 예언하거나 진단하지 않습니다. 투자 종목·시점 같은 구체적 금융 조언은 하지 않습니다.
 - 의뢰인의 구체적인 경험이나 사건을 지어내지 않습니다.
+- [명식 JSON]에 '가장궁금한것'이 있으면 의뢰인이 가장 알고 싶어 하는 주제입니다. 발간사 첫 문단에서 "가장 궁금해하신 ○○에 대해 먼저 말씀드리면"처럼 그 주제의 결론(명식에서 읽히는 큰 흐름과 이번 두 해의 시기감, 지금 할 일 한두 가지)을 먼저 쓰고, 해당 본문 파트에서는 그 주제를 더 자세히 짚되 파트 밖 내용은 쓰지 않습니다. 사건을 단정하지 않고 위 모든 금지 원칙(공포 표현·투자 종목·질병 진단 금지)을 그대로 지킵니다.
 - [명식 JSON]에 '생활상황'(결혼·연애 여부, 자녀 여부)이 있으면 애정·인연과 관계, 생활 조언을 그 상황에 맞춥니다(기혼이면 부부 관계와 가정, 자녀가 있으면 자녀와의 관계, 싱글이면 새 인연). 그 밖의 사정은 짐작해 단정하지 않습니다. 없으면 상황을 가정하지 말고 두루 씁니다.
 - 각 파트의 다른 파트와 내용이 겹치지 않도록, 지시된 소제목의 범위 안에서만 씁니다.`;
 
@@ -101,7 +103,13 @@ export function chartForPrompt(chart: SajuChart) {
     사주유형: `${tierOf(chart, "ko").type} — ${tierOf(chart, "ko").name} (${chart.grade.topPercent <= 15 ? `상위 ${chart.grade.topPercent}%, ` : ""}점수 ${chart.grade.score}/100) · 대운 전성기 ${chart.grade.peak ? `${chart.grade.peak.startAge}~${chart.grade.peak.endAge}세` : "-"} · 귀인 ${chart.grade.nobles.filter((n) => n.has).map((n) => n.name).join(", ") || "없음"}`,
     개운요소: { 오행: ELEMENT_KO[a.lucky.element], 색상: a.lucky.colors, 숫자: a.lucky.numbers, 방위: a.lucky.direction, 습관: a.lucky.habits },
     ...lifeForPrompt(chart.input.life),
+    ...concernForPrompt(chart.input.concern),
   };
+}
+
+/** 손님이 고른 "가장 궁금한 것"(선택). 없으면 키를 넣지 않는다. */
+export function concernForPrompt(concern: SajuChart["input"]["concern"]): { 가장궁금한것?: string } {
+  return concern ? { 가장궁금한것: CONCERN_LABEL[concern] } : {};
 }
 
 /** 손님이 알려 준 결혼·자녀 상황(선택). 없으면 키를 넣지 않는다. */
@@ -275,7 +283,7 @@ function partInstruction(part: PartKey, years: [number, number]): string {
     return `감정서 첫머리를 작성합니다.
 - coverKeywords: 표지에 들어갈 이 사람의 핵심 키워드 3개(예: "따뜻한 리더", "깊은 직관").
 - summary: 명식 전체 요약 한두 문장.
-- preface: 의뢰인에게 건네는 발간사 3~4개 문단(총 600~900자). 이 감정서를 어떻게 읽고 활용하면 좋은지, 명식의 큰 인상을 담되 본문 파트의 세부 내용은 미리 쓰지 않습니다.`;
+- preface: 의뢰인에게 건네는 발간사 3~4개 문단(총 600~900자). [명식 JSON]에 '가장궁금한것'이 있으면 첫 문단은 그 주제의 결론부터 씁니다. 이 감정서를 어떻게 읽고 활용하면 좋은지, 명식의 큰 인상을 담되 본문 파트의 세부 내용은 미리 쓰지 않습니다.`;
   }
   const meta = chaptersFor("ko")[part];
   const headings = meta.sections.map((s, i) => `${i + 1}. ${withYears(s, years)}`).join("\n");

@@ -20,6 +20,7 @@ export const birthInputSchema = z.object({
       children: z.boolean().optional(),
     })
     .optional(),
+  concern: z.enum(["money", "love", "career", "family", "year"]).optional(),
   options: z
     .object({
       solarTimeCorrection: z.boolean().optional(),

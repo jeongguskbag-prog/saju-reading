@@ -1,4 +1,5 @@
 import { lifeLabel } from "@/lib/life";
+import { CONCERN_LABEL } from "@/lib/concern";
 import type { ReactNode } from "react";
 import type { SajuChart } from "@/lib/saju/calc";
 import { chaptersFor, CHAPTER_KEYS, withYears, type Chapter, type ChapterKey, type Intro, type PartKey, type ReportPartKey, type PartResult } from "@/lib/report-shared";
@@ -68,6 +69,7 @@ function GlanceCard({ chart, intro }: { chart: SajuChart; intro: Intro }) {
   return (
     <section className="card glance-card">
       <h2>한눈에 보기</h2>
+      {chart.input.concern && <p className="glance-concern">가장 궁금하신 것 · <b>{CONCERN_LABEL[chart.input.concern]}</b></p>}
       <p className="glance-keys">{intro.coverKeywords.slice(0, 3).join(" · ")}</p>
       <table className="table months">
         <thead>
@@ -292,6 +294,7 @@ export default function ReportView({ chart, aiEnabled, parts, onRetry, afterGrad
       {aiEnabled && (
         <section className="card preface">
           <h2>{t.preface}</h2>
+          {locale === "ko" && chart.input.concern && <p className="preface-concern">가장 궁금하신 것 · <b>{CONCERN_LABEL[chart.input.concern]}</b></p>}
           {intro ? (
             <>
               <p className="summary">{hz(intro.summary)}</p>

@@ -43,6 +43,8 @@ export interface BirthInput {
     marital?: "married" | "dating" | "single";
     children?: boolean;
   };
+  /** 손님이 결제 전에 고른 "가장 궁금한 것"(선택). 감정서 발간사에서 이 주제의 결론부터 말한다. 명식 계산에는 쓰지 않는다. */
+  concern?: "money" | "love" | "career" | "family" | "year";
   options?: {
     /** 출생지 경도로 진태양시(평균태양시) 보정. 기본 true */
     solarTimeCorrection?: boolean;
