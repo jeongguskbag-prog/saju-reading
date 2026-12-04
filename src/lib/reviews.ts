@@ -84,13 +84,24 @@ export async function submitReview(token: string, ratingRaw: unknown, textRaw: u
   return review;
 }
 
+/** 감정서 토큰으로 자기 후기를 지운다. 없으면 false. */
+export async function deleteReview(token: string, now = new Date()): Promise<boolean> {
+  const report = await getReport(token, now);
+  if (!report) throw new ReviewError("감정서를 찾을 수 없습니다.", 404);
+  const store = requireStore();
+  const before = await store.get<Review>(reviewKey(report.order.id));
+  if (!before) return false;
+  await store.del(reviewKey(report.order.id));
+  return true;
+}
+
 /** 최신 후기들. 기본은 숨긴 것을 뺀다. 저장소가 없으면 빈 목록. */
 export async function listReviews({ limit = 12, includeHidden = false } = {}): Promise<Review[]> {
   const store = getStore();
   if (!store) return [];
   try {
     const ids = await store.listRange(REVIEW_INDEX, 0, Math.max(limit * 3, 60) - 1);
-    const all = await Promise.all(ids.map((id) => store.get<Review>(reviewKey(id))));
+    const all = await Promise.all([...new Set(ids)].map((id) => store.get<Review>(reviewKey(id))));
     return all.filter((r): r is Review => Boolean(r) && (includeHidden || !r!.hidden)).slice(0, limit);
   } catch (error) {
     console.error("후기 목록을 읽지 못했습니다", error);

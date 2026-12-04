@@ -1,5 +1,5 @@
 import { clientIp } from "@/lib/rate-limit";
-import { ReviewError, submitReview } from "@/lib/reviews";
+import { ReviewError, deleteReview, submitReview } from "@/lib/reviews";
 import { getStore } from "@/lib/store";
 import { getOrder } from "@/lib/orders";
 import { grantReviewBonus } from "@/lib/member";
@@ -24,5 +24,18 @@ export async function POST(request: Request) {
     if (error instanceof ReviewError) return Response.json({ error: error.message }, { status: error.status });
     console.error(error);
     return Response.json({ error: "후기를 저장하지 못했습니다." }, { status: 500 });
+  }
+}
+
+/** 후기 지우기: { token } — 자기 감정서 주소를 아는 사람만 */
+export async function DELETE(request: Request) {
+  const body = (await request.json().catch(() => null)) as { token?: unknown } | null;
+  try {
+    const ok = await deleteReview(String(body?.token ?? ""));
+    return ok ? Response.json({ ok: true }) : Response.json({ error: "지울 후기가 없습니다." }, { status: 404 });
+  } catch (error) {
+    if (error instanceof ReviewError) return Response.json({ error: error.message }, { status: error.status });
+    console.error(error);
+    return Response.json({ error: "후기를 지우지 못했습니다." }, { status: 500 });
   }
 }

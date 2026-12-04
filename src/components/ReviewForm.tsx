@@ -43,6 +43,25 @@ export default function ReviewForm({ token, initial }: { token: string; initial:
     }
   }
 
+  async function onDelete() {
+    if (!window.confirm("후기를 지울까요? 첫 화면에서도 바로 사라집니다.")) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/reviews", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token }) });
+      const data = (await res.json().catch(() => ({}))) as { error?: string };
+      if (!res.ok) throw new Error(data.error ?? "후기를 지우지 못했습니다.");
+      setSaved(null);
+      setRating(0);
+      setText("");
+      setEditing(true);
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
   const shown = hover || rating;
   return (
     <section id="review" className="card review-form no-print">
@@ -58,7 +77,9 @@ export default function ReviewForm({ token, initial }: { token: string; initial:
             {saved.name} 님의 후기가 {saved.hidden ? "접수되었습니다." : "첫 화면 '의뢰인 후기'에 실렸습니다."} 소중한 후기 감사합니다.
             {bonus > 0 && ` 감사의 뜻으로 AI 상담 무료 질문 ${bonus}회를 넣어 드렸습니다.`}
           </p>
-          <button type="button" className="btn-link" onClick={() => setEditing(true)}>후기 고치기</button>
+          <button type="button" className="btn-link" onClick={() => setEditing(true)}>후기 고치기</button>{" "}
+          <button type="button" className="btn-link" disabled={busy} onClick={onDelete}>후기 지우기</button>
+          {error && <p className="error" role="alert">{error}</p>}
         </>
       ) : (
         <form onSubmit={onSubmit} className="form-grid">
