@@ -1470,9 +1470,13 @@ input[aria-invalid="true"] { border-color: var(--danger); }
   .naming-part .card td, .naming-part .card th { padding-top: 4px; padding-bottom: 4px; }
 }
 
-/* 어르신도 읽기 편하게 PDF·인쇄 글씨를 크게(전체 1.4배). 표지는 원래 크기 그대로 한 쪽을 채운다. */
+/* 어르신도 읽기 편하게 PDF·인쇄 글씨를 크게(전체 2배). 표지는 원래 크기 그대로 한 쪽을 채운다. */
 @media print {
-  #app-root, #root { zoom: 1.4; }
-  .cover { zoom: 0.7142857; }
+  #app-root, #root { zoom: 2; }
+  .cover { zoom: 0.5; }
   .preface, .card.grade, .toc { break-after: auto; }
+  /* 글씨가 커서 카드가 한 쪽 남은 자리에 안 들어가면 통째로 넘기지 않고 이어서 흐르게 한다(빈 쪽 방지) */
+  .card { break-inside: auto; page-break-inside: auto; }
+  tr, .bar-row, .pillars, .month-block, .year-scores, .action-plan, .daeun .item { break-inside: avoid; }
+  .card h2, .card h3 { break-after: avoid; }
 }
