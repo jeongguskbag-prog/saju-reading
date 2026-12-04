@@ -28,7 +28,12 @@ export default function GradeCard({ chart }: { chart: SajuChart }) {
       <div className="grade-hero">
         <Seal level={g.tier.level} size="lg" animate label={tier.type} />
         <div className="grade-text">
-          <b>{tier.type}</b>
+          <b>
+            {tier.type.split("(")[0]}
+            {tier.type.includes("(") && (
+              <span className="grade-hanja">({tier.type.split("(").slice(1).join("(")}</span>
+            )}
+          </b>
           <p className="grade-name">{tier.name}</p>
           <p>{tier.desc}</p>
           <p className="grade-top">

@@ -413,6 +413,8 @@ details.advanced[open] summary { margin-bottom: 10px; }
 .grade-hero { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; margin-bottom: 16px; }
 .grade-text b { font-family: var(--display); font-weight: 400; font-size: 22px; }
 .grade-text p { margin: 2px 0 0; font-size: 14px; color: var(--text-2); }
+.grade-text b { display: block; }
+.grade-text .grade-hanja { display: block; white-space: nowrap; font-size: 0.8em; color: var(--text-2); margin-top: 2px; }
 .grade-text .grade-top { margin-top: 6px; color: var(--text); }
 .grade-text .grade-name { margin-top: 4px; font-weight: 600; color: var(--text); }
 .grade-top strong { color: var(--accent); font-size: 17px; }
