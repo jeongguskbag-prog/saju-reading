@@ -75,8 +75,8 @@ export async function requestTossPayment(order: TossOrder, method: "CARD" | "TRA
   await widgetCheckout(toss, order, common);
 }
 
-/** 카드사 심사가 덜 끝난 동안 결제창에 보여 줄 안내 (모든 카드 승인 후 빈 문자열로 바꾸면 사라짐) — 2026-12-02 국민·삼성 심사중 */
-const CARD_NOTICE = "국민·삼성카드는 카드사 심사 중이에요. 그 카드를 쓰시면 카카오페이·토스페이·네이버페이로 결제해 주세요.";
+/** 카드사 심사가 덜 끝난 동안 결제창에 보여 줄 안내 (모든 카드 승인 후 빈 문자열로 바꾸면 사라짐) — 2026-12-05 국민 승인됨, 삼성 확인 전 */
+const CARD_NOTICE = "삼성카드는 아직 결제가 되는지 확인 중이에요. 삼성카드를 쓰시면 다른 카드나 카카오페이·토스페이·네이버페이로 결제해 주세요.";
 
 /** 결제위젯: 화면 위 창에 결제 수단·약관을 그리고, '결제하기'로 결제한다. 닫으면 USER_CANCEL. */
 function widgetCheckout(toss: TossPaymentsInstance, order: TossOrder, common: Record<string, unknown>): Promise<void> {
