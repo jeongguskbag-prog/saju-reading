@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { SajuChart } from "@/lib/saju/calc";
 import type { ChapterKey, ReportPartKey as PartKey, PartResult } from "@/lib/report-shared";
 import ReportView, { BackCover, type PartStates } from "./ReportView";
+import TextSize from "./TextSize";
 import NamingReport from "./NamingReport";
 import ExtraReport from "./extras/ExtraReport";
 import { isExtraKind } from "@/lib/extras/kinds";
@@ -381,6 +382,7 @@ export default function ReportClient({ token, partKeys, productName, productId, 
   const coverKeywords = introResult && "intro" in introResult ? introResult.intro.coverKeywords : [];
   return (
     <div id="result">
+      {!busy && doneCount === partKeys.length && <TextSize targetId="result" />}
       {!extraKind && !partKeys.includes("naming") && <ReportSummaryCard chart={chart} keywords={coverKeywords} />}
       {extraKind ? (
         <ExtraReport kind={extraKind} chart={chart} parts={parts} onRetry={() => load(extraKind)} notice={notice} title={productName} />

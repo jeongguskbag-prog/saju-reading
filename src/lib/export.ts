@@ -78,12 +78,36 @@ export function buildResultHtml(result: HTMLElement, title: string, lang = "ko")
 ${css}
 .print-only { display: block !important; }
 .no-print { display: none !important; }
+.tsz { position: fixed; right: 12px; bottom: 12px; z-index: 50; display: flex; gap: 4px; padding: 6px; border-radius: 999px; background: rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.25); font-family: inherit; }
+.tsz button { border: 1px solid #c9c2b2; background: #fff; color: #222; border-radius: 999px; padding: 6px 12px; font-size: 15px; font-weight: 700; cursor: pointer; }
+.tsz button.on { background: #b0262c; border-color: #b0262c; color: #fff; }
+.zoomed .donut-wrap { grid-template-columns: 1fr !important; justify-items: center; gap: 12px; }
+.zoomed .legend { width: 100%; }
+@media print { .tsz { display: none !important; } }
 </style>
 </head>
 <body>
 <main class="container${lang === "zh-Hant" ? " zh" : lang === "zh-Hans" ? " zh-hans" : lang === "en" ? " en" : ""}">
 ${clone.outerHTML}
 </main>
+<div class="tsz" role="group" aria-label="글씨 크기">
+<button type="button" data-z="1">보통</button><button type="button" data-z="1.3">크게</button><button type="button" data-z="1.6">아주 크게</button>
+</div>
+<script>
+(function(){
+  var key="chungirok-zoom", z="1.3";
+  try { z = localStorage.getItem(key) || z; } catch(e) {}
+  function apply(v){
+    var m = document.querySelector("main"); m.style.zoom = v; m.className = m.className.replace(/ ?zoomed/g, "") + (v !== "1" ? " zoomed" : "");
+    var bs = document.querySelectorAll(".tsz button");
+    for (var i=0;i<bs.length;i++) bs[i].className = bs[i].getAttribute("data-z")===v ? "on" : "";
+    try { localStorage.setItem(key, v); } catch(e) {}
+  }
+  var bs = document.querySelectorAll(".tsz button");
+  for (var i=0;i<bs.length;i++) bs[i].addEventListener("click", function(){ apply(this.getAttribute("data-z")); });
+  apply(z);
+})();
+</script>
 </body>
 </html>
 `;

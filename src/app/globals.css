@@ -1579,3 +1579,12 @@ input[aria-invalid="true"] { border-color: var(--danger); }
   .backcover-site { margin: 22px 0 0; font-size: 14px; letter-spacing: 0.35em; color: #d9cfb4; }
   .backcover-small { margin: 14px 0 0; font-size: 11px; line-height: 1.8; letter-spacing: 0.05em; color: #8f8a7c; }
 }
+
+/* 글씨 크기 버튼 */
+.textsize { position: sticky; top: 8px; z-index: 20; display: flex; align-items: center; gap: 6px; justify-content: flex-end; margin: 0 0 10px; padding: 6px 8px; border-radius: 999px; background: rgba(255,255,255,.92); box-shadow: 0 1px 6px rgba(0,0,0,.15); width: fit-content; margin-left: auto; }
+.textsize span { font-size: 13px; color: var(--text-2); margin-right: 2px; }
+.textsize button { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 5px 12px; font-size: 14px; font-weight: 700; cursor: pointer; }
+.textsize button.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink, #fff); }
+@media print { #result { zoom: 1 !important; } }
+.zoomed .donut-wrap { grid-template-columns: 1fr !important; justify-items: center; gap: 12px; }
+.zoomed .legend { width: 100%; }
