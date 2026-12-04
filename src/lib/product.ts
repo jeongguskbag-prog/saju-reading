@@ -100,7 +100,7 @@ export const PRODUCTS: Record<ProductId, Product> = {
     name: "천기록 한 장 운세",
     price: 990,
     parts: ["glance"],
-    summary: "다음 해(연초까지는 올해) 세운을 내 명식에 겹쳐 한 해의 흐름, 연애·재물·일 한 줄씩, 좋은 달과 살필 달을 한 장으로",
+    summary: "다음 해(연초까지는 올해) 세운을 내 명식에 겹쳐 한 해의 흐름, 연애·재물·일 한 줄씩, 좋은 달과 살필 달을 핵심만 정리",
     available: true,
   },
   money: {
@@ -134,6 +134,7 @@ export const PAGE_HINT: Partial<Record<ProductId, string>> = {
   full: "A4 책자 약 18~22쪽",
   core: "A4 책자 약 12~15쪽",
   naming: "A4 책자 약 11~15쪽",
+  glance: "A4 약 6쪽",
 };
 
 /** 화면에 보여 줄 순서(사주 감정서 줄) */
