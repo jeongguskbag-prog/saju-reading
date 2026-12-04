@@ -10,6 +10,7 @@ import AdminReviewToggle from "@/components/AdminReviewToggle";
 import { originFrom } from "@/lib/site";
 import AdminResend from "@/components/AdminResend";
 import AdminCancel from "@/components/AdminCancel";
+import { AdminTestOrderBulk, AdminTestOrderButton } from "@/components/AdminTestOrder";
 import { FUNNEL_LABEL, FUNNEL_STEPS, funnelDays } from "@/lib/funnel";
 import AdminCsvButton from "@/components/AdminCsvButton";
 import AdminCoupons from "@/components/AdminCoupons";
@@ -56,6 +57,7 @@ export default async function AdminPage() {
   }
   const origin = originFrom(await headers());
   const orders = await listPaidOrders(200);
+  const testOrders = await listPaidOrders(500, 0, { testOnly: true }).catch(() => []);
   const rows = orders.map((o) => orderRow(o, origin));
   const total = orders.filter((o) => o.status === "paid").reduce((s, o) => s + o.amount, 0);
   const reviews = await listReviews({ limit: 100, includeHidden: true });
@@ -249,6 +251,7 @@ export default async function AdminPage() {
                   </td>
                   <td>
                     {!d.cancelled && d.kind !== "gift" && <AdminResend orderId={d.orderId} name={d.name} held={!d.released} />}
+                    <AdminTestOrderButton orderId={d.orderId} test={false} />
                     {!d.cancelled && d.kind !== "giftReport" && !(d.kind === "gift" && d.redeemed) && (
                       <AdminCancel orderId={d.orderId} name={d.name} released={d.kind === "gift" ? false : d.released} />
                     )}
@@ -268,7 +271,7 @@ export default async function AdminPage() {
         <div className="admin-table-wrap">
           <table className="table admin-table">
             <thead>
-              <tr>{ORDER_COLUMNS.map((c) => <th key={c}>{c}</th>)}</tr>
+              <tr>{ORDER_COLUMNS.map((c) => <th key={c}>{c}</th>)}<th>시험 주문</th></tr>
             </thead>
             <tbody>
               {rows.map((r) => (
@@ -276,11 +279,41 @@ export default async function AdminPage() {
                   {ORDER_COLUMNS.map((c) => (
                     <td key={c}>{c === "감정서 주소" && r[c] ? <a href={r[c]} target="_blank" rel="noopener">열기</a> : r[c]}</td>
                   ))}
+                  <td><AdminTestOrderButton orderId={r.주문번호} test={false} /></td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
+      </section>
+      <section className="card admin-orders">
+        <h2>시험 주문 ({testOrders.length}건 숨김)</h2>
+        <p className="muted">시험 주문으로 숨긴 주문은 위 목록·건수·금액·엑셀에서 빠집니다. 주문과 감정서 자체는 그대로 남아 있습니다.</p>
+        <AdminTestOrderBulk />
+        {testOrders.length > 0 && (
+          <details>
+            <summary>숨긴 시험 주문 보기</summary>
+            <div className="admin-table-wrap">
+              <table className="table admin-table">
+                <thead>
+                  <tr><th>결제일시</th><th>주문번호</th><th>성함</th><th>상품</th><th>금액</th><th></th></tr>
+                </thead>
+                <tbody>
+                  {testOrders.map((o) => (
+                    <tr key={o.id}>
+                      <td>{kstTime(o.paidAt)}</td>
+                      <td>{o.id}</td>
+                      <td>{o.input.name}</td>
+                      <td>{o.orderName}</td>
+                      <td>{o.amount.toLocaleString("ko-KR")}원</td>
+                      <td><AdminTestOrderButton orderId={o.id} test /></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
+        )}
       </section>
       <section className="card admin-orders">
         <h2>의뢰인 후기 ({reviews.length}건)</h2>

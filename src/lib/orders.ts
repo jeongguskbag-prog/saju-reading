@@ -71,6 +71,8 @@ export interface Order {
   giftOrderId?: string;
   /** 쓴 할인 쿠폰(amount는 할인 뒤 금액) */
   coupon?: CouponApplied;
+  /** 시험 주문 표시(관리자가 붙인다). 관리 화면 목록·건수·금액·CSV에서 빠진다. 감정서와 손님 화면에는 영향이 없다. */
+  testOrder?: boolean;
 }
 
 export class OrderError extends Error {
@@ -91,12 +93,43 @@ const lockKey = (token: string, part: PartKey) => `lock:${token}:${part}`;
 /** 결제한 주문번호 목록(최근 것이 앞) */
 export const PAID_INDEX = "orders:paid";
 
-/** 최근 결제한 주문들 */
-export async function listPaidOrders(limit = 200, offset = 0): Promise<Order[]> {
+/** 최근 결제한 주문들. 시험 주문 표시가 붙은 주문은 기본으로 뺀다(opts.testOnly면 시험 주문만). */
+export async function listPaidOrders(limit = 200, offset = 0, opts: { testOnly?: boolean } = {}): Promise<Order[]> {
   const store = requireStore();
-  const ids = await store.listRange(PAID_INDEX, offset, offset + limit - 1);
-  const orders = await Promise.all(ids.map((id) => getOrder(id)));
-  return orders.filter((o): o is Order => Boolean(o));
+  // 시험 주문이 빠지는 만큼 모자라지 않게, 넉넉히 읽어 거른 뒤 limit만큼 자른다.
+  const ids = await store.listRange(PAID_INDEX, offset, offset + limit * 2 + 49);
+  const orders = (await Promise.all(ids.map((id) => getOrder(id)))).filter((o): o is Order => Boolean(o));
+  return orders.filter((o) => Boolean(o.testOrder) === Boolean(opts.testOnly)).slice(0, limit);
+}
+
+/** 시험 주문 쿠폰 코드: 이 쿠폰으로 낸 주문은 한꺼번에 시험 주문으로 표시할 수 있다. */
+export const TEST_COUPON_CODE = "TEST1204";
+
+/** 주문 하나를 시험 주문으로 표시하거나 되돌린다. */
+export async function setTestOrder(orderId: string, flag: boolean): Promise<boolean> {
+  const order = await getOrder(orderId);
+  if (!order) return false;
+  const next: Order = { ...order };
+  if (flag) next.testOrder = true;
+  else delete next.testOrder;
+  await requireStore().set(orderKey(order.id), next);
+  return true;
+}
+
+/** 시험 쿠폰으로 낸 주문·심사용 시험 결제를 한꺼번에 시험 주문으로 표시한다. 새로 표시한 건수를 돌려준다. */
+export async function markTestOrdersInBulk(scan = 2000): Promise<number> {
+  const store = requireStore();
+  const ids = await store.listRange(PAID_INDEX, 0, scan - 1);
+  let n = 0;
+  for (const id of ids) {
+    const o = await getOrder(id);
+    if (!o || o.testOrder) continue;
+    if (o.coupon?.code === TEST_COUPON_CODE || o.reviewTest) {
+      await store.set(orderKey(o.id), { ...o, testOrder: true });
+      n++;
+    }
+  }
+  return n;
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
