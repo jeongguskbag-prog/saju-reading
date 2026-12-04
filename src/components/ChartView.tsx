@@ -150,7 +150,7 @@ export function AnalysisCard({ chart }: { chart: SajuChart }) {
         </thead>
         <tbody>
           {a.tenGodGuide.map((g) => (
-            <tr key={g.god}><td>{t.god(g.god)}</td><td>{g.count}</td><td>{g.modern}</td></tr>
+            <tr key={g.god} className={`tg ${TG_CLASS[g.god]}`}><td><span className="tg-pill">{t.god(g.god)}</span></td><td><b className="tg-count">{g.count}</b></td><td>{g.modern}</td></tr>
           ))}
         </tbody>
       </table>
@@ -261,6 +261,7 @@ export function DaeunCard({ chart }: { chart: SajuChart }) {
   );
 }
 
+const TG_CLASS = { 비견: "tg-self", 겁재: "tg-self", 식신: "tg-out", 상관: "tg-out", 편재: "tg-wealth", 정재: "tg-wealth", 편관: "tg-power", 정관: "tg-power", 편인: "tg-seal", 정인: "tg-seal" } as const;
 const MK_CLASS = { 좋음: "mk-good", 보통: "mk-mid", 주의: "mk-care" } as const;
 const MARK_ICON = { 좋음: "●", 보통: "○", 주의: "▲" } as const;
 

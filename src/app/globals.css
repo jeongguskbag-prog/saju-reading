@@ -1526,3 +1526,16 @@ input[aria-invalid="true"] { border-color: var(--danger); }
 .kv > div:nth-child(4) { background: #fdeaea; border-color: #f2c3c5; }
 .kv > div:nth-child(5) { background: #efe9f8; border-color: #d4c7ea; }
 .card.lucky .kv > div:nth-child(1) { background: color-mix(in srgb, var(--el) 14%, var(--surface)); border-color: color-mix(in srgb, var(--el) 45%, var(--border)); }
+
+/* 십신 표: 비겁(파랑)·식상(초록)·재성(노랑)·관성(빨강)·인성(보라)으로 색을 나눈다. */
+.tg td { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.tg-pill { display: inline-block; padding: 1px 12px; border-radius: 999px; font-weight: 700; border: 1px solid transparent; }
+.tg-count { font-size: 1.15em; }
+.tg-self { --tg-bg: #e6eefb; --tg-bd: #b8cbee; --tg-fg: #2a5fae; }
+.tg-out { --tg-bg: #e3f4e9; --tg-bd: #b9e0c8; --tg-fg: #1f7a45; }
+.tg-wealth { --tg-bg: #fff5dc; --tg-bd: #ecd59a; --tg-fg: #9a6a00; }
+.tg-power { --tg-bg: #fdeaea; --tg-bd: #f2c3c5; --tg-fg: #b0262c; }
+.tg-seal { --tg-bg: #efe9f8; --tg-bd: #d4c7ea; --tg-fg: #6a45a8; }
+.tg-pill { background: var(--tg-bg); border-color: var(--tg-bd); color: var(--tg-fg); }
+.tg-count { color: var(--tg-fg); }
+.tg td:nth-child(3) { background: color-mix(in srgb, var(--tg-bg) 55%, transparent); }
