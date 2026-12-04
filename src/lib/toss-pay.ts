@@ -51,7 +51,7 @@ export interface TossOrder {
 const cancelError = () => Object.assign(new Error("결제를 취소했습니다."), { code: "USER_CANCEL" });
 
 /** 주문으로 토스 결제를 연다. 성공하면 /pay/success 로 넘어가므로 돌아오지 않는다. */
-export async function requestTossPayment(order: TossOrder, method: "CARD" | "MOBILE_PHONE" = "CARD"): Promise<void> {
+export async function requestTossPayment(order: TossOrder, method: "CARD" | "TRANSFER" | "MOBILE_PHONE" = "CARD"): Promise<void> {
   const TossPayments = await loadSdk();
   const toss = TossPayments(order.clientKey);
   const common = {

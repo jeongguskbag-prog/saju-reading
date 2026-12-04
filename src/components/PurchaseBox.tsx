@@ -33,7 +33,7 @@ export interface CheckoutInfo {
   release?: Partial<Record<ProductId, number>>;
 }
 
-type PayMethod = "CARD" | "MOBILE_PHONE";
+type PayMethod = "CARD" | "TRANSFER" | "MOBILE_PHONE";
 type Target = "email" | "kakao" | "sms";
 const TARGET_LABEL: Record<Target, string> = { email: "이메일", kakao: "카카오톡", sms: "문자" };
 
@@ -186,7 +186,7 @@ export default function PurchaseBox({
       });
       const order = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(order.error ?? "주문을 만들지 못했습니다.");
-      await requestTossPayment(order, checkout.mobilePhone ? payMethod : "CARD");
+      await requestTossPayment(order, payMethod === "MOBILE_PHONE" && !checkout.mobilePhone ? "CARD" : payMethod);
     } catch (err) {
       // 결제창을 닫은 경우 등. 화면에 남아 다시 시도할 수 있게 한다.
       const code = (err as { code?: string }).code;
@@ -338,19 +338,22 @@ export default function PurchaseBox({
               결제가 끝나면 주문번호와 결제 내역을 바로 보내 드리고, 약 {wait} 뒤 감정서 PDF 파일과 HTML 문서도 같은 곳으로 보내 드립니다.
             </p>
           </div>
-          {checkout.mobilePhone && (
-            <div className="field">
-              <span className="label">결제 수단</span>
-              <div className="segmented" role="group" aria-label="결제 수단">
-                <button type="button" aria-pressed={payMethod === "CARD"} onClick={() => setPayMethod("CARD")}>
-                  카드·간편결제
-                </button>
+          <div className="field">
+            <span className="label">결제 수단</span>
+            <div className="segmented" role="group" aria-label="결제 수단">
+              <button type="button" aria-pressed={payMethod === "CARD"} onClick={() => setPayMethod("CARD")}>
+                카드
+              </button>
+              <button type="button" aria-pressed={payMethod === "TRANSFER"} onClick={() => setPayMethod("TRANSFER")}>
+                계좌이체
+              </button>
+              {checkout.mobilePhone && (
                 <button type="button" aria-pressed={payMethod === "MOBILE_PHONE"} onClick={() => setPayMethod("MOBILE_PHONE")}>
                   휴대폰 결제
                 </button>
-              </div>
+              )}
             </div>
-          )}
+          </div>
           <div className="field coupon-field">
             {couponOpen ? (
               <>
