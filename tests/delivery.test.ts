@@ -140,6 +140,9 @@ describe("감정서 파일 발송", () => {
     expect(reportSmsText(paid, links.view, now.toISOString(), links)).toContain(links.pdf);
     expect(kakaoText(kakaoVariables(paid, links.view, now.toISOString(), links))).toContain(`HTML 파일 받기: ${links.html}`);
     expect(reportEmail(paid, links.view, now.toISOString(), { files: null, links }).text).toContain(links.html);
+    const mail = reportEmail(paid, links.view, now.toISOString(), { files: null, links });
+    expect(mail.text).toContain(`${links.view}#review`);
+    expect(mail.html).toContain("후기 남기기");
   });
 
   it("파일 이름과 내려받기 머리글", () => {

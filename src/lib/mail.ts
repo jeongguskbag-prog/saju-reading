@@ -39,6 +39,8 @@ export function reportEmail(order: Order, url: string, expiresAt: string, extra?
     : "아래 링크에서 감정서를 열고 PDF로 저장하실 수 있습니다.";
   const consultUrl = consultLink(url);
   const consultLine = `감정서를 읽고 궁금한 점은 AI 사주 상담으로 이어서 물어보세요. 같은 명식 계산값을 근거로 답하며, 카카오로 로그인해 이 감정서를 '마이'에 넣으면 무료 질문 ${REPORT_BONUS_QUESTIONS}회를 드립니다.`;
+  const reviewUrl = `${url}#review`;
+  const reviewLine = "감정서를 읽어 보셨다면 솔직한 후기를 남겨 주세요. 결제하신 분만 쓸 수 있고, 이름은 가운데를 가려 첫 화면에 실립니다. 좋은 점뿐 아니라 아쉬운 점도 괜찮습니다.";
   const text = `[${BRAND.name}] 의뢰하신 ${name} 님의 맞춤 감정서가 완성되었습니다.
 
 ${lead} [${josa(order.orderName, "]이", "]가")} 완성되었습니다.
@@ -51,6 +53,9 @@ ${extra ? `\nPDF 파일 받기: ${extra.links.pdf}\nHTML 파일 받기: ${extra.
 
 ${consultLine}
 AI 상담: ${consultUrl}
+
+${reviewLine}
+후기 남기기: ${reviewUrl}
 
 * 감정서 열람 기간: ${until}까지(결제일로부터 ${REPORT_VALID_DAYS}일). 기간 안에 PDF로 저장해 두세요.
 * 본 기록은 의뢰인 고유의 명식 데이터로 작성된 비밀 문서입니다. 링크를 아는 사람은 누구나 열 수 있으니 소중히 보관해 주세요.
@@ -70,6 +75,7 @@ AI 상담: ${consultUrl}
 <p style="border-left:3px solid #b0262c;padding-left:14px;color:#57544d">운(運)은 정해진 종착역이 아니라,<br>내가 가진 배의 모양과 바다의 조류(潮流)를 아는 지혜입니다.</p>
 <p>본 감정서가 의뢰인님의 앞날에 가장 든든한 등대이자 인생의 나침반이 되기를 진심으로 기원합니다.</p>
 <p style="background:#f6f1e7;border-radius:6px;padding:12px 14px;font-size:14px">${e(consultLine)}<br><a href="${e(consultUrl)}" style="color:#b0262c;font-weight:700">AI 사주 상담 열기 →</a></p>
+<p style="font-size:14px;color:#57544d">${e(reviewLine)}<br><a href="${e(reviewUrl)}" style="color:#b0262c;font-weight:700">후기 남기기 →</a></p>
 <ul style="font-size:13px;color:#57544d;padding-left:18px">
 <li>감정서 열람 기간: <b>${e(until)}까지</b>(결제일로부터 ${REPORT_VALID_DAYS}일). 기간 안에 PDF로 저장해 두세요.</li>
 <li>본 기록은 의뢰인 고유의 명식 데이터로 작성된 비밀 문서입니다. 링크를 아는 사람은 누구나 열 수 있으니 소중히 보관해 주세요.</li>
