@@ -10,9 +10,9 @@ import { PRODUCT_ORDER, PRODUCTS, type ProductId } from "@/lib/product";
 const SAMPLES: Partial<Record<ProductId, { file: string; pages: number; thumbs: { src: string; label: string }[]; real: string; who: string }>> = {
   full: {
     file: "/samples/full-sample.pdf",
-    pages: 15,
-    real: "실제 감정서는 풀이 분량에 따라 보통 50~56쪽입니다.",
-    who: "가상의 의뢰인 ‘홍길동’(1990년 5월 15일생 남성)",
+    pages: 62,
+    real: "실제 감정서도 이 견본처럼 풀이 분량에 따라 보통 55~65쪽입니다.",
+    who: "가상의 의뢰인 ‘김하늘’(1992년 9월 21일생)",
     thumbs: [
       { src: "/samples/full-sample-p1.jpg", label: "표지" },
       { src: "/samples/full-sample-p2.jpg", label: "사주 유형" },

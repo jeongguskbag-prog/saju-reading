@@ -252,7 +252,7 @@ export function Compare() {
                 <th scope="row">분량(샘플 기준)</th>
                 <td>화면</td>
                 <td>34~40쪽</td>
-                <td className="hl">50~56쪽</td>
+                <td className="hl">55~65쪽</td>
               </tr>
             </tbody>
           </table>
