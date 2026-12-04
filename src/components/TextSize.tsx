@@ -10,10 +10,10 @@ const SIZES = [
 const KEY = "chungirok-zoom";
 
 /** 감정서 화면의 글씨 크기 버튼(어르신용). 고른 크기는 이 기기에 기억한다. 인쇄에는 나오지 않는다. */
-/** '크게'는 PDF와 같은 크기(한 줄 너비 344 기준 2배). 좁은 화면(휴대폰)에서는 최소 1.3배. */
+/** '크게'는 PDF 기준에서 20% 줄인 크기. 컴퓨터 1.6배, 휴대폰 1.04배. */
 function scaleOf(level: string): number {
   if (level === "1") return 1;
-  const base = Math.max(1.3, (Math.min(window.innerWidth, 720) - 32) / 344);
+  const base = Math.max(1.04, (0.8 * (Math.min(window.innerWidth, 720) - 32)) / 344);
   return level === "XL" ? base * 1.23 : base;
 }
 

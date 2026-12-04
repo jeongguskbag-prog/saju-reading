@@ -97,15 +97,15 @@ ${clone.outerHTML}
 (function(){
   var key="chungirok-zoom", lv="L";
   try { var sv = localStorage.getItem(key); if (sv === "1") lv = "1"; else if (sv === "XL" || sv === "1.6") lv = "XL"; } catch(e) {}
-  // '크게'는 PDF와 같은 크기·줄 나눔(PDF 한 쪽 = 너비 344 기준 2배). 좁은 화면(휴대폰)에서는 최소 1.3배.
+  // '크게'는 PDF 기준에서 20% 줄인 크기. 컴퓨터 1.6배, 휴대폰 1.04배.
   function scale(l){
     if (l === "1") return 1;
-    var base = Math.max(1.3, Math.min(window.innerWidth, 752) / 376);
+    var base = Math.max(1.04, 0.8 * Math.min(window.innerWidth, 752) / 376);
     return l === "XL" ? base * 1.23 : base;
   }
   function apply(l, save){
     var m = document.querySelector("main"), z = scale(l);
-    m.style.zoom = z; m.style.maxWidth = z > 1 ? "376px" : "";
+    m.style.zoom = z; m.style.maxWidth = z > 1 ? "470px" : "";
     m.className = m.className.replace(/ ?zoomed/g, "") + (z > 1 ? " zoomed" : "");
     var bs = document.querySelectorAll(".tsz button");
     for (var i=0;i<bs.length;i++) bs[i].className = bs[i].getAttribute("data-z")===l ? "on" : "";
