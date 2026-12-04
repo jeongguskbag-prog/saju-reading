@@ -1457,3 +1457,15 @@ input[aria-invalid="true"] { border-color: var(--danger); }
 @media print {
   .part-head + .card, .part-head + .extra-text { break-inside: auto; }
 }
+
+/* 추가 상품(신년·택일·궁합 등): 짧은 부가 한 쪽을 통째로 차지하지 않고 이어서 흐르게 한다(빈 공간 줄이기) */
+@media print {
+  .extra-part { break-before: auto !important; margin-top: 18px !important; }
+  .extra-part .part-head { break-after: avoid; }
+  .naming-part .naming-hanja { font-size: 30px; }
+  .naming-part .naming-head { padding: 2px 0 6px; margin-bottom: 6px; }
+  .naming-part .naming-card { padding-top: 8px; padding-bottom: 8px; }
+  .naming-part .naming-story { margin: 6px 0; line-height: 1.55; font-size: 13.5px; }
+  .naming-part .naming-facts { margin: 4px 0; }
+  .naming-part .card td, .naming-part .card th { padding-top: 4px; padding-bottom: 4px; }
+}

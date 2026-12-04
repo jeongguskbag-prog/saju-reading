@@ -133,7 +133,7 @@ export const PRODUCTS: Record<ProductId, Product> = {
 export const PAGE_HINT: Partial<Record<ProductId, string>> = {
   full: "A4 책자 약 18~22쪽",
   core: "A4 책자 약 12~15쪽",
-  naming: "A4 책자 약 11~15쪽",
+  naming: "A4 책자 약 10~14쪽",
   glance: "A4 약 4쪽",
 };
 
