@@ -1499,3 +1499,14 @@ input[aria-invalid="true"] { border-color: var(--danger); }
   .donut-wrap .donut { width: 112px; height: 112px; }
   .legend { gap: 4px; }
 }
+
+/* 월별 흐름 표시(좋음·보통·주의): 색을 입힌 알약 모양. 인쇄에서도 색이 나오게 한다. */
+.mk-cell { white-space: nowrap; }
+.mk { display: inline-block; padding: 2px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; line-height: 1.5; border: 1px solid transparent; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.mk-good { background: #e3f4e9; color: #1f7a45; border-color: #b9e0c8; }
+.mk-mid { background: #eef1f6; color: #5b6578; border-color: #d5dbe6; }
+.mk-care { background: #fdeaea; color: #b0262c; border-color: #f2c3c5; }
+@media print {
+  .table.months td, .table.months th { padding-top: 5px; padding-bottom: 5px; }
+  .table.months .mk { padding: 0 12px; }
+}

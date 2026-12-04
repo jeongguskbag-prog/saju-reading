@@ -261,6 +261,7 @@ export function DaeunCard({ chart }: { chart: SajuChart }) {
   );
 }
 
+const MK_CLASS = { 좋음: "mk-good", 보통: "mk-mid", 주의: "mk-care" } as const;
 const MARK_ICON = { 좋음: "●", 보통: "○", 주의: "▲" } as const;
 
 export function YearFlowCard({ chart }: { chart: SajuChart }) {
@@ -294,7 +295,7 @@ export function YearFlowCard({ chart }: { chart: SajuChart }) {
                     <td>{Number(m.startDate.slice(5, 7))}/{Number(m.startDate.slice(8))}~</td>
                     <td>{m.stem}{m.branch}</td>
                     <td>{t.god(m.stemTenGod)}·{t.god(m.branchTenGod)}</td>
-                    <td className={`mark ${m.mark}`}>{MARK_ICON[m.mark]} {t.mark(m.mark)}</td>
+                    <td className="mk-cell"><span className={`mk ${MK_CLASS[m.mark]}`}>{MARK_ICON[m.mark]} {t.mark(m.mark)}</span></td>
                   </tr>
                 ))}
             </tbody>
