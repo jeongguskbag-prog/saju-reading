@@ -1539,3 +1539,28 @@ input[aria-invalid="true"] { border-color: var(--danger); }
 .tg-pill { background: var(--tg-bg); border-color: var(--tg-bd); color: var(--tg-fg); }
 .tg-count { color: var(--tg-fg); }
 .tg td:nth-child(3) { background: color-mix(in srgb, var(--tg-bg) 55%, transparent); }
+/* 보고서 모양 다듬기(인쇄) */
+@media print {
+  /* 사주 유형 카드: 도장 그림이 없는 인쇄에서는 글을 가운데로 모은다 */
+  .grade-hero { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .grade-hero > :first-child:not(.grade-text) { display: none; }
+  .grade-text b { font-size: 26px; }
+
+  /* 목차는 새 쪽에서 시작하고, 파트 번호를 색 동그라미로 */
+  .toc { break-before: page; }
+  .toc ol { counter-reset: toc; }
+  .toc { padding-bottom: 0; }
+  .toc h2 { margin-bottom: 4px; }
+  .toc li small { line-height: 1.35; }
+  .toc li { counter-increment: toc; position: relative; padding: 5px 0 5px 44px; }
+  .toc li::before { content: counter(toc); position: absolute; left: 4px; top: 7px; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 15px; display: grid; place-items: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .toc li:first-child::before { background: #8a7a5a; content: "·"; }
+
+  /* 파트 머리: 옅은 색 띠 */
+  .part-head { background: linear-gradient(90deg, rgba(176,38,44,0.08), rgba(176,38,44,0)); padding: 12px 14px 12px; border-radius: 6px 6px 0 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .part-head span { display: inline-block; background: var(--accent); color: #fff; padding: 1px 10px; border-radius: 999px; letter-spacing: .06em; }
+
+  /* 본문 소제목: 왼쪽 색 막대 + 옅은 바탕 */
+  .section h3, article.section h3 { margin: 22px 0 10px; padding: 8px 12px; border-left: 5px solid var(--accent); background: #f7f1ea; border-radius: 0 8px 8px 0; font-size: 19px; break-after: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .section p, .preface p, .extra-text p { word-break: keep-all; overflow-wrap: break-word; line-height: 1.8; margin: 0 0 12px; }
+}
