@@ -131,10 +131,10 @@ export const PRODUCTS: Record<ProductId, Product> = {
 
 /** 감정서 쪽수 안내(한국어 화면). 견본 PDF와 SamplePreview의 '실제 감정서는 보통 N쪽' 문구와 같은 값을 쓴다. */
 export const PAGE_HINT: Partial<Record<ProductId, string>> = {
-  full: "A4 책자 약 18~22쪽",
-  core: "A4 책자 약 12~15쪽",
-  naming: "A4 책자 약 10~14쪽",
-  glance: "A4 약 4쪽",
+  full: "A4 책자 약 32~38쪽",
+  core: "A4 책자 약 20~26쪽",
+  naming: "A4 책자 약 15~18쪽",
+  glance: "A4 약 5~6쪽",
 };
 
 /** 화면에 보여 줄 순서(사주 감정서 줄) */

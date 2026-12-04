@@ -1469,3 +1469,10 @@ input[aria-invalid="true"] { border-color: var(--danger); }
   .naming-part .naming-facts { margin: 4px 0; }
   .naming-part .card td, .naming-part .card th { padding-top: 4px; padding-bottom: 4px; }
 }
+
+/* 어르신도 읽기 편하게 PDF·인쇄 글씨를 크게(전체 1.4배). 표지는 원래 크기 그대로 한 쪽을 채운다. */
+@media print {
+  #app-root, #root { zoom: 1.4; }
+  .cover { zoom: 0.7142857; }
+  .preface, .card.grade, .toc { break-after: auto; }
+}
