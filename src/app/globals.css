@@ -1430,3 +1430,14 @@ input[aria-invalid="true"] { border-color: var(--danger); }
 .segmented.wrap button { flex: 1 1 auto; border-left: 0; border-top: 0; box-shadow: 0 0 0 0.5px var(--border); }
 .glance-concern, .preface-concern { margin: 0 0 10px; font-size: 14px; color: var(--text-2); }
 .glance-concern b, .preface-concern b { color: var(--accent, #2b4a7a); }
+
+.glance-month-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.glance-month-table th { text-align: left; font-size: 12px; color: var(--muted, #7a7266); padding: 4px 6px; border-bottom: 1px solid #ddd5c5; }
+.glance-month-table td { padding: 7px 6px; border-bottom: 1px solid #eee7d8; vertical-align: top; line-height: 1.6; }
+.glance-month-table th:nth-child(1), .glance-month-table td:nth-child(1) { width: 44px; white-space: nowrap; }
+.glance-month-table th:nth-child(2), .glance-month-table td:nth-child(2) { width: 52px; white-space: nowrap; }
+.glance-month-table th:nth-child(3), .glance-month-table td:nth-child(3) { width: 78px; white-space: nowrap; }
+.glance-month-table tr { break-inside: avoid; }
+.glance-month-table .ms { font-size: 12px; color: var(--muted, #7a7266); }
+.glance-month-table .m-good td:nth-child(3) b { color: #1f7a45; }
+.glance-month-table .m-care td:nth-child(3) b { color: #b0262c; }

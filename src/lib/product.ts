@@ -134,7 +134,7 @@ export const PAGE_HINT: Partial<Record<ProductId, string>> = {
   full: "A4 책자 약 18~22쪽",
   core: "A4 책자 약 12~15쪽",
   naming: "A4 책자 약 11~15쪽",
-  glance: "A4 약 6쪽",
+  glance: "A4 약 4쪽",
 };
 
 /** 화면에 보여 줄 순서(사주 감정서 줄) */

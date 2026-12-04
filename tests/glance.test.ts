@@ -25,8 +25,10 @@ describe("990원 한 장 운세", () => {
         const g = buildGlance(chart, new Date("2026-11-20T03:00:00Z"));
         expect(g.kind).toBe("glance");
         expect(g.computed.year).toBe(2027);
-        expect(g.text.sections).toHaveLength(3);
-        expect(g.text.sections[1].paragraphs.join(" ")).toMatch(/연애 —.*재물 —.*일 —/);
+        expect(g.text.sections).toHaveLength(7);
+        expect(g.computed.months).toHaveLength(12);
+        expect(g.text.sections[0].paragraphs.length).toBeGreaterThanOrEqual(3);
+        expect(g.text.sections[2].paragraphs.join(" ")).toMatch(/연애 —.*재물 —.*일 —/);
         expect(g.computed.best).toHaveLength(3);
         expect(g.text.summary).toContain("2027년");
       }

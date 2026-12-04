@@ -45,7 +45,42 @@ export default function GlanceReport({ chart, data, pending, notice, title }: { 
               </dl>
             </section>
           </section>
-          <SectionsBody text={data.text} adviceTitle="한 해를 잘 보내는 법" />
+          <SectionsBody text={{ ...data.text, advice: [] }} />
+          {c.months && c.months.length === 12 && (
+            <section className="part extra-part glance-months">
+              <header className="part-head">
+                <span>月</span>
+                <h2>열두 달 흐름</h2>
+                <p>{c.year}년 월별 기운입니다. 달은 절기(입춘 등)를 기준으로 바뀌므로 양력 날짜가 며칠 어긋날 수 있습니다.</p>
+              </header>
+              <section className="card">
+                <table className="glance-month-table">
+                  <thead>
+                    <tr>
+                      <th>달</th>
+                      <th>간지</th>
+                      <th>흐름</th>
+                      <th>한 줄 풀이</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {c.months.map((mo) => (
+                      <tr key={mo.m} className={`m-${mo.mark === "좋음" ? "good" : mo.mark === "주의" ? "care" : "mid"}`}>
+                        <td>{mo.m}월</td>
+                        <td>{mo.ganzhi}</td>
+                        <td>
+                          <b>{mo.mark}</b> <span className="ms">{mo.score}</span>
+                        </td>
+                        <td>{mo.note}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </section>
+            </section>
+          )}
+          <SectionsBody text={{ summary: data.text.summary, sections: [], advice: data.text.advice }} adviceTitle="한 해를 잘 보내는 법" />
+          <style>{`@media print { .report.glance .part { break-before: auto; break-inside: avoid; margin-top: 8px; } .report.glance .glance-months, .report.glance .glance-months .card { break-inside: auto; } .report.glance .glance-month-table td { padding: 4px 6px; font-size: 13px; line-height: 1.5; } .report.glance .part-head { padding-bottom: 6px; margin-bottom: 8px; } .report.glance .part-head h2 { font-size: 20px; } .report.glance .extra-text p { line-height: 1.55; margin: 0 0 6px; } }`}</style>
         </>
       ) : (
         pending
