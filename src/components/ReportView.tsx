@@ -180,6 +180,36 @@ export function Cover({
   );
 }
 
+/** 감정서 맨 뒤 한 쪽: 천기록 로고와 맺음말(인쇄 전용). 모든 감정서가 같이 쓴다. */
+export function BackCover() {
+  const t = useT();
+  return (
+    <section className="backcover print-only">
+      <div className="cover-frame" aria-hidden />
+      <div className="backcover-body">
+        <svg className="cover-emblem" viewBox="0 0 100 100" aria-hidden>
+          <circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" strokeWidth="1.5" />
+          <g fill="currentColor">
+            <Glyph ch="天" x={27} y={27} w={46} h={46} />
+          </g>
+        </svg>
+        <svg className="cover-hanja" viewBox="0 0 3300 1000" role="img" aria-label={BRAND.hanja}>
+          <g fill="currentColor">
+            <Glyph ch="天" x={0} y={0} w={1000} h={1000} />
+            <Glyph ch="機" x={1150} y={0} w={1000} h={1000} />
+            <Glyph ch="錄" x={2300} y={0} w={1000} h={1000} />
+          </g>
+        </svg>
+        <p className="backcover-line">하늘의 기틀을 적어 두는 기록</p>
+        <p className="backcover-thanks">끝까지 읽어 주셔서 감사합니다.<br />이 감정서가 앞으로의 걸음에 작은 길잡이가 되기를 바랍니다.</p>
+        <BrandSeal size={96} title={t.sealTitle} />
+        <p className="backcover-site">chungirok.com</p>
+        <p className="backcover-small">{t.coverOffice}<br />{t.coverConfidential}</p>
+      </div>
+    </section>
+  );
+}
+
 function Toc({ chart, keys }: { chart: SajuChart; keys: readonly ChapterKey[] }) {
   const t = useT();
   const CHAPTERS = chaptersFor(useLocale());

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { SajuChart } from "@/lib/saju/calc";
 import type { ChapterKey, ReportPartKey as PartKey, PartResult } from "@/lib/report-shared";
-import ReportView, { type PartStates } from "./ReportView";
+import ReportView, { BackCover, type PartStates } from "./ReportView";
 import NamingReport from "./NamingReport";
 import ExtraReport from "./extras/ExtraReport";
 import { isExtraKind } from "@/lib/extras/kinds";
@@ -397,6 +397,7 @@ export default function ReportClient({ token, partKeys, productName, productId, 
           title={productName}
         />
       )}
+      {!busy && doneCount === partKeys.length && <BackCover />}
       <section className="card report-files no-print">
         <h2>감정서 저장</h2>
         <FileButtons token={token} ready={!busy && doneCount === partKeys.length} productName={productName} personName={chart.input.name ?? ""} />

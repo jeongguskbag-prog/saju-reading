@@ -1564,3 +1564,18 @@ input[aria-invalid="true"] { border-color: var(--danger); }
   .section h3, article.section h3 { margin: 22px 0 10px; padding: 8px 12px; border-left: 5px solid var(--accent); background: #f7f1ea; border-radius: 0 8px 8px 0; font-size: 19px; break-after: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .section p, .preface p, .extra-text p { word-break: keep-all; overflow-wrap: break-word; line-height: 1.8; margin: 0 0 12px; }
 }
+
+/* 맨 뒤 쪽: 표지와 같은 남색 바탕에 로고와 맺음말 */
+.backcover { display: none; }
+@media print {
+  .backcover { display: flex; position: relative; box-sizing: border-box; width: auto; height: 122mm; margin: 0; padding: 0 8mm; overflow: hidden; border-radius: 8px; break-before: page; break-after: avoid; align-items: center; justify-content: center; text-align: center; background-color: #24324f; background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 3px); color: #ece9e1; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .backcover .cover-frame { inset: 5mm; }
+  .backcover-body { position: relative; display: flex; flex-direction: column; align-items: center; }
+  .backcover .cover-emblem { width: 48px; height: 48px; margin-bottom: 16px; }
+  .backcover .cover-hanja { width: 62%; max-width: 62mm; }
+  .backcover-line { margin: 22px 0 0; font-family: var(--display); font-size: 17px; letter-spacing: 0.3em; color: #c9c2b2; }
+  .backcover-thanks { margin: 30px 0 0; font-family: var(--display); font-size: 16px; line-height: 2; letter-spacing: 0.05em; color: #ece9e1; }
+  .backcover .brand-seal { margin-top: 30px; color: #b0262c; }
+  .backcover-site { margin: 22px 0 0; font-size: 14px; letter-spacing: 0.35em; color: #d9cfb4; }
+  .backcover-small { margin: 14px 0 0; font-size: 11px; line-height: 1.8; letter-spacing: 0.05em; color: #8f8a7c; }
+}
