@@ -7,6 +7,7 @@ import type { Relation } from "@/lib/extras/relations";
 import { Cover } from "../ReportView";
 import { PillarsCard } from "../ChartView";
 import { ExtraFooter, SectionsBody } from "./ExtraReport";
+import { LuckyVisual, MonthStrip, ScoreGauge, type Mark } from "../Visuals";
 
 const rels = (rs: Relation[]) =>
   rs.map((r) => (
@@ -46,6 +47,7 @@ export default function NewyearReport({ chart, data, pending, notice, title }: {
             <PillarsCard chart={chart} />
             <section className="card">
               <h2>한 해의 바탕</h2>
+              <ScoreGauge score={c.score} caption={c.score >= 60 ? "힘이 실리는 해" : c.score <= 40 ? "살펴 가야 할 해" : "무난하게 흐르는 해"} />
               <div className="kv">
                 <div><span>그해의 간지</span><b>{c.ganzhi}</b><small>{c.animal}띠 해</small></div>
                 <div><span>나에게 오는 기운(십신)</span><b>{c.stemTenGod} · {c.branchTenGod}</b><small>천간 · 지지</small></div>
@@ -83,6 +85,10 @@ export default function NewyearReport({ chart, data, pending, notice, title }: {
               <h2>열두 달의 흐름</h2>
               <p>좋은 달 {c.best.map((m) => `${m}월`).join(", ")} · 살필 달 {c.care.map((m) => `${m}월`).join(", ")}</p>
             </header>
+            <MonthStrip
+              label="열두 달 흐름"
+              marks={c.months.map((m, i) => ({ month: i + 1, mark: (c.best.includes(i + 1) ? "좋음" : c.care.includes(i + 1) ? "주의" : "보통") as Mark }))}
+            />
             {c.months.map((m, i) => (
               <section key={i} className={`card ny-month${c.best.includes(i + 1) ? " good" : c.care.includes(i + 1) ? " care" : ""}`}>
                 <div className="ny-month-head">
@@ -107,10 +113,8 @@ export default function NewyearReport({ chart, data, pending, notice, title }: {
           <SectionsBody text={{ summary: "", sections: [], advice: data.text.advice }} adviceTitle={`${c.year}년에 실천할 일`} />
           <section className="card">
             <h2>한 해의 개운</h2>
+            <LuckyVisual element={c.yongsin} colors={c.lucky.colors} numbers={c.lucky.numbers} direction={c.lucky.direction} labels={{ colors: "색", numbers: "숫자", direction: "방향" }} />
             <div className="kv">
-              <div><span>색</span><b>{c.lucky.colors}</b></div>
-              <div><span>방향</span><b>{c.lucky.direction}</b></div>
-              <div><span>숫자</span><b>{c.lucky.numbers}</b></div>
               <div><span>습관</span><b style={{ fontSize: 14 }}>{c.lucky.habits}</b></div>
             </div>
           </section>

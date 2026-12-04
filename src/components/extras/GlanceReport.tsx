@@ -4,6 +4,8 @@ import type { SajuChart } from "@/lib/saju/calc";
 import type { GlanceResult } from "@/lib/extras/glance";
 import { Cover } from "../ReportView";
 import { ExtraFooter, SectionsBody } from "./ExtraReport";
+import { LuckyVisual, MonthStrip, ScoreGauge } from "../Visuals";
+import { ELEMENT_KO, ELEMENTS, type Element } from "@/lib/saju/constants";
 
 /** 990원 한 장 운세: 해의 간지·점수·좋은 달 카드 + 정해진 문장(AI 없음) */
 export default function GlanceReport({ chart, data, pending, notice, title }: { chart: SajuChart; data: GlanceResult | null; pending: ReactNode; notice?: ReactNode; title: string }) {
@@ -22,6 +24,14 @@ export default function GlanceReport({ chart, data, pending, notice, title }: { 
               </h2>
               <p>{data.text.summary}</p>
             </header>
+            <section className="card">
+              <ScoreGauge score={c.score} caption={`${c.mark} 흐름의 해`} />
+              {c.months && c.months.length === 12 && <MonthStrip label="열두 달 흐름" marks={c.months.map((mo) => ({ month: mo.m, mark: mo.mark }))} />}
+              {(() => {
+                const el = ELEMENTS.find((e) => ELEMENT_KO[e as Element] === c.lucky.element) as Element | undefined;
+                return el ? <LuckyVisual element={el} colors={c.lucky.colors} numbers={c.lucky.numbers} direction={c.lucky.direction} /> : null;
+              })()}
+            </section>
             <section className="card love-facts">
               <dl>
                 <div>

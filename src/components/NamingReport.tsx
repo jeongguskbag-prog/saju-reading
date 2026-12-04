@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { SajuChart } from "@/lib/saju/calc";
 import { ELEMENT_KO, type Element } from "@/lib/saju/constants";
 import type { NameAnalysis, NamingComputed } from "@/lib/naming/engine";
@@ -10,7 +10,7 @@ import { useT } from "./LocaleProvider";
 
 const NUM = ["一", "二", "三", "四", "五"];
 const el = (e: Element | null) => (e ? ELEMENT_KO[e] : "—");
-const elVar = (e: Element | null) => (e ? ({ "--el": `var(--el-${e})` } as React.CSSProperties) : undefined);
+const elVar = (e: Element | null) => (e ? ({ "--el": `var(--el-${e})` } as CSSProperties) : undefined);
 const ROLE: Record<NameAnalysis["fit"][number]["role"], string> = {
   yongsin: "용신 보완",
   huisin: "희신 보완",
@@ -117,6 +117,27 @@ function NameCard({ n, index, title, story }: { n: NameAnalysis; index: number; 
         </p>
         <p className="naming-hangul">{n.full}</p>
         {title && <p className="naming-title">{title}</p>}
+      </div>
+      <div className="naming-visual">
+        <div className="nv-chars">
+          {[...n.surname.map((c) => ({ ...c, sur: true })), ...n.chars.map((c) => ({ ...c, sur: false }))].map((c, i) => (
+            <span key={i} className={`nv-char${c.sur ? " sur" : ""}`} style={c.element ? ({ "--el": `var(--el-${c.element})` } as CSSProperties) : undefined}>
+              <b className="hz">{c.char || "?"}</b>
+              <small>{c.element ? el(c.element) : "—"}</small>
+            </span>
+          ))}
+        </div>
+        {n.grids.length > 0 && (
+          <div className="nv-grids" role="img" aria-label="네 격의 길흉">
+            {n.grids.map((g) => (
+              <span key={g.key} className={`nv-grid ${g.lucky ? "ok" : "bad"}`}>
+                <small>{g.label}</small>
+                <b>{g.number}</b>
+                <em>{g.lucky ? "길" : "흉"}</em>
+              </span>
+            ))}
+          </div>
+        )}
       </div>
       <CharTable n={n} />
       <h3>원형이정(元亨利貞) 네 격</h3>

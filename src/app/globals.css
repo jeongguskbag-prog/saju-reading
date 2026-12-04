@@ -1637,3 +1637,22 @@ input[aria-invalid="true"] { border-color: var(--danger); }
 @media print {
   .part-head { break-inside: avoid; page-break-inside: avoid; break-after: avoid; page-break-after: avoid; }
 }
+
+/* ===== 추가 상품 그림 요소: 점수 게이지 · 이름 글자/격 구슬 ===== */
+.score-gauge { display: flex; flex-direction: column; align-items: center; margin: 4px 0 10px; }
+.score-gauge svg { width: 220px; max-width: 100%; height: auto; }
+.score-gauge .sg-cap { margin-top: 2px; font-size: 1.05em; }
+.naming-visual { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0 12px; padding: 12px; border-radius: 14px; background: #fbf6ee; border: 1px solid #ecdfcb; }
+.nv-chars { display: flex; gap: 8px; }
+.nv-char { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 52px; padding: 8px 6px 6px; border-radius: 12px; background: color-mix(in srgb, var(--el, #888) 14%, #fff); border: 2px solid var(--el, #bbb); }
+.nv-char b { font-size: 1.7em; line-height: 1.1; font-weight: 700; }
+.nv-char small { font-size: .75em; font-weight: 700; color: #4a4338; }
+.nv-char.sur { opacity: .72; }
+.nv-grids { display: flex; gap: 6px; }
+.nv-grid { display: flex; flex-direction: column; align-items: center; min-width: 54px; padding: 6px 4px; border-radius: 12px; border: 1.5px solid transparent; line-height: 1.25; }
+.nv-grid small { font-size: .72em; font-weight: 700; }
+.nv-grid b { font-size: 1.25em; }
+.nv-grid em { font-style: normal; font-size: .8em; font-weight: 800; }
+.nv-grid.ok { background: #e2f3e6; border-color: #bfe3c8; color: #1f7a3a; }
+.nv-grid.bad { background: #fbe4e1; border-color: #f2c1bb; color: #b0262c; }
+@media print { .naming-visual, .score-gauge { break-inside: avoid; } .nv-char, .nv-grid { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
