@@ -22,9 +22,9 @@ const SAMPLES: Partial<Record<ProductId, { file: string; pages: number; thumbs: 
   },
   core: {
     file: "/samples/core-sample.pdf",
-    pages: 11,
-    real: "실제 감정서는 풀이 분량에 따라 보통 34~40쪽입니다.",
-    who: "가상의 의뢰인 ‘홍길동’(1990년 5월 15일생 남성)",
+    pages: 38,
+    real: "실제 감정서도 이 견본처럼 풀이 분량에 따라 보통 34~40쪽입니다.",
+    who: "가상의 의뢰인 ‘김하늘’(1992년 9월 21일생)",
     thumbs: [
       { src: "/samples/core-sample-p1.jpg", label: "표지" },
       { src: "/samples/core-sample-p2.jpg", label: "사주 유형" },
@@ -33,12 +33,12 @@ const SAMPLES: Partial<Record<ProductId, { file: string; pages: number; thumbs: 
   },
   naming: {
     file: "/samples/naming-sample.pdf",
-    pages: 11,
-    real: "실제 작명록은 이름 풀이 분량에 따라 보통 22~26쪽입니다.",
-    who: "가상의 의뢰 ‘김○○’(2026년 9월 3일생 여아, 느낌: 지혜로운·따뜻한)",
+    pages: 26,
+    real: "실제 작명록도 이 견본처럼 이름 풀이 분량에 따라 보통 22~28쪽입니다.",
+    who: "가상의 의뢰 ‘김하늘’(성씨 김, 느낌: 지혜로운·밝은)",
     thumbs: [
       { src: "/samples/naming-sample-p1.jpg", label: "표지" },
-      { src: "/samples/naming-sample-p4.jpg", label: "추천 이름" },
+      { src: "/samples/naming-sample-p4.jpg", label: "추천 이름 5선" },
       { src: "/samples/naming-sample-p5.jpg", label: "이름별 풀이" },
     ],
   },
