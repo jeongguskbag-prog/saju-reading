@@ -1441,3 +1441,19 @@ input[aria-invalid="true"] { border-color: var(--danger); }
 .glance-month-table .ms { font-size: 12px; color: var(--muted, #7a7266); }
 .glance-month-table .m-good td:nth-child(3) b { color: #1f7a45; }
 .glance-month-table .m-care td:nth-child(3) b { color: #b0262c; }
+
+/* 작명: 제목만 한 쪽에 남지 않도록 카드를 조금 줄이고, 첫 카드는 필요하면 쪽을 넘겨 이어 가게 한다 */
+@media print {
+  .naming-part .part-head { margin-bottom: 8px; padding-bottom: 6px; }
+  .naming-part .naming-card { padding-top: 12px; padding-bottom: 12px; }
+  .naming-part .naming-head { padding: 4px 0 10px; margin-bottom: 8px; }
+  .naming-part .naming-hanja { font-size: 36px; }
+  .naming-part .naming-card h3 { margin: 8px 0 4px; }
+  .naming-part .naming-facts { margin: 8px 0; font-size: 13px; }
+  .naming-part .part-head + .naming-card { break-inside: auto; }
+}
+
+/* 모든 감정서: 부 제목 바로 뒤 카드가 한 쪽보다 길어도 제목만 덩그러니 남지 않게 한다 */
+@media print {
+  .part-head + .card, .part-head + .extra-text { break-inside: auto; }
+}
