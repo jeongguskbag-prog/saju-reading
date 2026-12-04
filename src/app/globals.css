@@ -1480,3 +1480,20 @@ input[aria-invalid="true"] { border-color: var(--danger); }
   tr, .bar-row, .pillars, .month-block, .year-scores, .action-plan, .daeun .item { break-inside: avoid; }
   .card h2, .card h3 { break-after: avoid; }
 }
+
+/* 오행 밸런스(인쇄): 도넛을 위에 두고 목록은 이름 아래 줄에 비중·글자 수를 한 줄로 적는다 */
+@media print {
+  .donut-wrap { grid-template-columns: 1fr; justify-items: center; gap: 12px; }
+  .legend { width: 100%; gap: 10px; }
+  .legend li { grid-template-columns: 14px 1fr; grid-template-rows: auto auto; column-gap: 10px; row-gap: 0; align-items: center; }
+  .legend li > :first-child { grid-row: 1 / span 2; align-self: start; margin-top: 6px; }
+  .legend .lname { grid-column: 2; }
+  .legend .lval { grid-column: 2; white-space: nowrap; }
+}
+@media print {
+  .legend li { break-inside: avoid; }
+}
+@media print {
+  .donut-wrap .donut { width: 112px; height: 112px; }
+  .legend { gap: 4px; }
+}
