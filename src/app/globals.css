@@ -1632,3 +1632,8 @@ input[aria-invalid="true"] { border-color: var(--danger); }
 .gl-chip.gl-c { background: #d0443d; }
 .gl-none { font-size: .85em; color: #8a8478; }
 @media print { .gl-chip, .gl-box { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .gl-year { break-inside: avoid; } }
+
+/* 부 제목 줄(번호표+제목)이 쪽 경계에서 둘로 쪼개져 번호표만 쪽 아래에 남는 일을 막는다 */
+@media print {
+  .part-head { break-inside: avoid; page-break-inside: avoid; break-after: avoid; page-break-after: avoid; }
+}
