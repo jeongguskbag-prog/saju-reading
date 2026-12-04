@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { Pillar, SajuChart } from "@/lib/saju/calc";
+import { ELEMENT_COLORS } from "@/lib/saju/lucky-color";
 import { ELEMENTS, STEM_ELEMENT, type Element } from "@/lib/saju/constants";
 import { useT } from "./LocaleProvider";
 
@@ -284,6 +285,16 @@ export function YearFlowCard({ chart }: { chart: SajuChart }) {
       {a.reportYears.map((year) => (
         <div key={year} className="month-block">
           <h3>{t.monthlyTitle(year)}</h3>
+          <div className="month-strip" role="img" aria-label={t.monthlyTitle(year)}>
+            {a.monthly
+              .filter((m) => m.year === year)
+              .map((m) => (
+                <span key={m.startDate} className={`ms ${MK_CLASS[m.mark]}`}>
+                  <small>{Number(m.startDate.slice(5, 7))}월</small>
+                  <b>{MARK_ICON[m.mark]}</b>
+                </span>
+              ))}
+          </div>
           <table className="table months">
             <thead>
               <tr><th>{t.monthHead[0]}</th><th>{t.monthHead[1]}</th><th>{t.monthHead[2]}</th><th>{t.monthHead[3]}</th></tr>
@@ -308,17 +319,74 @@ export function YearFlowCard({ chart }: { chart: SajuChart }) {
   );
 }
 
+const COMPASS: { dir: string; key: string; x: number; y: number }[] = [
+  { dir: "북", key: "북", x: 50, y: 14 },
+  { dir: "동", key: "동", x: 86, y: 50 },
+  { dir: "남", key: "남", x: 50, y: 86 },
+  { dir: "서", key: "서", x: 14, y: 50 },
+];
+
+/** 방위 나침반: 행운 방위 글자를 강조한다(중앙이면 가운데 원). */
+function Compass({ direction }: { direction: string }) {
+  const center = direction.startsWith("중앙");
+  return (
+    <svg className="compass" viewBox="0 0 100 100" role="img" aria-label={direction}>
+      <circle cx="50" cy="50" r="44" fill="none" stroke="var(--el, #b0262c)" strokeOpacity=".35" strokeWidth="2" />
+      <path d="M50 10 L56 50 L50 90 L44 50 Z" fill="var(--el, #b0262c)" fillOpacity=".12" />
+      <path d="M10 50 L50 44 L90 50 L50 56 Z" fill="var(--el, #b0262c)" fillOpacity=".12" />
+      {COMPASS.map((c) => {
+        const on = !center && direction.startsWith(c.key);
+        return (
+          <g key={c.key}>
+            <circle cx={c.x} cy={c.y} r={on ? 11 : 8} fill={on ? "var(--el, #b0262c)" : "#fff"} stroke="var(--el, #b0262c)" strokeWidth="1.5" />
+            <text x={c.x} y={c.y + 4.5} textAnchor="middle" fontSize={on ? 13 : 11} fontWeight="700" fill={on ? "#fff" : "#444"}>{c.dir}</text>
+          </g>
+        );
+      })}
+      <circle cx="50" cy="50" r={center ? 11 : 5} fill={center ? "var(--el, #b0262c)" : "var(--el, #b0262c)"} fillOpacity={center ? 1 : 0.5} />
+      {center && <text x="50" y="54.5" textAnchor="middle" fontSize="12" fontWeight="700" fill="#fff">중</text>}
+    </svg>
+  );
+}
+
 export function LuckyCard({ chart }: { chart: SajuChart }) {
   const t = useT();
   const l = chart.analysis.lucky;
+  const swatches = ELEMENT_COLORS[l.element as Element]?.swatches ?? [];
+  const names = l.colors.split("·").map((n) => n.trim()).filter(Boolean);
+  const chips = names.map((n) => ({ name: n, hex: swatches.find((s) => s.name === n)?.hex ?? swatches[0]?.hex ?? "#ccc" }));
+  const nums = l.numbers.split(/[,，]\s*/).map((n) => n.trim()).filter(Boolean);
   return (
     <section className="card lucky" style={elVar(l.element)}>
       <h2>{t.luckyTitle}</h2>
+      <div className="lucky-visual">
+        <div className="lv-col">
+          <span className="lv-label">{t.luckyColors}</span>
+          <div className="lv-chips">
+            {chips.map((c) => (
+              <span key={c.name} className="lv-chip">
+                <i style={{ background: c.hex }} aria-hidden />
+                <b>{c.name}</b>
+              </span>
+            ))}
+          </div>
+        </div>
+        <div className="lv-col">
+          <span className="lv-label">{t.luckyNumbers}</span>
+          <div className="lv-balls">
+            {nums.map((n) => (
+              <span key={n} className="lv-ball">{n}</span>
+            ))}
+          </div>
+        </div>
+        <div className="lv-col lv-dir">
+          <span className="lv-label">{t.luckyDirection}</span>
+          <Compass direction={l.direction} />
+          <b>{l.direction}</b>
+        </div>
+      </div>
       <div className="kv">
         <div><span>{t.luckyElement}</span><b><i className="swatch" aria-hidden />{t.el(l.element)}</b></div>
-        <div><span>{t.luckyColors}</span><b>{l.colors}</b></div>
-        <div><span>{t.luckyNumbers}</span><b>{l.numbers}</b></div>
-        <div><span>{t.luckyDirection}</span><b>{l.direction}</b></div>
       </div>
       <p className="muted" style={{ margin: "10px 0 0" }}>{t.luckyHabits(l.habits)}</p>
     </section>

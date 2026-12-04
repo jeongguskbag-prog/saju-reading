@@ -1,6 +1,6 @@
 import { lifeLabel } from "@/lib/life";
 import { CONCERN_LABEL } from "@/lib/concern";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import type { SajuChart } from "@/lib/saju/calc";
 import { chaptersFor, CHAPTER_KEYS, withYears, type Chapter, type ChapterKey, type Intro, type PartKey, type ReportPartKey, type PartResult } from "@/lib/report-shared";
 import { AnalysisCard, DaeunCard, ElementCard, LuckyCard, PillarsCard, YearFlowCard } from "./ChartView";
@@ -263,17 +263,34 @@ function useHanja() {
       : text.split(/([\u3400-\u9FFF\uF900-\uFAFF]+)/).map((part, i) => (i % 2 ? <span key={i} className="hz">{part}</span> : part));
 }
 
+/** 한 문단의 첫 문장과 나머지로 나눈다. 첫 문장이 너무 짧거나 길면 나누지 않는다. */
+export function splitLead(p: string): { first: string; rest: string } | null {
+  const m = p.match(/^(.{14,110}?[.!?])\s+(\S[\s\S]*)$/);
+  if (!m) return null;
+  return { first: m[1], rest: m[2] };
+}
+
 function ChapterText({ chapter }: { chapter: Chapter }) {
   const t = useT();
   const hz = useHanja();
+  const locale = useLocale();
   return (
     <section className="card chapter">
       {chapter.sections.map((s, i) => (
         <article key={i} className="section">
           <h3>{hz(s.heading)}</h3>
-          {s.paragraphs.map((p, j) => (
-            <p key={j}>{hz(p)}</p>
-          ))}
+          {s.paragraphs.map((p, j) => {
+            // 각 항목의 첫 문장은 큰 인용 카드로 보여 준다(그림처럼 눈에 먼저 들어오는 요약 한 줄).
+            const lead = j === 0 && locale === "ko" ? splitLead(p) : null;
+            return lead ? (
+              <Fragment key={j}>
+                <blockquote className="lead-quote">{hz(lead.first)}</blockquote>
+                {lead.rest && <p>{hz(lead.rest)}</p>}
+              </Fragment>
+            ) : (
+              <p key={j}>{hz(p)}</p>
+            );
+          })}
         </article>
       ))}
       {chapter.actionPlan.length > 0 && (

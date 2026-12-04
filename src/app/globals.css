@@ -1588,3 +1588,31 @@ input[aria-invalid="true"] { border-color: var(--danger); }
 @media print { #result { zoom: 1 !important; } }
 .zoomed .donut-wrap { grid-template-columns: 1fr !important; justify-items: center; gap: 12px; }
 .zoomed .legend { width: 100%; }
+
+/* ===== 그림 요소: 핵심 한 줄 카드 · 월별 색 띠 · 행운 색 칩·구슬·나침반 ===== */
+.lead-quote { position: relative; margin: 6px 0 14px; padding: 14px 18px 14px 46px; border-radius: 12px; background: linear-gradient(135deg, #fbf3ea, #f6ebe0); border: 1px solid #ecd9c4; border-left: 5px solid #b0262c; font-size: 1.06em; line-height: 1.7; font-weight: 600; color: #2b2118; word-break: keep-all; }
+.lead-quote::before { content: "\201C"; position: absolute; left: 12px; top: -2px; font-family: "Noto Serif KR", serif; font-size: 52px; line-height: 1; color: #b0262c; opacity: .55; }
+.month-strip { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin: 6px 0 12px; }
+.month-strip .ms { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0 5px; border-radius: 8px; border: 1px solid transparent; }
+.month-strip .ms small { font-size: .72em; font-weight: 700; opacity: .85; }
+.month-strip .ms b { font-size: 1.05em; line-height: 1; }
+.month-strip .mk-good { background: #e2f3e6; color: #1f7a3a; border-color: #bfe3c8; }
+.month-strip .mk-mid { background: #f1efe9; color: #6b6558; border-color: #dcd8cc; }
+.month-strip .mk-care { background: #fbe4e1; color: #b0262c; border-color: #f2c1bb; }
+.lucky-visual { display: grid; grid-template-columns: 1.3fr .8fr 1fr; gap: 14px; align-items: start; margin: 4px 0 14px; padding: 14px; border-radius: 14px; background: color-mix(in srgb, var(--el, #b0262c) 8%, #fff); border: 1px solid color-mix(in srgb, var(--el, #b0262c) 25%, #fff); }
+.lv-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.lv-label { font-size: .8em; font-weight: 700; color: #7a6f60; }
+.lv-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.lv-chip { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.lv-chip i { width: 38px; height: 38px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.18), 0 2px 5px rgba(0,0,0,.18); }
+.lv-chip b { font-size: .8em; }
+.lv-balls { display: flex; flex-wrap: wrap; gap: 8px; }
+.lv-ball { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--el, #b0262c); color: #fff; font-weight: 800; font-size: 1.1em; box-shadow: 0 2px 5px rgba(0,0,0,.2); }
+.lv-dir { align-items: center; text-align: center; }
+.compass { width: 96px; height: 96px; }
+@media print {
+  .lead-quote { break-inside: avoid; }
+  .lucky-visual { break-inside: avoid; }
+  .lv-chip i, .lv-ball { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+@media (max-width: 520px) { .lucky-visual { grid-template-columns: 1fr 1fr; } .lv-dir { grid-column: 1 / -1; } }
