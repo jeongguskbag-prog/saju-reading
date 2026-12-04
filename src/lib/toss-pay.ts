@@ -52,6 +52,11 @@ const cancelError = () => Object.assign(new Error("결제를 취소했습니다.
 
 /** 주문으로 토스 결제를 연다. 성공하면 /pay/success 로 넘어가므로 돌아오지 않는다. */
 export async function requestTossPayment(order: TossOrder, method: "CARD" | "TRANSFER" | "MOBILE_PHONE" = "CARD"): Promise<void> {
+  // 100% 쿠폰으로 0원인 주문은 결제창 없이 바로 완료 화면으로 보낸다(서버가 쿠폰을 다시 확인한다).
+  if (order.amount === 0) {
+    location.href = `/pay/success?paymentKey=${encodeURIComponent(`FREE-${order.orderId}`)}&orderId=${encodeURIComponent(order.orderId)}&amount=0`;
+    return;
+  }
   const TossPayments = await loadSdk();
   const toss = TossPayments(order.clientKey);
   const common = {

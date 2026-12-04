@@ -27,7 +27,7 @@ describe("할인 쿠폰", () => {
   it("만들 때 값을 확인하고 같은 코드는 막는다", async () => {
     await expect(createCoupon({ code: "a" , percent: 10 }, NOW)).rejects.toThrow("3~24자");
     await expect(createCoupon({ code: "BOTH", percent: 10, amountOff: 1000 }, NOW)).rejects.toThrow("하나만");
-    await expect(createCoupon({ code: "BIG", percent: 95 }, NOW)).rejects.toThrow("1~90");
+    await expect(createCoupon({ code: "BIG", percent: 101 }, NOW)).rejects.toThrow("1~100");
     await expect(createCoupon({ code: "OLD", percent: 10, expiresAt: "2026-01-01" }, NOW)).rejects.toThrow("지났습니다");
     const c = await createCoupon({ code: "welcome10", percent: 10, expiresAt: "2026-12-31" }, NOW);
     expect(c.code).toBe("WELCOME10");
@@ -68,5 +68,18 @@ describe("할인 쿠폰", () => {
     vi.stubGlobal("fetch", toss({ code: "REJECT_CARD_PAYMENT", message: "한도 초과" }, 400));
     await expect(confirmOrder({ paymentKey: "pk", orderId: o.id, amount: o.amount })).rejects.toThrow();
     expect(await couponUses("BACK")).toBe(0);
+  });
+
+  it("100% 쿠폰은 토스 결제 없이 0원 주문이 끝나고, 다른 결제 키로는 끝낼 수 없다", async () => {
+    await createCoupon({ code: "FREE100", percent: 100, maxUses: 2 }, NOW);
+    const o = await createOrder(input, "a@b.co", "full", NOW, undefined, "010-1234-5678", ["email"], undefined, undefined, "free100");
+    expect(o.amount).toBe(0);
+    const tossCall = vi.fn();
+    vi.stubGlobal("fetch", tossCall);
+    await expect(confirmOrder({ paymentKey: "pk_fake", orderId: o.id, amount: 0 })).rejects.toThrow();
+    const done = await confirmOrder({ paymentKey: `FREE-${o.id}`, orderId: o.id, amount: 0 });
+    expect(done.order.status).toBe("paid");
+    expect(done.order.token).toBeTruthy();
+    expect(tossCall).not.toHaveBeenCalled();
   });
 });

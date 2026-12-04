@@ -5,7 +5,7 @@ import { PRODUCTS, type ProductId } from "./product";
 
 export interface Coupon {
   code: string;
-  /** 할인율(%, 1~90) 또는 할인 금액(원) 중 하나 */
+  /** 할인율(%, 1~100, 100은 무료) 또는 할인 금액(원) 중 하나 */
   percent?: number;
   amountOff?: number;
   /** 비우면 모든 감정서 */
@@ -45,6 +45,8 @@ export function normalizeCode(raw: unknown): string | null {
 
 /** 할인 금액(10원 단위 내림, 결제 금액은 MIN_PAY 이상으로 남긴다) */
 export function discountFor(c: Pick<Coupon, "percent" | "amountOff">, price: number): number {
+  // 100% 쿠폰(관리자가 만든 무료 증정·내부 테스트용)은 결제 없이 주문을 끝낸다.
+  if (c.percent === 100) return price;
   const raw = c.percent ? (price * c.percent) / 100 : (c.amountOff ?? 0);
   const d = Math.floor(raw / 10) * 10;
   return Math.max(0, Math.min(d, price - MIN_PAY));
@@ -79,7 +81,7 @@ export async function createCoupon(input: {
   const percent = Number(input.percent) || undefined;
   const amountOff = Number(input.amountOff) || undefined;
   if (!percent === !amountOff) throw new CouponError("할인율(%)과 할인 금액(원) 중 하나만 적어 주세요.");
-  if (percent && !(Number.isInteger(percent) && percent >= 1 && percent <= 90)) throw new CouponError("할인율은 1~90 사이 정수로 적어 주세요.");
+  if (percent && !(Number.isInteger(percent) && percent >= 1 && percent <= 100)) throw new CouponError("할인율은 1~100 사이 정수로 적어 주세요.");
   if (amountOff && !(Number.isInteger(amountOff) && amountOff >= 100 && amountOff <= 500_000)) throw new CouponError("할인 금액을 확인해 주세요.");
   const ids = Array.isArray(input.productIds) ? input.productIds.filter((p): p is ProductId => typeof p === "string" && p in PRODUCTS) : [];
   let expiresAt: string | undefined;

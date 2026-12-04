@@ -303,9 +303,14 @@ export async function confirmOrder(
       throw error;
     }
   }
+  // 100% 쿠폰으로 0원이 된 주문: 결제창·토스 승인 없이 끝낸다(쿠폰은 서버에 저장된 100% 쿠폰만 해당).
+  const free = order.amount === 0 && order.coupon !== undefined && params.paymentKey === `FREE-${order.id}`;
+  if (order.amount === 0 && !free) throw new OrderError("결제 정보를 확인하지 못했습니다.", 400);
   let payment: TossPayment;
   try {
-    payment = await tossConfirm(params.paymentKey, order.id, order.amount);
+    payment = free
+      ? { orderId: order.id, status: "DONE", totalAmount: 0, method: "무료 쿠폰", approvedAt: now.toISOString() }
+      : await tossConfirm(params.paymentKey, order.id, order.amount);
   } catch (error) {
     if (order.coupon) await releaseCouponUse(order.coupon.code).catch(() => undefined);
     throw error;
@@ -313,7 +318,7 @@ export async function confirmOrder(
   if (payment.status !== "DONE" || payment.totalAmount !== order.amount || payment.orderId !== order.id) {
     throw new OrderError("결제 승인 결과가 주문과 맞지 않습니다. 고객센터로 문의해 주세요.", 502);
   }
-  if (opts.reviewOnly) {
+  if (opts.reviewOnly && !free) {
     // 심사용 테스트 결제: 승인까지 확인한 뒤 바로 취소하고, 감정서·선물·질문권은 만들지 않는다.
     await tossCancel(params.paymentKey, order.id, "정식 오픈 전 테스트 결제 자동 취소");
     if (order.coupon) await releaseCouponUse(order.coupon.code).catch(() => undefined);
@@ -406,7 +411,7 @@ export async function cancelOrder(orderId: string, reason: string, now = new Dat
   if (order.gift && !order.gift.redeemedOrderId && !(await requireStore().setIfAbsent(`gift-redeem:${order.gift.code}`, now.toISOString(), 600))) {
     throw new OrderError("받는 분이 지금 선물을 받는 중입니다. 잠시 뒤 다시 확인해 주세요.", 409);
   }
-  await tossCancel(order.paymentKey, order.id, reason);
+  if (order.amount > 0) await tossCancel(order.paymentKey, order.id, reason);
   const cancelled: Order = { ...order, status: "cancelled", cancelledAt: now.toISOString(), cancelReason: reason.slice(0, 200) };
   if (order.coupon) await releaseCouponUse(order.coupon.code).catch(() => undefined);
   await requireStore().set(orderKey(order.id), cancelled);
