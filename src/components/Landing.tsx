@@ -22,6 +22,7 @@ import ReviewsSection from "./ReviewsSection";
 import TopicCards from "./TopicCards";
 import { Basis, Compare, Excerpt, FlowBand, ForWhom, HowWeRead, PART_QUESTIONS, Receive } from "./LandingStory";
 import StickyCta from "./StickyCta";
+import Showcase from "./Showcase";
 import FoldHashOpener from "./FoldHashOpener";
 import TopicBanner from "./TopicBanner";
 import BottomNav from "./BottomNav";
@@ -46,6 +47,12 @@ function Fold({ label, hint, children, id }: { label: string; hint?: string; chi
     </details>
   );
 }
+
+const SAMPLE_THUMB: Partial<Record<string, string>> = {
+  full: "/samples/full-sample-p1.jpg",
+  core: "/samples/core-sample-p1.jpg",
+  naming: "/samples/naming-sample-p1.jpg",
+};
 
 const HANJA_NUM = ["一", "二", "三", "四", "五"];
 
@@ -116,6 +123,7 @@ export default function Landing({ form, checkoutOpen = false, site = "ko", revie
         </div>
       </header>
 
+      {site === "ko" && <Showcase />}
       {site === "ko" && <TopicBanner />}
       {site === "ko" && <TasteBanner />}
       {site === "ko" && <SeasonBanner />}
@@ -198,6 +206,7 @@ export default function Landing({ form, checkoutOpen = false, site = "ko", revie
             return (
               <div key={id} className={`lp-plan${featured ? " paid" : ""}${available ? "" : " soon"}`}>
                 {featured && <span className="lp-pick">{L.pick}</span>}
+                {site === "ko" && SAMPLE_THUMB[id] && <img className="lp-plan-thumb" src={SAMPLE_THUMB[id]} alt={`${text.name} 표지`} width={300} loading="lazy" />}
                 <h3>{text.name}</h3>
                 {/* 해외 화면은 현지 화폐 가격이 정해질 때까지 가격을 적지 않는다 */}
                 {sales && <p className="lp-price">{won(p.price)}</p>}

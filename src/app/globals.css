@@ -1656,3 +1656,61 @@ input[aria-invalid="true"] { border-color: var(--danger); }
 .nv-grid.ok { background: #e2f3e6; border-color: #bfe3c8; color: #1f7a3a; }
 .nv-grid.bad { background: #fbe4e1; border-color: #f2c1bb; color: #b0262c; }
 @media print { .naming-visual, .score-gauge { break-inside: avoid; } .nv-char, .nv-grid { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+
+/* ── 2026-12 사이트 새 단장: 큰 글씨 + 그림 먼저 ─────────────────────────── */
+.lp-showcase { padding: 56px 0 40px; background: var(--surface-2); }
+.lp-showcase .lp-inner { padding: 0 24px; }
+.lp-showcase h2 { font-size: clamp(30px, 6vw, 42px); }
+.lp-showcase .lp-lead { margin-bottom: 20px; }
+.sc-row { list-style: none; margin: 0; padding: 4px 24px 16px; display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+.sc-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.sc-row li { flex: 0 0 min(78vw, 300px); scroll-snap-align: center; display: grid; gap: 6px; align-content: start; }
+.sc-row img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 8px 22px rgba(20, 30, 60, 0.16); background: #fff; }
+.sc-row b { font-family: var(--display); font-weight: 400; font-size: 22px; margin-top: 8px; }
+.sc-row span { font-size: 17px; line-height: 1.6; color: var(--text-2); word-break: keep-all; }
+.sc-note { margin: 4px auto 0; font-size: 15px; color: var(--text-3); }
+@media (min-width: 900px) { .sc-row { max-width: 1100px; margin: 0 auto; } .sc-row li { flex-basis: 240px; } }
+
+.lp-plan-thumb { width: 112px; height: auto; border-radius: 6px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(20, 30, 60, 0.18); }
+
+/* 글씨를 한 단계씩 키운다(읽는 분 대부분이 연세가 있으십니다) */
+.lp-hero-sub { font-size: 20px; line-height: 1.7; }
+.lp-hero-ask { font-size: 18px; }
+.lp-lead { font-size: 19px; line-height: 1.75; }
+.lp-note { font-size: 16px; }
+.lp-tiers b { font-size: 24px; }
+.lp-tiers p { font-size: 17px; line-height: 1.6; }
+.lp-share { font-size: 18px; }
+.lp-plan h3 { font-size: 25px; }
+.lp-price { font-size: 40px; }
+.lp-plan-sum { font-size: 18px; line-height: 1.65; }
+.lp-plan-parts { font-size: 16px; }
+.lp-wait { font-size: 15px; }
+.lp-pick { font-size: 14px; padding: 3px 12px; }
+.lp-steps li { font-size: 18px; grid-template-columns: 38px 1fr; }
+.lp-steps li::before { width: 34px; height: 34px; }
+.lp-trust-head { font-size: 22px; }
+.lp-trust-grid li > p:last-child, .lp-pledge li { font-size: 17px; }
+.lp-faq summary { font-size: 20px; }
+.lp-faq p { font-size: 18px; }
+.lp-fold > summary b { font-size: 19px; }
+.lp-fold > summary span { font-size: 15px; }
+.lp-cta, .lp-cta-ghost { font-size: 18px; min-height: 54px; }
+.lp-products .lp-cta, .lp-products .lp-cta-ghost { width: 100%; justify-content: center; text-align: center; }
+
+/* 신청(주문) 화면: 입력칸·버튼을 크게 */
+.field label, .field .label { font-size: 17px; margin-bottom: 8px; }
+input[type="text"], input[type="number"], input[type="email"], input[type="tel"], select { font-size: 19px; min-height: 52px; }
+.segmented button { font-size: 18px; min-height: 52px; }
+.btn-primary { font-size: 20px; min-height: 58px; }
+.btn-secondary { font-size: 18px; min-height: 52px; }
+.plan-name { font-size: 20px; }
+.plan-price { font-size: 19px; }
+.plan-sum { font-size: 16px; line-height: 1.6; }
+.plan-option { padding: 16px 16px; }
+.plan-option.on { padding: 15px 15px; }
+.plan-wait { font-size: 14px; }
+.purchase-basis { font-size: 16px; line-height: 1.7; }
+/* 함께 보는 감정서: 긴 설명은 접고 가격·한 줄 소개만 크게 */
+.lp-extras .lp-plan-parts { display: none; }
+.lp-extras .lp-plan { gap: 10px; padding: 22px 20px; }
