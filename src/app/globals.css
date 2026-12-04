@@ -1510,3 +1510,19 @@ input[aria-invalid="true"] { border-color: var(--danger); }
   .table.months td, .table.months th { padding-top: 5px; padding-bottom: 5px; }
   .table.months .mk { padding: 0 12px; }
 }
+
+/* 대운·세운·행운 카드에 색을 입혀 보기 좋게. 인쇄에서도 색이 나오게 한다. */
+.daeun .item, .year-scores > div, .kv > div { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.daeun .item { background: color-mix(in srgb, var(--el, #999) 11%, var(--surface)); border-color: color-mix(in srgb, var(--el, #999) 38%, var(--border)); }
+.daeun .item .gz { color: color-mix(in srgb, var(--el, #333) 70%, #222); }
+.daeun .item.current { background: color-mix(in srgb, var(--accent) 9%, var(--surface)); border-color: var(--accent); }
+.year-scores > div:nth-child(1) { background: #fff5dc; border-color: #ecd59a; }
+.year-scores > div:nth-child(2) { background: #e6eefb; border-color: #b8cbee; }
+.year-scores > div:nth-child(1) b { color: #9a6a00; }
+.year-scores > div:nth-child(2) b { color: #2a5fae; }
+.kv > div:nth-child(1) { background: #e3f4e9; border-color: #b9e0c8; }
+.kv > div:nth-child(2) { background: #fff5dc; border-color: #ecd59a; }
+.kv > div:nth-child(3) { background: #e6eefb; border-color: #b8cbee; }
+.kv > div:nth-child(4) { background: #fdeaea; border-color: #f2c3c5; }
+.kv > div:nth-child(5) { background: #efe9f8; border-color: #d4c7ea; }
+.card.lucky .kv > div:nth-child(1) { background: color-mix(in srgb, var(--el) 14%, var(--surface)); border-color: color-mix(in srgb, var(--el) 45%, var(--border)); }

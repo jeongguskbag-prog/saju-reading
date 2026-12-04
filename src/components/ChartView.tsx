@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import type { Pillar, SajuChart } from "@/lib/saju/calc";
-import { ELEMENTS, type Element } from "@/lib/saju/constants";
+import { ELEMENTS, STEM_ELEMENT, type Element } from "@/lib/saju/constants";
 import { useT } from "./LocaleProvider";
 
 const elVar = (e: Element) => ({ "--el": `var(--el-${e})` }) as CSSProperties;
@@ -249,7 +249,7 @@ export function DaeunCard({ chart }: { chart: SajuChart }) {
       </p>
       <div className="daeun">
         {daeun.periods.map((p) => (
-          <div key={p.startYear} className={`item${daeun.current?.startYear === p.startYear ? " current" : ""}`}>
+          <div key={p.startYear} className={`item${daeun.current?.startYear === p.startYear ? " current" : ""}`} style={elVar(STEM_ELEMENT[p.stem])}>
             <div className="age">{t.age(p.startAge)}</div>
             <div className="gz">{p.stem}{p.branch}</div>
             {t.ganzhiReading(p.ko) !== null && <div>{p.ko}</div>}
