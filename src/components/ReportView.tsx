@@ -65,26 +65,34 @@ function GlanceCard({ chart, intro }: { chart: SajuChart; intro: Intro }) {
     const pick = (mark: "좋음" | "주의") => ms.filter((m) => m.mark === mark).map((m) => `${Number(m.startDate.slice(5, 7))}월`);
     return { year, good: pick("좋음"), care: pick("주의") };
   });
-  const list = (xs: string[]) => (xs.length ? xs.join(", ") : "뚜렷한 달 없음");
+  const chips = (xs: string[], cls: string) =>
+    xs.length ? (
+      <span className="gl-chips">
+        {xs.map((m) => (
+          <b key={m} className={`gl-chip ${cls}`}>{m}</b>
+        ))}
+      </span>
+    ) : (
+      <span className="gl-none">뚜렷한 달 없음</span>
+    );
   return (
     <section className="card glance-card">
       <h2>한눈에 보기</h2>
       {chart.input.concern && <p className="glance-concern">가장 궁금하신 것 · <b>{CONCERN_LABEL[chart.input.concern]}</b></p>}
       <p className="glance-keys">{intro.coverKeywords.slice(0, 3).join(" · ")}</p>
-      <table className="table months">
-        <thead>
-          <tr><th>해</th><th>좋은 흐름의 달</th><th>살펴볼 달</th></tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.year}>
-              <td>{r.year}년</td>
-              <td className="mark 좋음">{list(r.good)}</td>
-              <td className="mark 주의">{list(r.care)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      {rows.map((r) => (
+        <div key={r.year} className="gl-year">
+          <div className="gl-yl">{r.year}년</div>
+          <div className="gl-box gl-good">
+            <span className="gl-title">● 좋은 흐름의 달</span>
+            {chips(r.good, "gl-g")}
+          </div>
+          <div className="gl-box gl-care">
+            <span className="gl-title">▲ 살펴볼 달</span>
+            {chips(r.care, "gl-c")}
+          </div>
+        </div>
+      ))}
       <p className="muted" style={{ margin: "8px 0 0" }}>달은 절기(절입일) 기준이며, 자세한 달별 풀이는 뒤쪽 월별 흐름표에 있습니다.</p>
     </section>
   );

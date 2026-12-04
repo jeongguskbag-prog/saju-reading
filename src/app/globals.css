@@ -1616,3 +1616,19 @@ input[aria-invalid="true"] { border-color: var(--danger); }
   .lv-chip i, .lv-ball { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
 @media (max-width: 520px) { .lucky-visual { grid-template-columns: 1fr 1fr; } .lv-dir { grid-column: 1 / -1; } }
+
+/* 한눈에 보기: 해마다 '좋은 달'은 초록, '살펴볼 달'은 빨강 칩으로 */
+.gl-year { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 14px; }
+.gl-yl { grid-column: 1 / -1; font-weight: 800; font-size: 1.05em; padding-left: 10px; border-left: 4px solid #b0262c; line-height: 1.2; }
+.gl-box { border-radius: 12px; padding: 10px 10px 12px; min-width: 0; }
+.gl-good { background: #e9f6ec; border: 1px solid #bfe3c8; }
+.gl-care { background: #fdeceb; border: 1px solid #f2c1bb; }
+.gl-title { display: block; font-size: .82em; font-weight: 800; margin-bottom: 8px; }
+.gl-good .gl-title { color: #1f7a3a; }
+.gl-care .gl-title { color: #b0262c; }
+.gl-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.gl-chip { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: .95em; font-weight: 800; color: #fff; }
+.gl-chip.gl-g { background: #2f9e53; }
+.gl-chip.gl-c { background: #d0443d; }
+.gl-none { font-size: .85em; color: #8a8478; }
+@media print { .gl-chip, .gl-box { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .gl-year { break-inside: avoid; } }
