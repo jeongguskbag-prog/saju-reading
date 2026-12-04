@@ -83,7 +83,7 @@ ${css}
 .tsz button.on { background: #b0262c; border-color: #b0262c; color: #fff; }
 .zoomed .donut-wrap { grid-template-columns: 1fr !important; justify-items: center; gap: 12px; }
 .zoomed .legend { width: 100%; }
-@media print { .tsz { display: none !important; } }
+@media print { .tsz { display: none !important; } main { zoom: 1 !important; max-width: none !important; } }
 </style>
 </head>
 <body>
@@ -91,21 +91,31 @@ ${css}
 ${clone.outerHTML}
 </main>
 <div class="tsz" role="group" aria-label="글씨 크기">
-<button type="button" data-z="1">보통</button><button type="button" data-z="1.3">크게</button><button type="button" data-z="1.6">아주 크게</button>
+<button type="button" data-z="1">보통</button><button type="button" data-z="L">크게</button><button type="button" data-z="XL">아주 크게</button>
 </div>
 <script>
 (function(){
-  var key="chungirok-zoom", z="1.3";
-  try { z = localStorage.getItem(key) || z; } catch(e) {}
-  function apply(v){
-    var m = document.querySelector("main"); m.style.zoom = v; m.className = m.className.replace(/ ?zoomed/g, "") + (v !== "1" ? " zoomed" : "");
+  var key="chungirok-zoom", lv="L";
+  try { var sv = localStorage.getItem(key); if (sv === "1") lv = "1"; else if (sv === "XL" || sv === "1.6") lv = "XL"; } catch(e) {}
+  // '크게'는 PDF와 같은 크기·줄 나눔(PDF 한 쪽 = 너비 344 기준 2배). 좁은 화면(휴대폰)에서는 최소 1.3배.
+  function scale(l){
+    if (l === "1") return 1;
+    var base = Math.max(1.3, Math.min(window.innerWidth, 752) / 376);
+    return l === "XL" ? base * 1.23 : base;
+  }
+  function apply(l, save){
+    var m = document.querySelector("main"), z = scale(l);
+    m.style.zoom = z; m.style.maxWidth = z > 1 ? "376px" : "";
+    m.className = m.className.replace(/ ?zoomed/g, "") + (z > 1 ? " zoomed" : "");
     var bs = document.querySelectorAll(".tsz button");
-    for (var i=0;i<bs.length;i++) bs[i].className = bs[i].getAttribute("data-z")===v ? "on" : "";
-    try { localStorage.setItem(key, v); } catch(e) {}
+    for (var i=0;i<bs.length;i++) bs[i].className = bs[i].getAttribute("data-z")===l ? "on" : "";
+    lv = l;
+    if (save) { try { localStorage.setItem(key, l); } catch(e) {} }
   }
   var bs = document.querySelectorAll(".tsz button");
-  for (var i=0;i<bs.length;i++) bs[i].addEventListener("click", function(){ apply(this.getAttribute("data-z")); });
-  apply(z);
+  for (var i=0;i<bs.length;i++) bs[i].addEventListener("click", function(){ apply(this.getAttribute("data-z"), true); });
+  window.addEventListener("resize", function(){ apply(lv, false); });
+  apply(lv, false);
 })();
 </script>
 </body>
