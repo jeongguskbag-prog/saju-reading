@@ -34,7 +34,7 @@ const SAMPLES: Partial<Record<ProductId, { file: string; pages: number; thumbs: 
   naming: {
     file: "/samples/naming-sample.pdf",
     pages: 11,
-    real: "실제 작명록은 이름 풀이 분량에 따라 보통 11~15쪽입니다.",
+    real: "실제 작명록은 이름 풀이 분량에 따라 보통 10~14쪽입니다.",
     who: "가상의 의뢰 ‘김○○’(2026년 9월 3일생 여아, 느낌: 지혜로운·따뜻한)",
     thumbs: [
       { src: "/samples/naming-sample-p1.jpg", label: "표지" },
