@@ -36,11 +36,11 @@ export default function AdminCoupons({ rows, products }: { rows: AdminCouponRow[
   async function create(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
-    const product = String(f.get("product") ?? "");
+    const picked = f.getAll("product").map(String).filter(Boolean);
     const ok = await post({
       code: f.get("code"),
       [kind]: Number(f.get("value")),
-      ...(product ? { productIds: [product] } : {}),
+      ...(picked.length ? { productIds: picked } : {}),
       expiresAt: f.get("expiresAt") || undefined,
       maxUses: Number(f.get("maxUses")) || undefined,
       note: f.get("note") || undefined,
@@ -71,17 +71,15 @@ export default function AdminCoupons({ rows, products }: { rows: AdminCouponRow[
           {kind === "percent" ? "할인율(%)" : "할인 금액(원)"}
           <input name="value" type="number" required min={1} />
         </label>
-        <label>
-          대상 상품
-          <select name="product" defaultValue="">
-            <option value="">모든 감정서</option>
-            {products.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.name}
-              </option>
-            ))}
-          </select>
-        </label>
+        <fieldset className="admin-coupon-products">
+          <legend>대상 상품 (여러 개 고를 수 있어요. 아무것도 안 고르면 모든 감정서)</legend>
+          {products.map((p) => (
+            <label key={p.id} style={{ display: "flex", gap: 8, alignItems: "center" }}>
+              <input type="checkbox" name="product" value={p.id} />
+              {p.name}
+            </label>
+          ))}
+        </fieldset>
         <label>
           기한(이날까지)
           <input name="expiresAt" type="date" />
