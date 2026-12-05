@@ -1807,3 +1807,6 @@ input[type="text"], input[type="number"], input[type="email"], input[type="tel"]
 .report::before { content: ""; position: fixed; left: 50%; top: 50%; width: min(78vw, 120mm); aspect-ratio: 1; transform: translate(-50%, -50%); background: url(/brand/emblem.svg) center / contain no-repeat; opacity: .22; pointer-events: none; z-index: 1; }
 .report .cover { z-index: 2; }
 @media print { .report::before { width: 130mm; opacity: .26; } }
+
+/* 표지: 한가운데에 남색·금빛 태극 문양 메달을 깔고 글씨는 그 위에 얹는다. */
+.cover::before { content: ""; position: absolute; left: 50%; top: 50%; width: min(78%, 120mm); aspect-ratio: 1; transform: translate(-50%, -50%); background: url(/brand/emblem-icon.svg) center / contain no-repeat; opacity: .4; pointer-events: none; }
