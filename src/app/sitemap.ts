@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { CANONICAL_ORIGIN } from "@/lib/canonical";
+import { STORIES } from "@/lib/stories";
 
 /** 검색 엔진에 알릴 공개 페이지 목록 */
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -15,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/today", 0.8, "daily"),
     page("/guide", 0.7, "monthly"),
     page("/gift", 0.6, "monthly"),
+    page("/story", 0.7, "weekly"),
+    ...STORIES.map((s) => page(`/story/${s.slug}`, 0.6, "monthly")),
     page("/zh-tw", 0.5, "weekly"),
     page("/zh-hk", 0.5, "weekly"),
     page("/en", 0.5, "weekly"),

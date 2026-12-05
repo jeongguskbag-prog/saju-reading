@@ -1714,3 +1714,34 @@ input[type="text"], input[type="number"], input[type="email"], input[type="tel"]
 /* 함께 보는 감정서: 긴 설명은 접고 가격·한 줄 소개만 크게 */
 .lp-extras .lp-plan-parts { display: none; }
 .lp-extras .lp-plan { gap: 10px; padding: 22px 20px; }
+
+/* 둘러보기(이야기) 코너: 눌러 읽는 카드와 네 컷 만화 */
+.st-strip { padding-block: 40px; }
+.st-group { margin: 28px 0 0; }
+.st-group h3, .st-group h2 { font-size: 24px; margin: 0 0 12px; }
+.st-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.st-cards > li { min-width: 0; }
+.st-card { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 20px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); color: var(--text); text-decoration: none; border-top: 6px solid var(--accent); transition: transform .15s, box-shadow .15s; }
+.st-card:hover, .st-card:focus-visible { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,.12); }
+.st-card.product { border-top-color: var(--el-earth); }
+.st-card.curious { border-top-color: var(--el-water); }
+.st-card b { font-size: 21px; line-height: 1.4; word-break: keep-all; }
+.st-card span { font-size: 17px; line-height: 1.6; color: var(--text-2); word-break: keep-all; flex: 1; }
+.st-card em { font-style: normal; font-weight: 700; font-size: 17px; color: var(--accent); }
+.st-all { margin: 24px 0 0; font-size: 19px; }
+.st-all a { color: var(--accent); font-weight: 700; }
+.st-page { max-width: 760px; margin: 0 auto; padding: 24px 0 48px; }
+.st-page h1 { font-size: 30px; line-height: 1.4; margin: 4px 0 16px; word-break: keep-all; }
+.st-kind { font-size: 17px; font-weight: 700; color: var(--accent); margin: 0; }
+.st-lead { font-size: 19px; color: var(--text-2); margin: 0 0 8px; }
+.st-comic { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 14px; counter-reset: cut; }
+.st-panel { counter-increment: cut; position: relative; display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; padding: 16px; border-radius: 16px; background: #f3debf; border: 3px solid #5a4630; color: #2a2926; }
+.st-panel.guest { grid-template-columns: 1fr 96px; }
+.st-panel.guest img { order: 2; }
+.st-panel::before { content: counter(cut); position: absolute; top: -12px; left: 12px; width: 30px; height: 30px; border-radius: 50%; background: #5a4630; color: #fff; font-weight: 700; display: grid; place-items: center; }
+.st-panel img { width: 96px; height: 96px; object-fit: cover; object-position: top; border-radius: 50%; border: 3px solid #5a4630; background: #f3debf; }
+.st-say { margin: 0; padding: 14px 16px; background: #fffaf0; border: 2px solid #5a4630; border-radius: 18px; font-size: 21px; line-height: 1.6; font-weight: 600; word-break: keep-all; }
+.st-body { font-size: 19px; line-height: 1.85; word-break: keep-all; }
+.st-cta { margin: 12px 0 28px; width: 100%; justify-content: center; text-align: center; }
+.st-more-h { font-size: 22px; margin: 8px 0 12px; }
+@media (max-width: 480px) { .st-panel, .st-panel.guest { grid-template-columns: 72px 1fr; } .st-panel.guest img { order: 0; } .st-panel img { width: 72px; height: 72px; } .st-say { font-size: 20px; } }

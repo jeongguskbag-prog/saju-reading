@@ -1,0 +1,227 @@
+// 홈페이지 "둘러보기" 코너의 이야기 모음. 문구를 바꿀 때는 여기만 고친다.
+// kind: reason = 사주를 보는 이유, product = 상품 이야기(만화), curious = 궁금증 풀이
+import type { ProductId } from "./product";
+
+export type StoryKind = "reason" | "product" | "curious";
+export type Speaker = "dosa" | "guest";
+
+export interface Story {
+  slug: string;
+  kind: StoryKind;
+  /** 목록 카드 제목(궁금증을 일으키는 한 줄) */
+  title: string;
+  /** 목록 카드 설명(한 줄) */
+  hook: string;
+  /** 만화 컷: 말하는 사람과 큰 말풍선 글 */
+  panels: { who: Speaker; say: string }[];
+  /** 만화 아래 짧은 풀이(문단) */
+  body: string[];
+  /** 이야기 끝 버튼. product가 있으면 가격도 보여 준다. */
+  cta: { label: string; href: string; product?: ProductId };
+}
+
+export const KIND_LABEL: Record<StoryKind, string> = {
+  reason: "사주를 보는 이유",
+  product: "상품 이야기",
+  curious: "궁금증 풀이",
+};
+
+export const STORIES: Story[] = [
+  {
+    slug: "why-big-decision",
+    kind: "reason",
+    title: "큰 결정 앞에서 왜 사주를 볼까",
+    hook: "이직, 이사, 투자… 망설일 때 보는 사람이 많아요",
+    panels: [
+      { who: "guest", say: "이직을 해야 할지 석 달째 망설이고 있어요." },
+      { who: "dosa", say: "사주는 답을 정해 주는 게 아니라, 올해 흐름이 어떤지 알려 주는 지도라네." },
+      { who: "guest", say: "움직일 때와 기다릴 때가 따로 있나요?" },
+      { who: "dosa", say: "그렇지. 때를 알면 같은 결정도 마음이 훨씬 가벼워진다네." },
+    ],
+    body: [
+      "큰 결정 앞에서는 누구나 불안합니다. 사주는 그 결정을 대신 내려 주지는 않지만, 올해와 내년이 어떤 흐름인지 미리 보여 주어 마음의 준비를 도와줍니다.",
+      "천기록은 열두 달 흐름을 그림으로 보여 드려서, 서두를 달과 살필 달을 한눈에 알 수 있어요.",
+    ],
+    cta: { label: "올해·내년 흐름 보러 가기", href: "/?p=core#saju-form", product: "core" },
+  },
+  {
+    slug: "why-tired",
+    kind: "reason",
+    title: "요즘 왜 이렇게 풀리지 않을까",
+    hook: "힘든 시기도 흐름이라는 걸 알면 마음이 편해져요",
+    panels: [
+      { who: "guest", say: "요즘 하는 일마다 꼬이는 것 같아요." },
+      { who: "dosa", say: "10년마다 바뀌는 큰 흐름이 있다네. 지금이 어느 구간인지부터 보세." },
+      { who: "guest", say: "그럼 계속 이러진 않는 거네요?" },
+      { who: "dosa", say: "겨울 다음엔 봄이 오지. 언제 바뀌는지 알면 견딜 힘이 생긴다네." },
+    ],
+    body: [
+      "사주에서는 사람의 운을 10년 단위의 대운과 해마다의 세운으로 봅니다. 힘든 시기가 내 탓만이 아니라 흐름의 한 구간이라는 걸 알면 마음이 한결 가벼워져요.",
+      "감정서에는 사주가 상대적으로 약한 부분을 보완하는 방법도 함께 담겨 있습니다.",
+    ],
+    cta: { label: "내 대운 흐름 보러 가기", href: "/?p=full#saju-form", product: "full" },
+  },
+  {
+    slug: "why-know-myself",
+    kind: "reason",
+    title: "나는 어떤 사람일까",
+    hook: "내가 왜 이런 성격인지 궁금했던 분께",
+    panels: [
+      { who: "guest", say: "저는 왜 이렇게 참기만 하는 걸까요?" },
+      { who: "dosa", say: "타고난 기운이 그렇다네. 약점이 아니라 쓰임이 있는 성향이야." },
+      { who: "guest", say: "그럼 어떻게 쓰면 좋을까요?" },
+      { who: "dosa", say: "나에게 많은 기운과 모자란 기운을 알면 길이 보인다네." },
+    ],
+    body: [
+      "사주의 오행 균형은 나에게 많은 기운과 모자란 기운을 보여 줍니다. 성격, 일하는 방식, 사람 관계에서 반복되는 모습을 이해하는 데 도움이 됩니다.",
+      "천기록은 다섯 유형 중 내가 어디인지 막대 그림으로 먼저 보여 드려요.",
+    ],
+    cta: { label: "내 사주 유형 무료로 보기", href: "/#saju-form" },
+  },
+  {
+    slug: "why-family",
+    kind: "reason",
+    title: "가족과 나는 잘 맞을까",
+    hook: "부부, 부모 자식, 동업자 사이가 궁금할 때",
+    panels: [
+      { who: "guest", say: "남편과 자꾸 부딪히는데, 우리 정말 안 맞는 걸까요?" },
+      { who: "dosa", say: "서로 다른 기운이라 부딪히는 것일 뿐, 나쁜 인연은 아니라네." },
+      { who: "guest", say: "어떻게 맞춰 가면 되나요?" },
+      { who: "dosa", say: "상대의 기운을 알면 말 한마디를 고르는 법이 달라지지." },
+    ],
+    body: [
+      "궁합은 맞다 안 맞다를 가르는 시험이 아닙니다. 두 사람의 기운이 어디에서 서로 돕고 어디에서 부딪히는지 알면, 관계를 풀어 가는 방법이 보입니다.",
+    ],
+    cta: { label: "두 사람 궁합 보러 가기", href: "/?p=gunghap#saju-form", product: "gunghap" },
+  },
+  {
+    slug: "why-gift",
+    kind: "reason",
+    title: "부모님께 드리는 마음 선물",
+    hook: "글씨 크게, 그림 가득. 어르신도 편히 읽으세요",
+    panels: [
+      { who: "guest", say: "부모님 생신 선물로 뭐가 좋을까요?" },
+      { who: "dosa", say: "올해 흐름을 큰 글씨 책자로 드리면 어떤가. 이야기 나눌 거리도 생기지." },
+      { who: "guest", say: "눈이 침침하신데 읽으실 수 있을까요?" },
+      { who: "dosa", say: "글씨를 크게 하고 그림으로 먼저 보이게 만든다네." },
+    ],
+    body: [
+      "천기록 감정서는 어르신도 읽기 편하도록 글씨를 크게 하고 그림과 색을 많이 넣었습니다. 선물하기로 보내시면 받는 분이 직접 생년월일을 넣어 받을 수 있어요.",
+    ],
+    cta: { label: "선물하기 보러 가기", href: "/gift" },
+  },
+  {
+    slug: "product-newyear",
+    kind: "product",
+    title: "2027년, 나는 어떤 한 해일까",
+    hook: "신년 운세록 이야기 (네 컷 만화)",
+    panels: [
+      { who: "guest", say: "새해가 오는데 내년엔 좀 나아질까요?" },
+      { who: "dosa", say: "열두 달을 하나씩 짚어 주마. 좋은 달은 초록, 살필 달은 빨강이라네." },
+      { who: "guest", say: "달마다 뭘 조심해야 하는지도 알려 주나요?" },
+      { who: "dosa", say: "재물·일·관계·건강까지 월별로 적어 주지. 한 해를 미리 걷는 셈일세." },
+    ],
+    body: [
+      "신년 운세록은 한 해의 총운과 월별 흐름, 조심할 시기와 잡을 시기를 그림으로 정리한 책자입니다. 연말과 새해 시작에 가장 많이 찾으시는 상품이에요.",
+    ],
+    cta: { label: "신년 운세록 보러 가기", href: "/?p=newyear#saju-form", product: "newyear" },
+  },
+  {
+    slug: "product-core",
+    kind: "product",
+    title: "핵심만 쏙, 명식록 이야기",
+    hook: "처음 보시는 분께 가장 많이 권하는 상품",
+    panels: [
+      { who: "guest", say: "사주는 처음인데 어느 걸 보면 좋을까요?" },
+      { who: "dosa", say: "타고난 본질과 오행 균형, 올해·내년 흐름만 담은 핵심 책자가 있다네." },
+      { who: "guest", say: "너무 어렵진 않나요?" },
+      { who: "dosa", say: "그림으로 먼저 보이니 쉽다네. 어려운 말은 풀어서 적어 둔다네." },
+    ],
+    body: [
+      "핵심 명식록은 사주 여덟 글자와 오행 균형, 그리고 올해와 내년의 흐름을 간결하게 담았습니다. 가볍게 시작하고 싶은 분께 알맞아요.",
+    ],
+    cta: { label: "핵심 명식록 보러 가기", href: "/?p=core#saju-form", product: "core" },
+  },
+  {
+    slug: "product-full",
+    kind: "product",
+    title: "평생의 흐름을 한 권으로, 종합 감정서",
+    hook: "재물·직업·관계·건강·시기까지 다섯 부 구성",
+    panels: [
+      { who: "guest", say: "이왕 보는 거, 제대로 자세히 보고 싶어요." },
+      { who: "dosa", say: "다섯 부로 나누어 평생의 흐름을 풀어 주는 책자가 있다네." },
+      { who: "guest", say: "좋은 얘기만 있는 건 아니겠죠?" },
+      { who: "dosa", say: "약한 부분도 숨기지 않고 어떻게 보완할지 함께 적어 준다네." },
+    ],
+    body: [
+      "종합 감정서는 타고난 본질부터 재물, 직업, 관계, 건강, 시기별 흐름까지 깊게 다룹니다. 좋은 점은 살리고 부족한 점은 보완하는 방법까지 담았어요.",
+    ],
+    cta: { label: "종합 감정서 보러 가기", href: "/?p=full#saju-form", product: "full" },
+  },
+  {
+    slug: "product-naming",
+    kind: "product",
+    title: "좋은 이름 하나가 달라지게 한다면",
+    hook: "작명록 이야기 (아기, 개명, 상호)",
+    panels: [
+      { who: "guest", say: "손주 이름을 지어 줘야 하는데 막막해요." },
+      { who: "dosa", say: "아이 사주에 모자란 기운을 이름 글자로 채워 주면 된다네." },
+      { who: "guest", say: "발음이나 한자 뜻도 따져 주나요?" },
+      { who: "dosa", say: "한자 뜻과 수리 길흉까지 그림으로 비교해 보여 준다네." },
+    ],
+    body: [
+      "작명록은 사주에 맞는 이름 후보를 한자와 뜻, 수리 길흉과 함께 보여 드립니다. 아기 이름뿐 아니라 개명을 고민하시는 분께도 쓰여요.",
+    ],
+    cta: { label: "작명록 보러 가기", href: "/?p=naming#saju-form", product: "naming" },
+  },
+  {
+    slug: "curious-samjae",
+    kind: "curious",
+    title: "삼재, 정말 있는 걸까",
+    hook: "띠로만 보는 옛 풍속, 사주로는 어떻게 볼까",
+    panels: [
+      { who: "guest", say: "올해 삼재라는데 정말 조심해야 하나요?" },
+      { who: "dosa", say: "삼재는 띠 하나로만 보는 옛 풍속이라네." },
+      { who: "guest", say: "그럼 믿지 않아도 되나요?" },
+      { who: "dosa", say: "사람마다 사주가 다르니 내 사주에서 그해가 어떤지가 더 중요하다네." },
+    ],
+    body: [
+      "삼재는 같은 띠의 모든 사람에게 똑같이 적용하는 풍속입니다. 사주는 태어난 해·달·날·시 여덟 글자로 보기 때문에, 같은 띠여도 사람마다 그해의 모습이 다릅니다.",
+    ],
+    cta: { label: "내 사주로 올해 확인하기", href: "/#saju-form" },
+  },
+  {
+    slug: "curious-daeun",
+    kind: "curious",
+    title: "대운이 바뀌면 인생이 바뀐다고?",
+    hook: "10년마다 오는 큰 흐름 이야기",
+    panels: [
+      { who: "guest", say: "대운이 뭔가요? 자꾸 듣긴 하는데요." },
+      { who: "dosa", say: "10년마다 바뀌는 큰 계절이라 보면 되네." },
+      { who: "guest", say: "그럼 바뀌는 해에 큰일이 생기나요?" },
+      { who: "dosa", say: "갑자기 바뀌기보다 서서히 옮겨 간다네. 미리 알면 준비할 수 있지." },
+    ],
+    body: [
+      "대운은 태어난 달을 기준으로 10년마다 바뀌는 흐름입니다. 언제 시작하는지는 사람마다 달라서, 같은 나이라도 지금의 계절이 서로 다를 수 있어요.",
+    ],
+    cta: { label: "내 대운 보러 가기", href: "/?p=full#saju-form", product: "full" },
+  },
+  {
+    slug: "curious-ddi",
+    kind: "curious",
+    title: "띠 운세와 사주는 뭐가 다를까",
+    hook: "같은 띠인데 왜 운이 다를까",
+    panels: [
+      { who: "guest", say: "저랑 같은 띠인 친구는 잘 풀리는데 저는 왜 이럴까요?" },
+      { who: "dosa", say: "띠는 태어난 해 하나일 뿐, 사주는 여덟 글자라네." },
+      { who: "guest", say: "그럼 여덟 글자가 다 다르면 운도 다른가요?" },
+      { who: "dosa", say: "그렇지. 그래서 사람마다 읽는 법이 달라지는 걸세." },
+    ],
+    body: [
+      "띠 운세는 열두 가지로만 나누지만, 사주는 해·달·날·시의 여덟 글자로 수만 가지 조합을 봅니다. 그래서 같은 띠여도 풀이가 다릅니다.",
+    ],
+    cta: { label: "내 사주 무료로 보기", href: "/#saju-form" },
+  },
+];
+
+export const getStory = (slug: string): Story | undefined => STORIES.find((s) => s.slug === slug);

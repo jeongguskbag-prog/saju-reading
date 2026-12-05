@@ -1,3 +1,4 @@
+import StoryStrip from "./StoryStrip";
 import type { ReactNode } from "react";
 import ExtraProducts from "./extras/ExtraProducts";
 import SeasonBanner from "./SeasonBanner";
@@ -127,6 +128,7 @@ export default function Landing({ form, checkoutOpen = false, site = "ko", revie
       {site === "ko" && <TopicBanner />}
       {site === "ko" && <TasteBanner />}
       {site === "ko" && <SeasonBanner />}
+      {site === "ko" && <StoryStrip />}
       <TrackVisit />
 
       {/* 재미로 보는 운세와 다른 점: 계산 자료와 명리학 근거를 첫 화면 바로 아래에서 강조한다. */}
