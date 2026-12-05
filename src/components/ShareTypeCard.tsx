@@ -6,6 +6,7 @@ import type { SajuChart } from "@/lib/saju/calc";
 import { gradeTiers } from "@/lib/saju/grade";
 import { BRANCH_ANIMAL, ELEMENT_KO, type Branch } from "@/lib/saju/constants";
 import { markOf } from "@/lib/saju/analysis";
+import { friendShareUrl } from "@/lib/friend";
 import ShareEventNote from "./ShareEventNote";
 
 const W = 1080;
@@ -228,7 +229,7 @@ export default function ShareTypeCard({ chart, extra, embedded = false }: { char
     try {
       const blob = await drawCard(chart, "image/png", extra);
       const file = new File([blob], "천기록_내사주유형.png", { type: "image/png" });
-      await navigator.share({ files: [file], title: "나의 사주 유형", text: "내 사주 유형 무료로 보기 → https://www.chungirok.com" });
+      await navigator.share({ files: [file], title: "나의 사주 유형", text: `내 사주 유형 무료로 보기 (처음 신청하면 3,000원 할인) → ${friendShareUrl()}` });
     } catch (error) {
       if ((error as Error).name !== "AbortError") setMsg("공유하지 못했습니다. '이미지 저장'으로 받은 뒤 올려 주세요.");
     } finally {
@@ -236,9 +237,21 @@ export default function ShareTypeCard({ chart, extra, embedded = false }: { char
     }
   }
 
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(friendShareUrl());
+      setMsg("친구에게 보낼 링크를 복사했어요. 이 링크로 들어온 친구는 처음 신청할 때 3,000원이 할인돼요.");
+    } catch {
+      setMsg(`아래 주소를 친구에게 보내 주세요: ${friendShareUrl()}`);
+    }
+  }
+
   const actions = (
     <>
       <div className="share-type-actions">
+        <button type="button" className="btn-secondary" onClick={copyLink}>
+          친구에게 링크 보내기 (3,000원 할인)
+        </button>
         <button type="button" className="btn-secondary" onClick={save} disabled={busy}>
           {busy ? "이미지 만드는 중…" : "이미지 저장"}
         </button>

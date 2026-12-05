@@ -1,6 +1,7 @@
 // 할인 쿠폰: 관리 화면에서 코드(할인율·금액, 기한, 사용 횟수, 대상 상품)를 만들고, 손님이 결제 전에 코드를 넣으면 금액을 깎는다.
 // 사용 횟수는 결제 승인 직전에 센다(승인 실패 시 되돌림). 비밀값 없음.
 import { requireStore } from "./store";
+import { FRIEND_CODE } from "./friend";
 import { PRODUCTS, type ProductId } from "./product";
 
 export interface Coupon {
@@ -56,8 +57,20 @@ export function describeCoupon(c: Pick<Coupon, "percent" | "amountOff">): string
   return c.percent ? `${c.percent}% 할인` : `${(c.amountOff ?? 0).toLocaleString("ko-KR")}원 할인`;
 }
 
+/** 친구에게 공유하는 링크에 붙는 상시 쿠폰(관리 화면에서 만들지 않아도 항상 있다). 9,900원 이상 상품에만 쓴다. */
+const FRIEND_COUPON: Coupon = {
+  code: FRIEND_CODE,
+  amountOff: 3000,
+  productIds: ["core", "full", "naming", "gunghap", "newyear"],
+  expiresAt: "2027-06-30T14:59:59Z",
+  note: "친구 공유 링크용(내장)",
+  createdAt: "2026-12-05T00:00:00Z",
+};
+
 export async function getCoupon(code: string): Promise<Coupon | null> {
-  return requireStore().get<Coupon>(key(code));
+  const stored = await requireStore().get<Coupon>(key(code));
+  if (stored) return stored;
+  return code === FRIEND_CODE ? FRIEND_COUPON : null;
 }
 
 export async function couponUses(code: string): Promise<number> {

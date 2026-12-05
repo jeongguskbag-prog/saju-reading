@@ -17,6 +17,15 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+describe("친구 공유 쿠폰", () => {
+  it("저장소에 없어도 쓸 수 있고, 3,000원을 깎으며, 싼 상품에는 쓸 수 없다", async () => {
+    const ok = await previewCoupon("친구3000", "core", 12900, NOW);
+    expect(ok.discount).toBe(3000);
+    await expect(previewCoupon("친구3000", "glance", 990, NOW)).rejects.toThrow();
+    await expect(previewCoupon("친구3000", "core", 12900, new Date("2027-07-02T00:00:00Z"))).rejects.toThrow();
+  });
+});
+
 describe("할인 쿠폰", () => {
   it("할인 금액은 10원 단위로 내리고, 결제 금액을 최소 금액 아래로 내리지 않는다", () => {
     expect(discountFor({ percent: 10 }, 49000)).toBe(4900);
