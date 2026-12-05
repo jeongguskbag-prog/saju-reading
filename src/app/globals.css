@@ -1875,3 +1875,25 @@ input[type="text"], input[type="number"], input[type="email"], input[type="tel"]
 .cs-bubble img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; }
 .cs-bubble b { font-size: 18px; }
 .cs-bubble p { margin: 4px 0 0; font-size: 18px; line-height: 1.6; }
+
+/* 오늘의 타로 */
+.tr { text-align: center; }
+.tr-hint { font-size: 20px; font-weight: 800; margin: 8px 0 16px; }
+.tr-row { display: flex; gap: 10px; justify-content: center; perspective: 900px; }
+.tr-card { flex: 1 1 0; max-width: 150px; aspect-ratio: 2/3; padding: 0; border: 0; background: none; cursor: pointer; transition: opacity .3s, transform .3s; }
+.tr-card:not(:disabled):hover { transform: translateY(-6px); }
+.tr-card.dim { opacity: .35; }
+.tr-in { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .8s; }
+.tr-card.open .tr-in { transform: rotateY(180deg); }
+.tr-face { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 10px; object-fit: cover; backface-visibility: hidden; box-shadow: 0 6px 16px rgba(0,0,0,.28); }
+.tr-front { transform: rotateY(180deg); }
+.tr-card.open { max-width: 200px; flex: 1.5 1 0; }
+.tr-result { margin-top: 20px; text-align: left; background: #fffaf0; border: 2px solid #e6d9bd; border-radius: 18px; padding: 18px; }
+.tr-result h2 { margin: 0; font-size: 26px; }
+.tr-result h2 small { font-size: 15px; color: #7a6a50; margin-left: 6px; }
+.tr-kw { color: #5d2d94; font-weight: 700; font-size: 17px; margin: 6px 0 12px; }
+.tr-result dt { font-weight: 800; color: #7a1d22; font-size: 17px; margin-top: 12px; }
+.tr-result dd { margin: 4px 0 0; font-size: 19px; line-height: 1.7; word-break: keep-all; }
+.tr-note { font-size: 14px; color: #7a6a50; margin: 14px 0; }
+@media (prefers-reduced-motion: reduce) { .tr-in { transition: none; } }
+.pg-tile.t8 { background: linear-gradient(135deg, #2a2d6b, #151a3e); }
