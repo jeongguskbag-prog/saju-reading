@@ -1802,3 +1802,8 @@ input[type="text"], input[type="number"], input[type="email"], input[type="tel"]
 .tg-price { font-size: 18px; font-weight: 800; color: #5d2d94; }
 @media (min-width: 720px) { .tg-grid { grid-template-columns: repeat(4, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .tg-img { transition: none; } }
+
+/* 감정서 배경 문양: 틱톡 아이콘과 같은 금빛 태극 문양을 모든 쪽 한가운데에 아주 은은하게 깐다(표지는 위에 덮인다). */
+.report::before { content: ""; position: fixed; left: 50%; top: 50%; width: min(78vw, 120mm); aspect-ratio: 1; transform: translate(-50%, -50%); background: url(/brand/emblem.svg) center / contain no-repeat; opacity: .07; pointer-events: none; z-index: 1; }
+.report .cover { z-index: 2; }
+@media print { .report::before { width: 120mm; opacity: .1; } }
