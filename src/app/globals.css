@@ -1922,3 +1922,18 @@ input[type="text"], input[type="number"], input[type="email"], input[type="tel"]
 .zd-tile img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
 .zd-tile b { font-size: 17px; }
 .zd-tile small { font-size: 13px; color: #7a6a50; }
+/* AI 타로 상담 */
+.trd { display: grid; gap: 12px; }
+.trd-lead { font-size: 19px; line-height: 1.7; margin: 4px 0; word-break: keep-all; }
+.trd textarea { width: 100%; font-size: 19px; padding: 12px; border-radius: 12px; border: 2px solid #d9c9a8; }
+.trd-login { background: #fffaf0; border: 2px solid #e6d9bd; border-radius: 16px; padding: 16px; font-size: 19px; }
+.trd-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.trd-card { margin: 0; text-align: center; }
+.trd-card img { width: 100%; height: auto; border-radius: 10px; box-shadow: 0 6px 16px rgba(0,0,0,.28); animation: trd-in .7s both; }
+.trd-card:nth-child(2) img { animation-delay: .25s; } .trd-card:nth-child(3) img { animation-delay: .5s; }
+.trd-card figcaption { display: grid; margin-top: 6px; } .trd-card figcaption b { color: #7a1d22; font-size: 17px; } .trd-card figcaption span { font-size: 16px; font-weight: 700; }
+.trd-answer { background: #fffaf0; border: 2px solid #e6d9bd; border-radius: 16px; padding: 16px; }
+.trd-answer p { font-size: 19px; line-height: 1.8; margin: 0 0 12px; word-break: keep-all; }
+@keyframes trd-in { from { opacity: 0; transform: rotateY(90deg) scale(.9); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .trd-card img { animation: none; } }
+.tt a { white-space: nowrap; font-size: 17px; padding-left: 6px; padding-right: 6px; text-align: center; }
