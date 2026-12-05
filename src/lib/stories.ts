@@ -132,10 +132,10 @@ export const STORIES: Story[] = [
     title: "핵심만 쏙, 명식록 이야기",
     hook: "처음 보시는 분께 가장 많이 권하는 상품",
     panels: [
-      { who: "guest", say: "사주는 처음인데 어느 걸 보면 좋을까요?" },
-      { who: "dosa", say: "타고난 본질과 오행 균형, 올해·내년 흐름만 담은 핵심 책자가 있다네." },
-      { who: "guest", say: "너무 어렵진 않나요?" },
-      { who: "dosa", say: "그림으로 먼저 보이니 쉽다네. 어려운 말은 풀어서 적어 둔다네." },
+      { who: "guest", say: "사주는 처음인데 어느 걸 보면 좋을까요?", img: "/story/core-1.jpg" },
+      { who: "dosa", say: "타고난 본질과 오행 균형, 올해·내년 흐름만 담은 핵심 책자가 있다네.", img: "/story/core-2.jpg" },
+      { who: "guest", say: "너무 어렵진 않나요?", img: "/story/core-3.jpg" },
+      { who: "dosa", say: "그림으로 먼저 보이니 쉽다네. 어려운 말은 풀어서 적어 둔다네.", img: "/story/core-4.jpg" },
     ],
     body: [
       "핵심 명식록은 사주 여덟 글자와 오행 균형, 그리고 올해와 내년의 흐름을 간결하게 담았습니다. 가볍게 시작하고 싶은 분께 알맞아요.",
@@ -148,10 +148,10 @@ export const STORIES: Story[] = [
     title: "평생의 흐름을 한 권으로, 종합 감정서",
     hook: "재물·직업·관계·건강·시기까지 다섯 부 구성",
     panels: [
-      { who: "guest", say: "이왕 보는 거, 제대로 자세히 보고 싶어요." },
-      { who: "dosa", say: "다섯 부로 나누어 평생의 흐름을 풀어 주는 책자가 있다네." },
-      { who: "guest", say: "좋은 얘기만 있는 건 아니겠죠?" },
-      { who: "dosa", say: "약한 부분도 숨기지 않고 어떻게 보완할지 함께 적어 준다네." },
+      { who: "guest", say: "이왕 보는 거, 제대로 자세히 보고 싶어요.", img: "/story/full-1.jpg" },
+      { who: "dosa", say: "다섯 부로 나누어 평생의 흐름을 풀어 주는 책자가 있다네.", img: "/story/full-2.jpg" },
+      { who: "guest", say: "좋은 얘기만 있는 건 아니겠죠?", img: "/story/full-3.jpg" },
+      { who: "dosa", say: "약한 부분도 숨기지 않고 어떻게 보완할지 함께 적어 준다네.", img: "/story/full-4.jpg" },
     ],
     body: [
       "종합 감정서는 타고난 본질부터 재물, 직업, 관계, 건강, 시기별 흐름까지 깊게 다룹니다. 좋은 점은 살리고 부족한 점은 보완하는 방법까지 담았어요.",
@@ -164,10 +164,10 @@ export const STORIES: Story[] = [
     title: "좋은 이름 하나가 달라지게 한다면",
     hook: "작명록 이야기 (아기, 개명, 상호)",
     panels: [
-      { who: "guest", say: "손주 이름을 지어 줘야 하는데 막막해요." },
-      { who: "dosa", say: "아이 사주에 모자란 기운을 이름 글자로 채워 주면 된다네." },
-      { who: "guest", say: "발음이나 한자 뜻도 따져 주나요?" },
-      { who: "dosa", say: "한자 뜻과 수리 길흉까지 그림으로 비교해 보여 준다네." },
+      { who: "guest", say: "손주 이름을 지어 줘야 하는데 막막해요.", img: "/story/naming-1.jpg" },
+      { who: "dosa", say: "아이 사주에 모자란 기운을 이름 글자로 채워 주면 된다네.", img: "/story/naming-2.jpg" },
+      { who: "guest", say: "발음이나 한자 뜻도 따져 주나요?", img: "/story/naming-3.jpg" },
+      { who: "dosa", say: "한자 뜻과 수리 길흉까지 그림으로 비교해 보여 준다네.", img: "/story/naming-4.jpg" },
     ],
     body: [
       "작명록은 사주에 맞는 이름 후보를 한자와 뜻, 수리 길흉과 함께 보여 드립니다. 아기 이름뿐 아니라 개명을 고민하시는 분께도 쓰여요.",
