@@ -150,9 +150,8 @@ export default function SajuApp({ aiEnabled, checkout, regions = ["KR"], product
     setError(null);
     setParts({});
     const runId = ++run.current;
-    // 빠진 칸을 한 번에 알려 준다. 작명록은 아기 이름이 아직 없을 수 있어 성함을 묻지 않는다.
+    // 빠진 칸을 한 번에 알려 준다. 성함은 비워도 된다(결제할 때 다시 묻는다).
     const missing = [
-      !isNaming && !name.trim() && t.needName,
       !gender && t.needGender,
       (!year || !month || !day) && t.needDate,
       !timeUnknown && !hour && t.needTime,

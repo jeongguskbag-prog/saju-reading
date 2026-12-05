@@ -13,7 +13,7 @@ export default function PlayGrid() {
     <section className="lp-section pg" aria-labelledby="pg-h">
       <div className="lp-inner">
         <h2 id="pg-h">눌러서 둘러보세요</h2>
-        <p className="lp-lead">궁금한 것부터 골라 보세요. 무료로 볼 때는 연락처를 묻지 않아요.</p>
+        <p className="lp-lead">궁금한 것부터 골라 보세요. 무료로 볼 때는 이름도 연락처도 꼭 적지 않아도 돼요.</p>
         <ul className="pg-grid">
           {TILES.map((x) => (
             <li key={x.href}>

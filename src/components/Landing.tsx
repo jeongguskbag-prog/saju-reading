@@ -121,6 +121,12 @@ export default function Landing({ form, checkoutOpen = false, site = "ko", revie
               <a className="lp-cta" href="#saju-form">{L.ctaGrade}</a>
               <a className="lp-cta-ghost on-cover" href="#price">{L.ctaPrice}</a>
             </div>
+            {site === "ko" && (
+              <div className="lp-dosa" aria-label="도사의 한마디">
+                <img src="/story/dosa.jpg" alt="" width={72} height={72} />
+                <p>어서 오게. 생년월일만 알려 주면 올해 흐름부터 짚어 보세나.</p>
+              </div>
+            )}
           </div>
         </div>
       </header>

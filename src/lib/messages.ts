@@ -31,7 +31,7 @@ const KO = {
   shellDisclaimer: "명식은 만세력 계산 엔진이 산출하고, 풀이 문장은 AI 기술로 작성합니다. 재미와 자기 성찰을 위한 참고 자료로 활용해 주세요.",
 
   // 입력 양식(SajuApp)
-  nameLabel: "의뢰인 성함",
+  nameLabel: "성함 (비워 두셔도 돼요)",
   needName: "성함",
   needGender: "성별",
   needDate: "생년월일(연·월·일)",
