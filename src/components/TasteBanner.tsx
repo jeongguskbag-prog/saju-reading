@@ -15,7 +15,7 @@ export default function TasteBanner() {
           <a className="lp-cta" href="/?p=iching#saju-form">
             주역 점 {won(PRODUCTS.iching.price)}으로 시작하기
           </a>
-          <a className="lp-cta-ghost on-cover" href="#price">
+          <a className="lp-cta-ghost on-cover" href="/reports">
             전체 감정서 보기
           </a>
         </div>

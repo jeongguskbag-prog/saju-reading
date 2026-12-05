@@ -1831,3 +1831,12 @@ input[type="text"], input[type="number"], input[type="email"], input[type="tel"]
 .an-pair figcaption { font-size: 20px; margin-top: 6px; }
 .an-note { font-size: 17px; opacity: .8; }
 .pg-tile.t7 { background: linear-gradient(135deg, #3b6fb0, #254877); }
+
+/* 첫 화면 → 감정서·운세 화면 안내 카드 */
+.rt-grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+.rt-card { display: grid; gap: 6px; padding: 20px; border-radius: 18px; background: linear-gradient(135deg, #5d2d94, #3a1c63); color: #fff; text-decoration: none; }
+.rt-card.alt { background: linear-gradient(135deg, #b0262c, #7e1a1f); }
+.rt-card b { font-size: 24px; }
+.rt-card span { font-size: 18px; opacity: .92; }
+.rt-card em { font-style: normal; font-size: 19px; font-weight: 800; }
+@media (min-width: 720px) { .rt-grid { grid-template-columns: 1fr 1fr; } }

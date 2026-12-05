@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { usePathname } from "next/navigation";
 
 type Tab = "home" | "reports" | "fortune" | "consult" | "my";
 
@@ -33,33 +34,16 @@ const ICON: Record<Tab, ReactNode> = {
  * 휴대폰 화면 맨 아래에 고정되는 메뉴(홈·감정서·운세·상담·마이). 한국어 사이트에서만 쓴다.
  * - AI 상담: 저장한 사주로 묻고 답을 받는 화면(카카오톡 상담 안내도 그 아래에 있다).
  * - 마이: 회원(카카오 로그인)·저장한 사주·감정서 보관함. 비회원은 주문 조회로 이어진다.
- * 첫 화면에서는 보고 있는 구역(감정서·운세)에 맞춰 칸에 불이 들어온다.
  */
 export default function BottomNav({ current }: { current?: Tab }) {
-  const [active, setActive] = useState<Tab | undefined>(current);
-
-  useEffect(() => {
-    if (current) return;
-    const price = document.getElementById("price");
-    const extras = document.getElementById("extras");
-    if (!price) return;
-    const onScroll = () => {
-      const mid = window.innerHeight / 2;
-      const inside = (el: HTMLElement | null) => {
-        const r = el?.getBoundingClientRect();
-        return Boolean(r && r.top < mid && r.bottom > mid);
-      };
-      setActive(inside(extras) ? "fortune" : inside(price) ? "reports" : "home");
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [current]);
+  // 감정서·운세도 별도 화면이라, 보고 있는 화면의 칸에 불이 들어온다(첫 화면은 홈).
+  const pathname = usePathname();
+  const active: Tab | undefined = current ?? (pathname === "/" ? "home" : undefined);
 
   const items: { tab: Tab; label: string; href: string; external?: boolean }[] = [
     { tab: "home", label: "홈", href: "/" },
-    { tab: "reports", label: "감정서", href: "/#price" },
-    { tab: "fortune", label: "운세", href: "/#extras" },
+    { tab: "reports", label: "감정서", href: "/reports" },
+    { tab: "fortune", label: "운세", href: "/fortune" },
     // AI 상담(회원 전용). 사람이 답하는 카카오톡 상담은 AI 상담 화면 아래에 함께 있다.
     { tab: "consult", label: "AI 상담", href: "/consult" },
     { tab: "my", label: "마이", href: "/my" },

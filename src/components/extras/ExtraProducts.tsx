@@ -14,7 +14,7 @@ const DETAIL: Record<(typeof EXTRA_ORDER)[number], { hanja: string; how: string 
   ziwei: { hanja: "紫微斗數", how: "음력 생년월일시로 열두 궁에 자미성·천부성 등 별을 배치한 명반을 세우고, 궁마다 풀어 드립니다." },
 };
 
-export default function ExtraProducts({ years, checkoutOpen }: { years: [number, number]; checkoutOpen: boolean }) {
+export default function ExtraProducts({ years, checkoutOpen, formHref = "#saju-form" }: { years: [number, number]; checkoutOpen: boolean; formHref?: string }) {
   return (
     <div className="lp-extras" id="extras">
       <h3 className="lp-extras-h">함께 보는 감정서</h3>
@@ -33,7 +33,7 @@ export default function ExtraProducts({ years, checkoutOpen }: { years: [number,
               <p className="lp-plan-parts">{DETAIL[id].how}</p>
               {p.available ? (
                 checkoutOpen ? (
-                  <a className="lp-cta-ghost" href="#saju-form">
+                  <a className="lp-cta-ghost" href={formHref.startsWith("/") ? `/?p=${id}#saju-form` : formHref}>
                     내 사주 입력하고 신청하기
                   </a>
                 ) : (

@@ -29,6 +29,8 @@ import Showcase from "./Showcase";
 import FoldHashOpener from "./FoldHashOpener";
 import TopicBanner from "./TopicBanner";
 import BottomNav from "./BottomNav";
+import HashRedirect from "./HashRedirect";
+import ReportsTeaser from "./ReportsTeaser";
 import type { Review } from "@/lib/reviews";
 import { FloatingKakao, SupportBox } from "./SupportLinks";
 
@@ -125,7 +127,7 @@ export default function Landing({ form, checkoutOpen = false, site = "ko", revie
             <p className="lp-hero-sub">{L.heroSub}</p>
             <div className="lp-cta-row">
               <a className="lp-cta" href="#saju-form">{L.ctaGrade}</a>
-              <a className="lp-cta-ghost on-cover" href="#price">{L.ctaPrice}</a>
+              <a className="lp-cta-ghost on-cover" href={site === "ko" ? "/reports" : "#price"}>{L.ctaPrice}</a>
             </div>
             {site === "ko" && (
               <div className="lp-dosa" aria-label="도사의 한마디">
@@ -209,58 +211,7 @@ export default function Landing({ form, checkoutOpen = false, site = "ko", revie
         </div>
       </section>
 
-      <Section
-        id="price"
-        title={L.priceTitle}
-        lead={L.priceLead}
-      >
-        <div className="lp-products">
-          {PRODUCT_ORDER.map((id) => {
-            const p = PRODUCTS[id];
-            const text = t.products[id];
-            const featured = id === "full";
-            // 작명록은 한국 이름(한글·인명용 한자) 기준이라 한국어 화면에서만 판다.
-            const available = p.available && (site === "ko" || id !== "naming");
-            return (
-              <div key={id} className={`lp-plan${featured ? " paid" : ""}${available ? "" : " soon"}`}>
-                {featured && <span className="lp-pick">{L.pick}</span>}
-                {site === "ko" && SAMPLE_THUMB[id] && <img className="lp-plan-thumb" src={SAMPLE_THUMB[id]} alt={`${text.name} 표지`} width={300} loading="lazy" />}
-                <h3>{text.name}</h3>
-                {/* 해외 화면은 현지 화폐 가격이 정해질 때까지 가격을 적지 않는다 */}
-                {sales && <p className="lp-price">{won(p.price)}</p>}
-                {site === "ko" && available && <p className="lp-wait">⏳ 결제 후 약 {waitLabel(releaseMinutes(id))} 뒤 발송 · 명식 미리보기는 바로</p>}
-                <p className="lp-plan-sum">{withProductYears(text.summary, years)}{site === "ko" && PAGE_HINT[id] && <b className="plan-pages"> · {PAGE_HINT[id]}</b>}</p>
-                {available ? (
-                  <p className="lp-plan-parts">
-                    {p.id === "naming" ? L.partsNaming : `${p.parts.length - 1 === 5 ? L.partsAll : L.partsCore} · ${L.partsExtra}`}
-                  </p>
-                ) : (
-                  <p className="lp-soon">{L.productSoon}</p>
-                )}
-                {available &&
-                  (checkoutOpen && sales ? (
-                    <a className={featured ? "lp-cta" : "lp-cta-ghost"} href="#saju-form">
-                      {L.applyCta}
-                    </a>
-                  ) : (
-                    <p className="lp-soon">{L.payPending}</p>
-                  ))}
-              </div>
-            );
-          })}
-        </div>
-        {site === "ko" && <ExtraProducts years={years} checkoutOpen={checkoutOpen && sales} />}
-        {site === "ko" && (
-          <div className="lp-sample">
-            <SamplePreview />
-          </div>
-        )}
-        <ol className="lp-steps">
-          {L.steps.map((st) => (
-            <li key={st.b}><b>{st.b}</b> {st.t}</li>
-          ))}
-        </ol>
-      </Section>
+      {site === "ko" ? <ReportsTeaser /> : <ReportsList site={site} checkoutOpen={checkoutOpen} />}
 
       {/* 깊은 설명(계산 순서·근거·5부 구성·비교표 등)은 접어 두고, 궁금한 분만 펼쳐 본다(모바일 스크롤 이탈 줄이기). */}
       <section id="more" className="lp-section lp-more" aria-labelledby="more-h">
@@ -312,6 +263,7 @@ export default function Landing({ form, checkoutOpen = false, site = "ko", revie
         </div>
       </section>
       <FoldHashOpener />
+      <HashRedirect />
 
       <Section id="help" tone="sunk" title={L.helpTitle}>
         <SupportBox site={site} />
@@ -333,5 +285,71 @@ export default function Landing({ form, checkoutOpen = false, site = "ko", revie
       {site === "ko" && <StickyCta />}
       {site === "ko" && <BottomNav />}
     </div>
+  );
+}
+
+/** 감정서 상품 목록. 한국어 /reports 화면이 쓰고, 영어·중국어 첫 화면은 예전처럼 첫 화면 안에서 보여 준다. */
+export function ReportsList({ site = "ko", checkoutOpen, formHref = "#saju-form", extras = true }: { site?: SiteLocale; checkoutOpen: boolean; formHref?: string; extras?: boolean }) {
+  const t = siteCopy(site);
+  const L = t.landing;
+  const sales = SITES[site].sales;
+  const year = new Date().getFullYear();
+  const years: [number, number] = [year, year + 1];
+  return (
+    <>
+      <Section
+        id="price"
+        title={L.priceTitle}
+        lead={L.priceLead}
+      >
+        <div className="lp-products">
+          {PRODUCT_ORDER.map((id) => {
+            const p = PRODUCTS[id];
+            const text = t.products[id];
+            const featured = id === "full";
+            // 작명록은 한국 이름(한글·인명용 한자) 기준이라 한국어 화면에서만 판다.
+            const available = p.available && (site === "ko" || id !== "naming");
+            return (
+              <div key={id} className={`lp-plan${featured ? " paid" : ""}${available ? "" : " soon"}`}>
+                {featured && <span className="lp-pick">{L.pick}</span>}
+                {site === "ko" && SAMPLE_THUMB[id] && <img className="lp-plan-thumb" src={SAMPLE_THUMB[id]} alt={`${text.name} 표지`} width={300} loading="lazy" />}
+                <h3>{text.name}</h3>
+                {/* 해외 화면은 현지 화폐 가격이 정해질 때까지 가격을 적지 않는다 */}
+                {sales && <p className="lp-price">{won(p.price)}</p>}
+                {site === "ko" && available && <p className="lp-wait">⏳ 결제 후 약 {waitLabel(releaseMinutes(id))} 뒤 발송 · 명식 미리보기는 바로</p>}
+                <p className="lp-plan-sum">{withProductYears(text.summary, years)}{site === "ko" && PAGE_HINT[id] && <b className="plan-pages"> · {PAGE_HINT[id]}</b>}</p>
+                {available ? (
+                  <p className="lp-plan-parts">
+                    {p.id === "naming" ? L.partsNaming : `${p.parts.length - 1 === 5 ? L.partsAll : L.partsCore} · ${L.partsExtra}`}
+                  </p>
+                ) : (
+                  <p className="lp-soon">{L.productSoon}</p>
+                )}
+                {available &&
+                  (checkoutOpen && sales ? (
+                    <a className={featured ? "lp-cta" : "lp-cta-ghost"} href={formHref.startsWith("/") ? `/?p=${id}#saju-form` : formHref}>
+                      {L.applyCta}
+                    </a>
+                  ) : (
+                    <p className="lp-soon">{L.payPending}</p>
+                  ))}
+              </div>
+            );
+          })}
+        </div>
+        {extras && <ExtraProducts years={years} checkoutOpen={checkoutOpen && sales} />}
+        {site === "ko" && (
+          <div className="lp-sample">
+            <SamplePreview />
+          </div>
+        )}
+        <ol className="lp-steps">
+          {L.steps.map((st) => (
+            <li key={st.b}><b>{st.b}</b> {st.t}</li>
+          ))}
+        </ol>
+      </Section>
+
+    </>
   );
 }
