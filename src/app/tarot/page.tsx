@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import SiteShell from "@/components/SiteShell";
+import TarotTabs from "@/components/TarotTabs";
 import TarotPick from "@/components/TarotPick";
 import { BRAND } from "@/lib/product";
 
@@ -11,10 +12,11 @@ export const metadata: Metadata = {
 
 export default function TarotPage() {
   return (
-    <SiteShell nav="fortune">
+    <SiteShell nav="tarot">
       <main className="reports-page">
         <section className="lp-section">
           <div className="lp-inner">
+            <TarotTabs on="tarot" />
             <h1>오늘의 타로</h1>
             <p className="lp-lead">눈을 감고 마음이 가는 카드 한 장을 눌러 보세요. 오늘 하루의 흐름을 알려 드려요. 무료입니다.</p>
             <TarotPick />

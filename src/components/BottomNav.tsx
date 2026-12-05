@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 
-type Tab = "home" | "reports" | "fortune" | "consult" | "my";
+type Tab = "home" | "reports" | "fortune" | "tarot" | "consult" | "my";
 
 const ICON: Record<Tab, ReactNode> = {
   home: <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" />,
@@ -19,6 +19,12 @@ const ICON: Record<Tab, ReactNode> = {
       <path d="M12 3a4.5 4.5 0 0 1 0 9 4.5 4.5 0 0 0 0 9" />
       <circle cx="12" cy="7.5" r="1" />
       <circle cx="12" cy="16.5" r="1" />
+    </>
+  ),
+  tarot: (
+    <>
+      <rect x="6" y="3" width="12" height="18" rx="2" />
+      <path d="M12 8l1.2 2.6 2.8.3-2.1 1.9.6 2.8L12 14.2 9.5 15.6l.6-2.8L8 10.9l2.8-.3z" />
     </>
   ),
   consult: <path d="M4 5h16v11H9l-5 4z M8 9.5h8M8 12.5h5" />,
@@ -44,6 +50,7 @@ export default function BottomNav({ current }: { current?: Tab }) {
     { tab: "home", label: "홈", href: "/" },
     { tab: "reports", label: "감정서", href: "/reports" },
     { tab: "fortune", label: "운세", href: "/fortune" },
+    { tab: "tarot", label: "타로", href: "/tarot" },
     // AI 상담(회원 전용). 사람이 답하는 카카오톡 상담은 AI 상담 화면 아래에 함께 있다.
     { tab: "consult", label: "AI 상담", href: "/consult" },
     { tab: "my", label: "마이", href: "/my" },

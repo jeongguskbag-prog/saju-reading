@@ -25,6 +25,7 @@ export default async function FortunePage() {
             <div className="rt-grid">
               <a className="rt-card" href="/today" style={{ backgroundImage: "url(/topic/today.jpg)" }}><b>오늘의 운세</b><span>매일 바뀌는 일진과 띠별 운세</span><em>무료로 보기 ›</em></a>
               <a className="rt-card" href="/tarot" style={{ backgroundImage: "url(/tarot/17.jpg)" }}><b>오늘의 타로</b><span>카드 한 장으로 보는 오늘</span><em>무료로 보기 ›</em></a>
+              <a className="rt-card" href="/zodiac" style={{ backgroundImage: "url(/zodiac/04.jpg)" }}><b>내 별자리 찾기</b><span>생일로 보는 성향과 궁합</span><em>무료로 보기 ›</em></a>
               <a className="rt-card" href="/animal" style={{ backgroundImage: "url(/animal/dragon.jpg)" }}><b>내 동물 찾기</b><span>겉모습과 속마음을 그림으로</span><em>무료로 보기 ›</em></a>
             </div>
           </div>
