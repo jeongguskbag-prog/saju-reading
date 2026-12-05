@@ -1,0 +1,31 @@
+// 첫 화면 바로 아래 "눌러서 놀아보세요": 눌러 볼 거리를 큰 색 칸 여섯 개로 보여 준다(모두 실제 있는 화면으로 연결).
+const TILES = [
+  { href: "/today", cls: "t1", icon: "☀", t: "오늘의 운세", d: "매일 바뀌어요" },
+  { href: "/?p=newyear#saju-form", cls: "t4", icon: "🔮", t: "2027 신년운세", d: "열두 달 흐름" },
+  { href: "/?p=gunghap#saju-form", cls: "t3", icon: "💞", t: "궁합 보기", d: "두 사람의 기운" },
+  { href: "/?p=naming#saju-form", cls: "t5", icon: "✍", t: "이름 짓기", d: "사주에 맞는 이름" },
+  { href: "/story", cls: "t6", icon: "📖", t: "사주 이야기", d: "만화로 쉽게 읽기" },
+  { href: "/gift", cls: "t2", icon: "🎁", t: "선물하기", d: "부모님께 마음을" },
+] as const;
+
+export default function PlayGrid() {
+  return (
+    <section className="lp-section pg" aria-labelledby="pg-h">
+      <div className="lp-inner">
+        <h2 id="pg-h">눌러서 둘러보세요</h2>
+        <p className="lp-lead">궁금한 것부터 골라 보세요. 무료로 볼 때는 연락처를 묻지 않아요.</p>
+        <ul className="pg-grid">
+          {TILES.map((x) => (
+            <li key={x.href}>
+              <a href={x.href} className={`pg-tile ${x.cls}`}>
+                <i aria-hidden>{x.icon}</i>
+                <b>{x.t}</b>
+                <span>{x.d}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

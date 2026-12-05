@@ -1,4 +1,5 @@
 import StoryStrip from "./StoryStrip";
+import PlayGrid from "./PlayGrid";
 import type { ReactNode } from "react";
 import ExtraProducts from "./extras/ExtraProducts";
 import SeasonBanner from "./SeasonBanner";
@@ -124,6 +125,7 @@ export default function Landing({ form, checkoutOpen = false, site = "ko", revie
         </div>
       </header>
 
+      {site === "ko" && <PlayGrid />}
       {site === "ko" && <Showcase />}
       {site === "ko" && <TopicBanner />}
       {site === "ko" && <TasteBanner />}

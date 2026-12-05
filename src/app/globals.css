@@ -1750,3 +1750,20 @@ input[type="text"], input[type="number"], input[type="email"], input[type="tel"]
 .st-panel.has-scene.guest img:not(.st-scene) { order: 0; }
 .st-panel.has-scene img:not(.st-scene) { width: 72px; height: 72px; }
 .st-panel img.st-scene { grid-column: 1 / -1; width: 100%; height: auto; object-position: center; aspect-ratio: 900 / 672; object-fit: cover; border-radius: 10px; border: 2px solid #5a4630 !important; border-radius: 10px !important; }
+
+/* 눌러서 둘러보세요: 큰 색 칸 여섯 개 */
+.pg { padding-block: 36px; }
+.pg-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.pg-grid > li { min-width: 0; }
+.pg-tile { display: flex; flex-direction: column; gap: 4px; min-height: 140px; padding: 16px 14px; border-radius: 18px; color: #fff; text-decoration: none; justify-content: flex-end; box-shadow: 0 4px 0 rgba(0,0,0,.18); transition: transform .15s; }
+.pg-tile:hover, .pg-tile:focus-visible { transform: translateY(-3px); }
+.pg-tile i { font-style: normal; font-size: 40px; line-height: 1; margin-bottom: auto; }
+.pg-tile b { font-size: 21px; line-height: 1.3; }
+.pg-tile span { font-size: 16px; opacity: .95; }
+.pg-tile.t1 { background: linear-gradient(135deg, #e0603f, #b4301f); }
+.pg-tile.t2 { background: linear-gradient(135deg, #2a78d6, #1d4e9a); }
+.pg-tile.t3 { background: linear-gradient(135deg, #1baf7a, #127552); }
+.pg-tile.t4 { background: linear-gradient(135deg, #9a5bd6, #5d2d94); }
+.pg-tile.t5 { background: linear-gradient(135deg, #e8a21a, #b36b00); }
+.pg-tile.t6 { background: linear-gradient(135deg, #e87ba4, #b03f6c); }
+@media (prefers-reduced-motion: reduce) { .pg-tile { transition: none; } }
