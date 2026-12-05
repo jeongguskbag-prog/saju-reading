@@ -16,6 +16,7 @@ import YearField from "./YearField";
 import ResultActions from "./ResultActions";
 import { trackClient } from "@/lib/track-client";
 import ShareTypeCard from "./ShareTypeCard";
+import LookBack from "./LookBack";
 import MemberSaveBar from "./MemberSaveBar";
 import PurchaseBox, { type CheckoutInfo } from "./PurchaseBox";
 import RecommendBox from "./RecommendBox";
@@ -430,6 +431,7 @@ export default function SajuApp({ aiEnabled, checkout, regions = ["KR"], product
             afterGrade={
               checkout && !aiEnabled && lastInput.current ? (
                 <>
+                  {locale === "ko" && <LookBack chart={chart} />}
                   {locale === "ko" && <ShareTypeCard chart={chart} />}
                   {locale === "ko" && <LuckyColorCard chart={chart} />}
                   {locale === "ko" && checkout.enabled && <RecommendBox chart={chart} onPick={(id) => setPick((p) => ({ id, n: (p?.n ?? 0) + 1 }))} />}
