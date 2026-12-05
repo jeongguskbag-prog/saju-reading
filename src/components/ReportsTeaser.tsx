@@ -7,12 +7,12 @@ export default function ReportsTeaser() {
       <div className="lp-inner">
         <h2 id="rt-h">감정서와 운세 보기</h2>
         <div className="rt-grid">
-          <a className="rt-card" href="/reports">
+          <a className="rt-card" href="/reports" style={{ backgroundImage: "url(/story/core-1.jpg)" }}>
             <b>사주 감정서</b>
             <span>핵심 {won(PRODUCTS.core.price)} · 종합 {won(PRODUCTS.full.price)} · 작명록</span>
             <em>감정서 모두 보기 ›</em>
           </a>
-          <a className="rt-card alt" href="/fortune">
+          <a className="rt-card" href="/fortune" style={{ backgroundImage: "url(/topic/money.jpg)" }}>
             <b>운세·궁합·택일</b>
             <span>신년운세 · 궁합 · 재물·연애·직업운</span>
             <em>운세 모두 보기 ›</em>

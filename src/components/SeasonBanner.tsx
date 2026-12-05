@@ -6,7 +6,7 @@ export default function SeasonBanner() {
   const s = newyearSeason();
   if (!s) return null;
   return (
-    <section className="season-banner" aria-labelledby="season-h">
+    <section className="season-banner sb-newyear" aria-labelledby="season-h">
       <div className="lp-inner season-inner">
         <p className="season-eyebrow">
           {s.year} {s.ganzhi}年 · {s.color} {s.animal}의 해

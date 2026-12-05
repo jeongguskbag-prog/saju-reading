@@ -20,7 +20,7 @@ export default async function ReportsPage() {
         <ReportsList site="ko" checkoutOpen={enabled} formHref="/#saju-form" extras={false} />
         <section className="lp-section">
           <div className="lp-inner">
-            <a className="rt-card alt" href="/fortune">
+            <a className="rt-card" href="/fortune" style={{ backgroundImage: "url(/topic/money.jpg)" }}>
               <b>운세·궁합·택일도 보세요</b>
               <span>신년운세 · 궁합 · 재물·연애·직업운</span>
               <em>운세 보러 가기 ›</em>

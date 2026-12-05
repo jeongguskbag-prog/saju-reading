@@ -3,7 +3,7 @@ import { PRODUCTS, won } from "@/lib/product";
 /** 첫 화면 입구 상품 안내: 가장 부담 없는 주역 점으로 먼저 맛보기 */
 export default function TasteBanner() {
   return (
-    <section className="season-banner" aria-labelledby="taste-h">
+    <section className="season-banner sb-taste" aria-labelledby="taste-h">
       <div className="lp-inner season-inner">
         <p className="season-eyebrow">처음이라면</p>
         <h2 id="taste-h">{won(PRODUCTS.iching.price)}으로 먼저 맛보세요</h2>

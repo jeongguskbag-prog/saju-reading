@@ -23,8 +23,8 @@ export default async function FortunePage() {
             <h1>운세 보기</h1>
             <p className="lp-lead">먼저 무료로 가볍게 보시고, 마음에 드는 운세는 감정서로 이어 보세요.</p>
             <div className="rt-grid">
-              <a className="rt-card" href="/today"><b>오늘의 운세</b><span>매일 바뀌는 일진과 띠별 운세</span><em>무료로 보기 ›</em></a>
-              <a className="rt-card" href="/animal"><b>내 동물 찾기</b><span>겉모습과 속마음을 그림으로</span><em>무료로 보기 ›</em></a>
+              <a className="rt-card" href="/today" style={{ backgroundImage: "url(/topic/today.jpg)" }}><b>오늘의 운세</b><span>매일 바뀌는 일진과 띠별 운세</span><em>무료로 보기 ›</em></a>
+              <a className="rt-card" href="/animal" style={{ backgroundImage: "url(/animal/dragon.jpg)" }}><b>내 동물 찾기</b><span>겉모습과 속마음을 그림으로</span><em>무료로 보기 ›</em></a>
             </div>
           </div>
         </section>

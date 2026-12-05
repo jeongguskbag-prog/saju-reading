@@ -1840,3 +1840,17 @@ input[type="text"], input[type="number"], input[type="email"], input[type="tel"]
 .rt-card span { font-size: 18px; opacity: .92; }
 .rt-card em { font-style: normal; font-size: 19px; font-weight: 800; }
 @media (min-width: 720px) { .rt-grid { grid-template-columns: 1fr 1fr; } }
+
+/* 단색 카드·배너에 그림 깔기 */
+.rt-card { position: relative; overflow: hidden; min-height: 190px; align-content: end; background-color: #3a1c63; background-size: cover; background-position: center; isolation: isolate; text-shadow: 0 1px 6px rgba(0,0,0,.55); }
+.rt-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(20,12,30,.05) 0%, rgba(20,12,30,.45) 45%, rgba(20,12,30,.82) 100%); }
+.rt-card::after { content: ""; position: absolute; right: -18px; top: -18px; width: 96px; height: 96px; z-index: -1; background: url(/brand/emblem-icon.svg) center/contain no-repeat; opacity: .55; }
+.season-banner { position: relative; overflow: hidden; isolation: isolate; background-size: cover; background-position: center; }
+.season-banner::before { content: ""; position: absolute; inset: 0; z-index: -1; }
+.season-banner::after { content: ""; position: absolute; right: -40px; bottom: -40px; width: 180px; height: 180px; z-index: -1; background: url(/brand/emblem-icon.svg) center/contain no-repeat; opacity: .35; }
+.season-banner h2, .season-banner p, .season-eyebrow { text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+.sb-newyear { background-image: url(/topic/money.jpg); }
+.sb-newyear::before { background: linear-gradient(180deg, rgba(90,14,20,.55), rgba(90,14,20,.88)); }
+.sb-taste { background-image: url(/hero/night.jpg); background-position: center 60%; }
+.sb-taste::before { background: linear-gradient(180deg, rgba(20,24,52,.6), rgba(40,14,24,.9)); }
+.sb-newyear, .sb-taste { padding: 36px 0; }
