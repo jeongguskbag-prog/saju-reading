@@ -644,8 +644,8 @@ input[aria-invalid="true"] { border-color: var(--danger); }
 .site-footer-links a:hover { text-decoration: underline; }
 .site-footer-biz { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; }
 .site-footer-biz div { display: flex; gap: 6px; }
-.site-footer-biz dt { color: var(--text-3); }
-.site-footer-biz dd { margin: 0; color: var(--text-2); }
+.site-footer-biz dt { color: var(--text-3); white-space: nowrap; flex: none; }
+.site-footer-biz dd { margin: 0; color: var(--text-2); word-break: keep-all; }
 .site-footer-note { margin: 0; line-height: 1.7; word-break: keep-all; max-width: 60em; }
 
 /* 약관·방침 */
