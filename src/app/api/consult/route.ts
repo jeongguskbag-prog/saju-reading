@@ -12,6 +12,7 @@ import {
   refundQuestion,
   takeQuestion,
 } from "@/lib/consult";
+import { getCounselor } from "@/lib/counselors";
 import { getMember, memberFromRequest, type Member } from "@/lib/member";
 import { isAiEnabled, isAppRequest } from "@/lib/reading";
 import { calculateSaju } from "@/lib/saju/calc";
@@ -54,7 +55,7 @@ export async function POST(request: Request) {
   if (!isAiEnabled()) return json({ error: "AI 상담을 잠시 쓸 수 없습니다." }, 503);
   const m = await memberFromRequest(request).catch(() => null);
   if (!m) return json({ error: "카카오로 로그인하면 AI 상담을 이용할 수 있습니다." }, 401);
-  const body = (await request.json().catch(() => null)) as { profileId?: unknown; question?: unknown } | null;
+  const body = (await request.json().catch(() => null)) as { profileId?: unknown; question?: unknown; counselor?: unknown } | null;
   const p = profileOf(m, typeof body?.profileId === "string" ? body.profileId : null);
   if (!p) return json({ error: "질문할 사주를 골라 주세요. 마이에 사주를 먼저 저장해야 합니다." }, 400);
   const question = String(body?.question ?? "").trim();
@@ -89,7 +90,7 @@ export async function POST(request: Request) {
           // 안전 분류기가 거절하면 서버에서 대체 모델로 자동 재시도한다.
           fallbacks: "default",
           output_config: { effort: "medium" },
-          system: consultSystem(chart),
+          system: consultSystem(chart, getCounselor(typeof body?.counselor === "string" ? body.counselor : null)?.voice),
           messages: consultMessages(history, question, now),
         });
         for await (const event of ai) {

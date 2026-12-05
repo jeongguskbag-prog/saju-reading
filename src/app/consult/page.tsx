@@ -1,6 +1,8 @@
 import { CONSULT_WHY } from "@/lib/consult-copy";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
+import CounselorGrid from "@/components/CounselorGrid";
+import { getCounselor } from "@/lib/counselors";
 import ConsultChat, { type ConsultProfile } from "@/components/ConsultChat";
 import SiteShell from "@/components/SiteShell";
 import { SupportBox } from "@/components/SupportLinks";
@@ -20,12 +22,23 @@ const line = (p: SavedProfile) => {
 };
 
 /** AI 사주 상담: 마이에 저장한 사주로 묻고 바로 답을 받는다. */
-export default async function ConsultPage({ searchParams }: { searchParams: Promise<{ paid?: string }> }) {
-  const { paid } = await searchParams;
+export default async function ConsultPage({ searchParams }: { searchParams: Promise<{ paid?: string; c?: string }> }) {
+  const { paid, c } = await searchParams;
+  const counselor = getCounselor(c);
   const member = isMemberEnabled() ? await memberFromCookie((await cookies()).get(MEMBER_COOKIE)?.value).catch(() => null) : null;
   const intro = (
     <section className="card consult-hero">
-      <h1>AI 사주 상담</h1>
+      {counselor && (
+        <div className="cs-head">
+          <img src={counselor.img} alt="" width={72} height={72} />
+          <div>
+            <h1>{counselor.name}</h1>
+            <p>{counselor.title}</p>
+            <a href="/consult">다른 상담사 고르기</a>
+          </div>
+        </div>
+      )}
+      {!counselor && <h1>AI 사주 상담</h1>}
       <p className="muted">
         “올해 이직해도 될까요?”, “계약은 언제 하는 게 좋을까요?”처럼 궁금한 것을 물으면, 내 명식(원국·대운·세운·월별 흐름)을 근거로 AI가 바로
         답합니다. 답변은 사람이 아닌 AI가 작성합니다.
@@ -39,6 +52,15 @@ export default async function ConsultPage({ searchParams }: { searchParams: Prom
     </section>
   );
 
+  if (!counselor) {
+    return (
+      <SiteShell nav="consult">
+        <CounselorGrid />
+        <SupportBox compact />
+      </SiteShell>
+    );
+  }
+
   if (!member) {
     return (
       <SiteShell nav="consult">
@@ -46,7 +68,7 @@ export default async function ConsultPage({ searchParams }: { searchParams: Prom
         <section className="card">
           <p>AI 상담은 회원 전용입니다. 카카오로 가입하면 무료 질문 3회를 드립니다.</p>
           {isMemberEnabled() ? (
-            <a className="kakao-login" href="/api/auth/kakao?next=/consult">
+            <a className="kakao-login" href={`/api/auth/kakao?next=${encodeURIComponent(`/consult?c=${counselor.id}`)}`}>
               카카오로 시작하기
             </a>
           ) : (
@@ -87,6 +109,7 @@ export default async function ConsultPage({ searchParams }: { searchParams: Prom
             testMode={testMode}
             reviewOnly={reviewOnly}
             justPaid={paid === "1"}
+            counselor={counselor}
           />
         </section>
       ) : (

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { requestTossPayment } from "@/lib/toss-pay";
+import type { Counselor } from "@/lib/counselors";
 
 export interface ConsultProfile {
   id: string;
@@ -23,6 +24,7 @@ export default function ConsultChat({
   testMode,
   reviewOnly = false,
   justPaid,
+  counselor,
 }: {
   profiles: ConsultProfile[];
   initialLeft: number;
@@ -31,6 +33,7 @@ export default function ConsultChat({
   testMode: boolean;
   reviewOnly?: boolean;
   justPaid: boolean;
+  counselor?: Counselor | null;
 }) {
   const [profileId, setProfileId] = useState(profiles.find((p) => p.self)?.id ?? profiles[0]?.id ?? "");
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -76,7 +79,7 @@ export default function ConsultChat({
       const headers: Record<string, string> = { "Content-Type": "application/json" };
       const appKey = window.AndroidBridge?.appKey?.();
       if (appKey) headers["x-app-key"] = appKey;
-      const res = await fetch("/api/consult", { method: "POST", headers, body: JSON.stringify({ profileId, question: text }) });
+      const res = await fetch("/api/consult", { method: "POST", headers, body: JSON.stringify({ profileId, question: text, counselor: counselor?.id }) });
       if (!res.ok || !res.body) {
         const d = await res.json().catch(() => ({}));
         if (d.needPurchase) setNeedPurchase(true);
@@ -162,9 +165,19 @@ export default function ConsultChat({
       <div className="consult-log" aria-live="polite">
         {shown.length === 0 && (
           <div className="consult-empty">
-            <p>궁금한 것을 편하게 물어보세요. 이 사주의 원국·대운·올해와 내년의 월별 흐름을 근거로 AI가 바로 답합니다.</p>
+            {counselor ? (
+              <div className="cs-bubble">
+                <img src={counselor.img} alt="" width={56} height={56} />
+                <div>
+                  <b>{counselor.name}</b>
+                  <p>{counselor.greeting}</p>
+                </div>
+              </div>
+            ) : (
+              <p>궁금한 것을 편하게 물어보세요. 이 사주의 원국·대운·올해와 내년의 월별 흐름을 근거로 AI가 바로 답합니다.</p>
+            )}
             <div className="chip-row">
-              {EXAMPLES.map((e) => (
+              {(counselor?.examples ?? EXAMPLES).map((e) => (
                 <button key={e} type="button" className="chip" onClick={() => setQuestion(e)}>
                   {e}
                 </button>

@@ -138,9 +138,9 @@ const CONSULT_SYSTEM = `당신은 정통 명리학에 밝고 그 개념을 현�
 - 자해나 위기를 암시하는 말에는 사주 풀이보다 먼저 공감하고, 자살예방상담전화 109 같은 도움을 받을 수 있는 곳을 안내합니다.`;
 
 /** AI에 보낼 system(지침 + 명식). 같은 사주로 묻는 동안 그대로라 캐시된다. */
-export function consultSystem(chart: SajuChart): Anthropic.Beta.BetaTextBlockParam[] {
+export function consultSystem(chart: SajuChart, voice?: string): Anthropic.Beta.BetaTextBlockParam[] {
   return [
-    { type: "text", text: CONSULT_SYSTEM },
+    { type: "text", text: voice ? `${CONSULT_SYSTEM}\n\n[상담사 설정]\n${voice}\n위 설정은 말투와 중점 주제에만 적용하고, 위의 답하는 방식·조심할 질문 지침은 그대로 지킵니다. 실존 인물처럼 행세하지 않고, 물으면 AI 상담사라고 밝힙니다.` : CONSULT_SYSTEM },
     {
       type: "text",
       text: `[십신 현대어]\n${TEN_GOD_TABLE}\n\n[명식 JSON]\n${JSON.stringify(chartForPrompt(chart), null, 2)}`,
