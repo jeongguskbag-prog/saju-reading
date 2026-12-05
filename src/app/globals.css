@@ -1858,7 +1858,7 @@ input[type="text"], input[type="number"], input[type="email"], input[type="tel"]
 /* AI 상담사 고르기 */
 .cs-grid { display: grid; gap: 14px; grid-template-columns: 1fr; margin: 16px 0; }
 .cs-card { display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: center; padding: 12px; border-radius: 18px; background: #fffaf0; border: 2px solid #e6d9bd; text-decoration: none; color: inherit; box-shadow: 0 3px 10px rgba(60,40,10,.08); }
-.cs-card img { width: 112px; height: 112px; border-radius: 16px; object-fit: cover; }
+.cs-card img { width: 112px; height: 112px; border-radius: 16px; object-fit: cover; object-position: center 25%; }
 .cs-body { display: grid; gap: 3px; min-width: 0; }
 .cs-body b { font-size: 21px; }
 .cs-title { font-size: 16px; font-weight: 700; color: #7a1d22; }

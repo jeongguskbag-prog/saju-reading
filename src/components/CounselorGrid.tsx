@@ -6,12 +6,12 @@ export default function CounselorGrid() {
     <section className="card consult-hero">
       <h1>AI 사주 상담사를 골라 보세요</h1>
       <p className="muted">
-        같은 명식 계산을 바탕으로, 말투와 잘 보는 주제가 다른 상담사가 답해 드립니다. 상담사는 모두 AI이며, 그림도 AI가 그린 가상 인물입니다.
+        같은 명식 계산을 바탕으로, 말투와 잘 보는 주제가 다른 상담사가 답해 드립니다. 상담사는 모두 AI이며, 사진도 AI가 만든 가상 인물입니다.
       </p>
       <div className="cs-grid">
         {COUNSELORS.map((c) => (
           <a key={c.id} className="cs-card" href={`/consult?c=${c.id}`}>
-            <img src={c.img} alt={`${c.name} 그림`} width={240} height={240} loading="lazy" />
+            <img src={c.img} alt={`${c.name} 사진`} width={240} height={240} loading="lazy" />
             <div className="cs-body">
               <b>{c.name}</b>
               <span className="cs-title">{c.title}</span>
