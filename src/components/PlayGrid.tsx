@@ -4,7 +4,8 @@ const TILES = [
   { href: "/?p=newyear#saju-form", cls: "t4", icon: "🔮", t: "2027 신년운세", d: "열두 달 흐름" },
   { href: "/?p=gunghap#saju-form", cls: "t3", icon: "💞", t: "궁합 보기", d: "두 사람의 기운" },
   { href: "/?p=naming#saju-form", cls: "t5", icon: "✍", t: "이름 짓기", d: "사주에 맞는 이름" },
-  { href: "/story", cls: "t6", icon: "📖", t: "사주 이야기", d: "만화로 쉽게 읽기" },
+  { href: "/animal", cls: "t6", icon: "🐯", t: "내 동물 찾기", d: "겉모습과 속마음" },
+  { href: "/story", cls: "t7", icon: "📖", t: "사주 이야기", d: "만화로 쉽게 읽기" },
   { href: "/gift", cls: "t2", icon: "🎁", t: "선물하기", d: "부모님께 마음을" },
 ] as const;
 
