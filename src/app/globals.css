@@ -1745,3 +1745,8 @@ input[type="text"], input[type="number"], input[type="email"], input[type="tel"]
 .st-cta { margin: 12px 0 28px; width: 100%; justify-content: center; text-align: center; }
 .st-more-h { font-size: 22px; margin: 8px 0 12px; }
 @media (max-width: 480px) { .st-panel, .st-panel.guest { grid-template-columns: 72px 1fr; } .st-panel.guest img { order: 0; } .st-panel img { width: 72px; height: 72px; } .st-say { font-size: 20px; } }
+.st-panel.has-scene { grid-template-columns: 72px 1fr; }
+.st-panel.has-scene.guest { grid-template-columns: 72px 1fr; }
+.st-panel.has-scene.guest img:not(.st-scene) { order: 0; }
+.st-panel.has-scene img:not(.st-scene) { width: 72px; height: 72px; }
+.st-panel img.st-scene { grid-column: 1 / -1; width: 100%; height: auto; object-position: center; aspect-ratio: 900 / 672; object-fit: cover; border-radius: 10px; border: 2px solid #5a4630 !important; border-radius: 10px !important; }

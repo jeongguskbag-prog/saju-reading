@@ -7,7 +7,8 @@ export default function StoryComic({ panels }: { panels: Story["panels"] }) {
   return (
     <ol className="st-comic">
       {panels.map((p, i) => (
-        <li key={i} className={`st-panel ${p.who}`}>
+        <li key={i} className={`st-panel ${p.who}${p.img ? " has-scene" : ""}`}>
+          {p.img && <img className="st-scene" src={p.img} alt="" width={900} height={672} loading="lazy" />}
           <img src={WHO[p.who].img} alt={WHO[p.who].name} width={160} height={160} loading="lazy" />
           <p className="st-say">{p.say}</p>
         </li>

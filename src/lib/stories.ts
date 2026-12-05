@@ -13,7 +13,7 @@ export interface Story {
   /** 목록 카드 설명(한 줄) */
   hook: string;
   /** 만화 컷: 말하는 사람과 큰 말풍선 글 */
-  panels: { who: Speaker; say: string }[];
+  panels: { who: Speaker; say: string; img?: string }[];
   /** 만화 아래 짧은 풀이(문단) */
   body: string[];
   /** 이야기 끝 버튼. product가 있으면 가격도 보여 준다. */
@@ -116,10 +116,10 @@ export const STORIES: Story[] = [
     title: "2027년, 나는 어떤 한 해일까",
     hook: "신년 운세록 이야기 (네 컷 만화)",
     panels: [
-      { who: "guest", say: "새해가 오는데 내년엔 좀 나아질까요?" },
-      { who: "dosa", say: "열두 달을 하나씩 짚어 주마. 좋은 달은 초록, 살필 달은 빨강이라네." },
-      { who: "guest", say: "달마다 뭘 조심해야 하는지도 알려 주나요?" },
-      { who: "dosa", say: "재물·일·관계·건강까지 월별로 적어 주지. 한 해를 미리 걷는 셈일세." },
+      { who: "guest", say: "새해가 오는데 내년엔 좀 나아질까요?", img: "/story/newyear-1.jpg" },
+      { who: "dosa", say: "열두 달을 하나씩 짚어 주마. 좋은 달은 초록, 살필 달은 빨강이라네.", img: "/story/newyear-2.jpg" },
+      { who: "guest", say: "달마다 뭘 조심해야 하는지도 알려 주나요?", img: "/story/newyear-3.jpg" },
+      { who: "dosa", say: "재물·일·관계·건강까지 월별로 적어 주지. 한 해를 미리 걷는 셈일세.", img: "/story/newyear-4.jpg" },
     ],
     body: [
       "신년 운세록은 한 해의 총운과 월별 흐름, 조심할 시기와 잡을 시기를 그림으로 정리한 책자입니다. 연말과 새해 시작에 가장 많이 찾으시는 상품이에요.",
