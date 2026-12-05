@@ -1810,3 +1810,10 @@ input[type="text"], input[type="number"], input[type="email"], input[type="tel"]
 
 /* 표지: 한가운데에 남색·금빛 태극 문양 메달을 깔고 글씨는 그 위에 얹는다. */
 .cover::before { content: ""; position: absolute; left: 50%; top: 50%; width: min(78%, 120mm); aspect-ratio: 1; transform: translate(-50%, -50%); background: url(/brand/emblem-icon.svg) center / contain no-repeat; opacity: .4; pointer-events: none; }
+
+/* 첫 화면 배경 영상: 달빛 아래 한옥 마을이 천천히 움직인다(글씨가 읽히게 어둡게 덮는다). */
+.lp-hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .62; pointer-events: none; }
+.lp-hero > .lp-hero-video ~ .lp-hero-inner { position: relative; z-index: 2; }
+.lp-hero:has(.lp-hero-video)::before { z-index: 1; background: linear-gradient(to bottom, rgba(10,18,40,.75), rgba(10,18,40,.35) 45%, rgba(10,18,40,.8)); }
+.lp-hero:has(.lp-hero-video)::after { z-index: 1; }
+@media (prefers-reduced-motion: reduce) { .lp-hero-video { display: none; } }

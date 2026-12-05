@@ -101,6 +101,11 @@ export default function Landing({ form, checkoutOpen = false, site = "ko", revie
   return (
     <div className="lp">
       <header className="lp-hero">
+        {site === "ko" && (
+          <video className="lp-hero-video" autoPlay muted loop playsInline preload="metadata" poster="/hero/night.jpg" aria-hidden tabIndex={-1}>
+            <source src="/hero/night.mp4" type="video/mp4" />
+          </video>
+        )}
         <Binding />
         <LangSwitch site={site} />
         <OwnerLinks mode="home" />
@@ -135,6 +140,7 @@ export default function Landing({ form, checkoutOpen = false, site = "ko", revie
       {site === "ko" && <PlayGrid />}
       {site === "ko" && <TopicGrid />}
       {site === "ko" && <Showcase />}
+      {site === "ko" && <ReviewsSection reviews={reviews} />}
       {site === "ko" && <TopicBanner />}
       {site === "ko" && <TasteBanner />}
       {site === "ko" && <SeasonBanner />}
@@ -255,8 +261,6 @@ export default function Landing({ form, checkoutOpen = false, site = "ko", revie
           ))}
         </ol>
       </Section>
-
-      {site === "ko" && <ReviewsSection reviews={reviews} />}
 
       {/* 깊은 설명(계산 순서·근거·5부 구성·비교표 등)은 접어 두고, 궁금한 분만 펼쳐 본다(모바일 스크롤 이탈 줄이기). */}
       <section id="more" className="lp-section lp-more" aria-labelledby="more-h">
