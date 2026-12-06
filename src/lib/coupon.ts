@@ -1,7 +1,7 @@
 // 할인 쿠폰: 관리 화면에서 코드(할인율·금액, 기한, 사용 횟수, 대상 상품)를 만들고, 손님이 결제 전에 코드를 넣으면 금액을 깎는다.
 // 사용 횟수는 결제 승인 직전에 센다(승인 실패 시 되돌림). 비밀값 없음.
 import { requireStore } from "./store";
-import { FRIEND_CODE } from "./friend";
+import { FAMILY_CODE, FRIEND_CODE } from "./friend";
 import { PRODUCTS, type ProductId } from "./product";
 
 export interface Coupon {
@@ -67,9 +67,19 @@ const FRIEND_COUPON: Coupon = {
   createdAt: "2026-12-05T00:00:00Z",
 };
 
+const FAMILY_COUPON: Coupon = {
+  code: FAMILY_CODE,
+  amountOff: 2000,
+  productIds: ["core", "full", "naming", "gunghap", "newyear"],
+  expiresAt: "2027-06-30T14:59:59Z",
+  note: "가족·지인 함께 보기용(내장)",
+  createdAt: "2026-12-06T00:00:00Z",
+};
+
 export async function getCoupon(code: string): Promise<Coupon | null> {
   const stored = await requireStore().get<Coupon>(key(code));
   if (stored) return stored;
+  if (code === FAMILY_CODE) return FAMILY_COUPON;
   return code === FRIEND_CODE ? FRIEND_COUPON : null;
 }
 

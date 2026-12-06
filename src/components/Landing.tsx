@@ -130,6 +130,16 @@ export default function Landing({ form, checkoutOpen = false, site = "ko", revie
               <a className="lp-cta-ghost on-cover" href={site === "ko" ? "/reports" : "#price"}>{L.ctaPrice}</a>
             </div>
             {site === "ko" && (
+              <div className="lp-worry" aria-label="요즘 고민">
+                <p>요즘 이런 마음이신가요?</p>
+                <div>
+                  {["일이 잘 안 풀려요", "이직·사업, 움직여도 될까", "그 사람과 계속 가도 될까", "돈은 언제 들어올까", "가족·아이가 걱정돼요"].map((w) => (
+                    <a key={w} href="#saju-form">{w}</a>
+                  ))}
+                </div>
+              </div>
+            )}
+            {site === "ko" && (
               <div className="lp-dosa" aria-label="도사의 한마디">
                 <img src="/story/dosa.jpg" alt="" width={72} height={72} />
                 <p>어서 오게. 생년월일만 알려 주면 올해 흐름부터 짚어 보세나.</p>

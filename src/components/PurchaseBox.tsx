@@ -396,6 +396,11 @@ export default function PurchaseBox({
                 할인 쿠폰 코드가 있으신가요?
               </button>
             )}
+            {!couponOpen && (
+              <p className="muted small" style={{ marginTop: 6 }}>
+                가족·지인과 함께 보신다면, 두 번째 분부터 코드 <b>가족함께</b>를 넣으면 2,000원 할인돼요.
+              </p>
+            )}
           </div>
           <label className="check purchase-agree">
             <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} />

@@ -92,3 +92,13 @@ describe("할인 쿠폰", () => {
     expect(tossCall).not.toHaveBeenCalled();
   });
 });
+
+import { previewCoupon as pc2 } from "@/lib/coupon";
+describe("가족함께 쿠폰", () => {
+  it("12,900원 상품은 2,000원 깎이고 990원 상품에는 쓸 수 없다", async () => {
+    const NOW2 = new Date("2026-12-07T00:00:00Z");
+    const ok = await pc2("가족함께", "core", 12900, NOW2);
+    expect(ok.discount).toBe(2000);
+    await expect(pc2("가족함께", "glance", 990, NOW2)).rejects.toThrow();
+  });
+});
