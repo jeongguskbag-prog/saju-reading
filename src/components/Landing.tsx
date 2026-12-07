@@ -297,6 +297,9 @@ export default function Landing({ form, checkoutOpen = false, site = "ko", revie
       {site === "ko" && (
         <section className="lp-section">
           <div className="lp-inner">
+            <a className="coupon-open-btn" href="/quiz" style={{ display: "flex", alignItems: "center", justifyContent: "center", textDecoration: "none", marginBottom: 12 }}>
+              🎁 블로그 퀴즈 맞히고 할인 쿠폰 받기
+            </a>
             <a className="coupon-open-btn" href="/myeongri" style={{ display: "flex", alignItems: "center", justifyContent: "center", textDecoration: "none", marginBottom: 12 }}>
               📖 사주는 어떤 학문인가요? 쉽게 알아보기
             </a>

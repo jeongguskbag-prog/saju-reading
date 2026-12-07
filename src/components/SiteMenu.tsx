@@ -12,6 +12,7 @@ const LINKS: { href: string; i: string; c: string; t: string }[] = [
   { href: "/gift", i: "🎁", c: "#e87ba4", t: "선물하기" },
   { href: "/?p=newyear#saju-form", i: "🎉", c: "#d94a2b", t: "신년운세 이벤트" },
   { href: "/order", i: "🔎", c: "#5c7a99", t: "주문 조회" },
+  { href: "/quiz", i: "🎁", c: "#c2410c", t: "블로그 퀴즈 쿠폰" },
   { href: "/myeongri", i: "📖", c: "#8a6d3b", t: "명리학이란?" },
   { href: "/help", i: "❓", c: "#3a9ab0", t: "고객센터" },
 ];
