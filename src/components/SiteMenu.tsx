@@ -2,18 +2,20 @@
 
 import { useEffect, useState } from "react";
 
-const LINKS: { href: string; t: string; sep?: boolean }[] = [
-  { href: "/", t: "홈" },
-  { href: "/reports", t: "감정서 보기" },
-  { href: "/fortune", t: "운세" },
-  { href: "/tarot", t: "타로" },
-  { href: "/dream", t: "꿈해몽" },
-  { href: "/consult", t: "AI 상담" },
-  { href: "/gift", t: "선물하기" },
-  { href: "/?p=newyear#saju-form", t: "🎉 이벤트 · 2027 신년운세", sep: true },
-  { href: "/order", t: "주문 조회" },
-  { href: "/help", t: "고객센터" },
-  { href: "/terms", t: "이용약관", sep: true },
+const LINKS: { href: string; i: string; c: string; t: string }[] = [
+  { href: "/", i: "🏠", c: "#e0603f", t: "홈" },
+  { href: "/reports", i: "📜", c: "#b3262e", t: "감정서 보기" },
+  { href: "/fortune", i: "☀️", c: "#e8a21a", t: "운세" },
+  { href: "/tarot", i: "🃏", c: "#9a5bd6", t: "타로" },
+  { href: "/dream", i: "🌙", c: "#2a78d6", t: "꿈해몽" },
+  { href: "/consult", i: "💬", c: "#1baf7a", t: "AI 상담" },
+  { href: "/gift", i: "🎁", c: "#e87ba4", t: "선물하기" },
+  { href: "/?p=newyear#saju-form", i: "🎉", c: "#d94a2b", t: "신년운세 이벤트" },
+  { href: "/order", i: "🔎", c: "#5c7a99", t: "주문 조회" },
+  { href: "/help", i: "❓", c: "#3a9ab0", t: "고객센터" },
+];
+const LEGAL = [
+  { href: "/terms", t: "이용약관" },
   { href: "/privacy", t: "개인정보처리방침" },
   { href: "/refund", t: "환불 규정" },
 ];
@@ -41,13 +43,19 @@ export default function SiteMenu() {
         <div className="sm-wrap" role="dialog" aria-modal="true" aria-label="메뉴">
           <div className="sm-back" onClick={() => setOpen(false)} />
           <nav className="sm-panel">
+            <p className="sm-title">天機錄 <small>메뉴</small></p>
             <button type="button" className="sm-close" aria-label="메뉴 닫기" onClick={() => setOpen(false)}>✕</button>
-            <a className="sm-user" href="/my">{user ? "👤 마이 (내 사주·질문권)" : "👤 로그인 · 가입하면 무료 상담 3회"}</a>
-            <ul>
+            <ul className="sm-main">
               {LINKS.map((l) => (
-                <li key={l.href} className={l.sep ? "sep" : ""}><a href={l.href} onClick={() => setOpen(false)}>{l.t}</a></li>
+                <li key={l.href}><a href={l.href} onClick={() => setOpen(false)}><i aria-hidden style={{ background: l.c }}>{l.i}</i><span>{l.t}</span></a></li>
               ))}
             </ul>
+            <p className="sm-legal">
+              {LEGAL.map((l) => <a key={l.href} href={l.href} onClick={() => setOpen(false)}>{l.t}</a>)}
+            </p>
+            <a className="sm-login" href="/my" onClick={() => setOpen(false)}>
+              {user ? "👤 마이 (내 사주·질문권)" : "카카오 로그인 · 무료 상담 3회"}
+            </a>
           </nav>
         </div>
       )}

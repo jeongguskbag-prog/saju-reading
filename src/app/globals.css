@@ -1988,12 +1988,16 @@ input[type="text"], input[type="number"], input[type="email"], input[type="tel"]
 .lp-hero .sm-btn { color: #fff; }
 .sm-wrap { position: fixed; inset: 0; z-index: 1000; }
 .sm-back { position: absolute; inset: 0; background: rgba(0,0,0,.5); }
-.sm-panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(330px, 86vw); background: #fff; color: #1a1a1a; padding: 18px 22px 28px; overflow-y: auto; box-shadow: -4px 0 18px rgba(0,0,0,.25); }
-.sm-close { display: block; margin-left: auto; font: inherit; font-size: 24px; width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; color: #333; }
-.sm-user { display: block; margin: 4px 0 14px; padding: 16px; border-radius: 14px; background: #f3f0e8; color: #1a1a1a; font-size: 19px; font-weight: 800; text-decoration: none; line-height: 1.4; }
-.sm-panel ul { list-style: none; margin: 0; padding: 0; }
-.sm-panel li a { display: block; padding: 16px 4px; font-size: 21px; font-weight: 600; color: #1a1a1a; text-decoration: none; }
-.sm-panel li.sep { border-top: 1px solid #e3ddd0; margin-top: 8px; padding-top: 8px; }
-.sm-panel li.sep + li:not(.sep) a { }
-.sm-panel li:has(a[href="/terms"]), .sm-panel li:has(a[href="/privacy"]), .sm-panel li:has(a[href="/refund"]) { }
-.sm-panel li:has(a[href="/terms"]) a, .sm-panel li:has(a[href="/privacy"]) a, .sm-panel li:has(a[href="/refund"]) a { font-size: 17px; font-weight: 500; color: #666; padding: 11px 4px; }
+.sm-panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(330px, 86vw); background: linear-gradient(180deg, #243f73 0%, #14264d 55%, #0b1630 100%); color: #fff; padding: 14px 20px 28px; overflow-y: auto; box-shadow: -6px 0 24px rgba(0,0,0,.4); border-left: 2px solid #e8c36a; }
+.sm-title { margin: 6px 0 4px; font-size: 26px; font-weight: 800; letter-spacing: .08em; color: #e8c36a; }
+.sm-title small { font-size: 15px; font-weight: 600; color: #c9d4ea; letter-spacing: 0; margin-left: 6px; }
+.sm-close { position: absolute; top: 10px; right: 10px; font: inherit; font-size: 22px; width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; color: #e8c36a; }
+.sm-panel ul.sm-main, .sm-panel ul.sm-main li { list-style: none; margin: 0; padding: 0; }
+.sm-main { margin-top: 10px !important; }
+.sm-main li { border-bottom: 1px solid rgba(232,195,106,.22); list-style: none; }
+.sm-main li a { display: flex; align-items: center; gap: 14px; padding: 12px 2px; font-size: 21px; font-weight: 700; color: #fff; text-decoration: none; }
+.sm-main li a i { font-style: normal; width: 42px; height: 42px; border-radius: 13px; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; flex: none; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+.sm-main li a:active, .sm-main li a:hover { background: rgba(255,255,255,.07); }
+.sm-legal { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 18px 0 14px; }
+.sm-legal a { font-size: 16px; color: #b8c4de; text-decoration: none; padding: 6px 0; }
+.sm-login { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 56px; padding: 10px 14px; border-radius: 28px; background: #fee500; color: #1a1a1a; font-size: 18px; font-weight: 800; text-decoration: none; line-height: 1.35; box-shadow: 0 3px 10px rgba(0,0,0,.35); }
