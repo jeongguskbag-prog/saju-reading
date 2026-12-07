@@ -21,6 +21,7 @@ import SamplePreview from "./SamplePreview";
 import BrandSeal from "./BrandSeal";
 import SiteFooter from "./SiteFooter";
 import LangSwitch from "./LangSwitch";
+import SiteMenu from "./SiteMenu";
 import OwnerLinks from "./OwnerLinks";
 import ReviewsSection from "./ReviewsSection";
 import TopicCards from "./TopicCards";
@@ -110,7 +111,8 @@ export default function Landing({ form, checkoutOpen = false, site = "ko", revie
           </video>
         )}
         <Binding />
-        <LangSwitch site={site} />
+        <LangSwitch site={site} shift={site === "ko"} />
+        {site === "ko" && <SiteMenu />}
         <OwnerLinks mode="home" />
         <div className="lp-hero-inner">
           <div className="lp-slip" aria-hidden>

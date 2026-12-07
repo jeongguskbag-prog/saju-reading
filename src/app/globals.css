@@ -1981,3 +1981,19 @@ input[type="text"], input[type="number"], input[type="email"], input[type="tel"]
 .join-banner span { font-size: 18px; line-height: 1.6; word-break: keep-all; color: #4a3d2a; }
 .join-banner .kakao-login { display: flex; align-items: center; justify-content: center; min-height: 52px; text-decoration: none; }
 .join-banner b { word-break: keep-all; }
+/* 위쪽 ☰ 메뉴 */
+.lang-switch.lang-shift { right: 66px; }
+.sm-btn { position: absolute; top: 9px; right: 12px; z-index: 21; width: 44px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; opacity: .9; }
+.site-bar .sm-btn { color: var(--cover-ink); }
+.lp-hero .sm-btn { color: #fff; }
+.sm-wrap { position: fixed; inset: 0; z-index: 1000; }
+.sm-back { position: absolute; inset: 0; background: rgba(0,0,0,.5); }
+.sm-panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(330px, 86vw); background: #fff; color: #1a1a1a; padding: 18px 22px 28px; overflow-y: auto; box-shadow: -4px 0 18px rgba(0,0,0,.25); }
+.sm-close { display: block; margin-left: auto; font: inherit; font-size: 24px; width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; color: #333; }
+.sm-user { display: block; margin: 4px 0 14px; padding: 16px; border-radius: 14px; background: #f3f0e8; color: #1a1a1a; font-size: 19px; font-weight: 800; text-decoration: none; line-height: 1.4; }
+.sm-panel ul { list-style: none; margin: 0; padding: 0; }
+.sm-panel li a { display: block; padding: 16px 4px; font-size: 21px; font-weight: 600; color: #1a1a1a; text-decoration: none; }
+.sm-panel li.sep { border-top: 1px solid #e3ddd0; margin-top: 8px; padding-top: 8px; }
+.sm-panel li.sep + li:not(.sep) a { }
+.sm-panel li:has(a[href="/terms"]), .sm-panel li:has(a[href="/privacy"]), .sm-panel li:has(a[href="/refund"]) { }
+.sm-panel li:has(a[href="/terms"]) a, .sm-panel li:has(a[href="/privacy"]) a, .sm-panel li:has(a[href="/refund"]) a { font-size: 17px; font-weight: 500; color: #666; padding: 11px 4px; }

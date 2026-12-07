@@ -4,9 +4,9 @@ import { SITE_ORDER, SITES, type SiteLocale } from "@/lib/site-copy";
  * 화면 맨 위 오른쪽 언어 선택. 자바스크립트 없이 열리는 목록(<details>)이라 어떤 화면에서도 동작한다.
  * 링크에 ?lang=을 붙여, 고른 언어를 기억하게 한다(브라우저 언어보다 우선).
  */
-export default function LangSwitch({ site = "ko", tone = "cover" }: { site?: SiteLocale; tone?: "cover" | "bar" }) {
+export default function LangSwitch({ site = "ko", tone = "cover", shift = false }: { site?: SiteLocale; tone?: "cover" | "bar"; shift?: boolean }) {
   return (
-    <details className={`lang-switch lang-${tone}`}>
+    <details className={`lang-switch lang-${tone}${shift ? " lang-shift" : ""}`}>
       <summary aria-label="Language / 언어 / 語言">
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden>
           <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.6" />

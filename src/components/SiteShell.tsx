@@ -4,6 +4,7 @@ import BottomNav from "./BottomNav";
 import BrandSeal from "./BrandSeal";
 import SiteFooter from "./SiteFooter";
 import LangSwitch from "./LangSwitch";
+import SiteMenu from "./SiteMenu";
 import OwnerLinks from "./OwnerLinks";
 import { FloatingKakao } from "./SupportLinks";
 
@@ -27,7 +28,8 @@ export default function SiteShell({
           <span className="site-bar-name">{BRAND.name}</span>
           <span className="site-bar-sub">{BRAND.tagline}</span>
         </a>
-        <LangSwitch tone="bar" />
+        <LangSwitch tone="bar" shift />
+        <SiteMenu />
       </header>
       {admin && <OwnerLinks mode="admin" loggedIn={admin === "in"} />}
       <main className="container">{children}</main>
