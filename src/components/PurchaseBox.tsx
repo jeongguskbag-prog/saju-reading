@@ -392,8 +392,8 @@ export default function PurchaseBox({
                 )}
               </>
             ) : (
-              <button type="button" className="btn-link" onClick={() => setCouponOpen(true)}>
-                할인 쿠폰 코드가 있으신가요?
+              <button type="button" className="coupon-open-btn" onClick={() => setCouponOpen(true)}>
+                🎟 할인 쿠폰 입력하기
               </button>
             )}
             {!couponOpen && (
