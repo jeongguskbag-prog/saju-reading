@@ -15,6 +15,7 @@ import { newyearSeason } from "@/lib/season";
 import KakaoChannelAdd from "@/components/KakaoChannelAdd";
 import MyMonth from "@/components/MyMonth";
 import MyMonthlyMail from "@/components/MyMonthlyMail";
+import MyDailyTarot from "@/components/MyDailyTarot";
 import { isPurpose } from "@/lib/saju/monthly-fortune";
 
 export const metadata: Metadata = { title: `마이 — ${BRAND.name}`, robots: { index: false, follow: false } };
@@ -180,6 +181,7 @@ export default async function MyPage({ searchParams }: { searchParams: Promise<{
 
       {selfChart && self && <MyMonth chart={selfChart} name={self.input.name ?? "내"} year={calY} month={calM} purpose={calPurpose} today={todayYmd} />}
       {self && <MyMonthlyMail initialEmail={member.monthlyMail?.email ?? null} />}
+      <MyDailyTarot initialEmail={member.dailyTarot?.email ?? null} />
 
       <section className="card" aria-labelledby="profiles-h">
         <h2 id="profiles-h">
