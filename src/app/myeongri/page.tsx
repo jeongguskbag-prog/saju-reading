@@ -76,6 +76,7 @@ export default function MyeongriPage() {
 
             <div className="dr-cta">
               <a className="btn-primary" href="/?p=newyear#saju-form">내 사주로 2027년 흐름 보기</a>
+              <a className="btn-secondary" href="/story/curious-myeongri">📖 만화로 쉽게 보기</a>
               <a className="btn-secondary" href="/guide">사주 기초 용어 더 보기</a>
             </div>
           </div>

@@ -240,6 +240,30 @@ export const STORIES: Story[] = [
     ],
     cta: { label: "내 사주 무료로 보기", href: "/#saju-form" },
   },
+  {
+    slug: "curious-myeongri",
+    kind: "curious",
+    title: "사주는 어떤 학문일까 (만화)",
+    hook: "도사님이 여섯 컷으로 쉽게 알려 드려요",
+    panels: [
+      { who: "guest", say: "도사님, 사주가 도대체 뭐예요?", img: "/story/myeongri-1.jpg" },
+      { who: "dosa", say: "태어난 해·달·날·시, 네 기둥에 여덟 글자를 세워 놓고 그 사람의 흐름을 살피는 학문이라네.", img: "/story/myeongri-2.jpg" },
+      { who: "guest", say: "그 글자들로 뭘 보나요?", img: "/story/myeongri-3.jpg" },
+      { who: "dosa", say: "나무·불·흙·쇠·물, 다섯 기운이 내게 많은지 적은지를 본다네. 균형을 맞추는 게 핵심이지.", img: "/story/myeongri-3.jpg" },
+      { who: "guest", say: "그냥 재미로 보는 거 아니에요?", img: "/story/myeongri-4.jpg" },
+      { who: "dosa", say: "천 년 가까이 선비들이 책으로 연구해 온 학문이라네. 옛 고전이 지금도 전해지지.", img: "/story/myeongri-4.jpg" },
+      { who: "guest", say: "그럼 풀이는 어떻게 하나요?", img: "/story/myeongri-5.jpg" },
+      { who: "dosa", say: "먼저 달력으로 정확히 계산하고, 그다음에 고전의 원리로 풀이한다네.", img: "/story/myeongri-5.jpg" },
+      { who: "guest", say: "그러면 제 운명이 정해져 있다는 거예요?", img: "/story/myeongri-6.jpg" },
+      { who: "dosa", say: "아니라네. 과학으로 증명된 건 아니고, 옛 지혜를 바탕으로 한 참고 지도일세. 길은 자네가 걷는 거지.", img: "/story/myeongri-6.jpg" },
+    ],
+    body: [
+      "사주는 태어난 해·달·날·시를 네 기둥(사주), 여덟 글자(팔자)로 나타내고, 나무·불·흙·쇠·물 다섯 기운(오행)의 균형으로 성향과 때의 흐름을 헤아리는 동양의 전통 학문, 명리학입니다.",
+      "송나라 때 정리된 뒤 오랜 세월 고전이 전해져 왔고, 조선에서도 관청에서 다루던 학문이었습니다. 그만큼 오랜 전통을 가진 분야예요.",
+      "다만 솔직하게 말씀드리면, 명리학은 과학적으로 증명된 것이 아니라 오랜 경험과 전통에 바탕을 둔 해석입니다. 그래서 천기록은 정해진 운명이 아니라, 나를 이해하고 한 해를 준비하는 참고 자료로 풀이해 드립니다.",
+    ],
+    cta: { label: "내 사주로 2027년 흐름 보기", href: "/?p=newyear#saju-form" },
+  },
 ];
 
 export const getStory = (slug: string): Story | undefined => STORIES.find((s) => s.slug === slug);
