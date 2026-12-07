@@ -1959,3 +1959,4 @@ input[type="text"], input[type="number"], input[type="email"], input[type="tel"]
 .dr-body dd { margin: 4px 0 0; font-size: 19px; line-height: 1.7; word-break: keep-all; }
 .dr-cta { display: grid; gap: 10px; margin-top: 16px; }
 .pg-tile.t10 { background: linear-gradient(135deg, #1f3b6b, #0e1c3a); }
+.dr-ask { display: block; text-align: center; text-decoration: none; margin: 14px 0; padding: 16px; font-size: 19px; }

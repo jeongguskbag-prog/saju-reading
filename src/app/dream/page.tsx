@@ -17,6 +17,7 @@ export default function DreamPage() {
           <div className="lp-inner">
             <h1>꿈해몽</h1>
             <p className="lp-lead">자주 꾸는 꿈을 눌러 보세요. 풀이가 펼쳐져요. 꿈은 재미와 마음 살피기로 가볍게 보시면 좋아요.</p>
+            <a className="btn-primary dr-ask" href="/dream/ask">✨ 어젯밤 내 꿈, AI에게 풀어보기</a>
             <DreamList />
             <p className="muted small">꿈풀이는 전통 해석과 흔한 심리 이야기를 바탕으로 한 참고용이며, 건강·법률·투자·생사에 대한 예언이 아닙니다.</p>
             <div className="dr-cta">
