@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/zodiac", 0.6, "monthly"),
     page("/tarot/ai", 0.5, "monthly"),
     page("/dream", 0.7, "monthly"),
+    page("/myeongri", 0.7, "monthly"),
     page("/help", 0.6, "monthly"),
     page("/dream/ask", 0.5, "monthly"),
     ...STORIES.map((s) => page(`/story/${s.slug}`, 0.6, "monthly")),

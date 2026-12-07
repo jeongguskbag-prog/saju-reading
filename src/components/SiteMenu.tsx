@@ -7,6 +7,7 @@ const LINKS: { href: string; i: string; c: string; t: string }[] = [
   { href: "/reports", i: "📜", c: "#b3262e", t: "감정서 보기" },
   { href: "/fortune", i: "☀️", c: "#e8a21a", t: "운세" },
   { href: "/tarot", i: "🃏", c: "#9a5bd6", t: "타로" },
+  { href: "/myeongri", i: "📖", c: "#8a6d3b", t: "명리학이란?" },
   { href: "/dream", i: "🌙", c: "#2a78d6", t: "꿈해몽" },
   { href: "/consult", i: "💬", c: "#1baf7a", t: "AI 상담" },
   { href: "/gift", i: "🎁", c: "#e87ba4", t: "선물하기" },

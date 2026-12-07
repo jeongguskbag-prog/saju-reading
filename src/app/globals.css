@@ -2005,3 +2005,19 @@ input[type="text"], input[type="number"], input[type="email"], input[type="tel"]
 .lp-hero .sm-btn { position: fixed; top: 10px; right: 12px; background: rgba(14,28,58,.88); border-color: #e8c36a; color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.35); opacity: 1; }
 @media print { .site-bar { position: static; box-shadow: none; } }
 .dr-card { scroll-margin-top: 84px; }
+/* 명리학 설명 */
+.my-wrap h2 { font-size: 24px; margin: 30px 0 10px; color: #2a2d6b; }
+.my-wrap p, .my-wrap li { font-size: 19px; line-height: 1.8; word-break: keep-all; }
+.my-pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0 6px; }
+.my-pillars div { display: flex; flex-direction: column; gap: 4px; text-align: center; padding: 14px 4px; border-radius: 14px; background: linear-gradient(180deg, #243f73, #14264d); color: #fff; }
+.my-pillars b { font-size: 21px; color: #e8c36a; }
+.my-pillars span { font-size: 15px; }
+.my-pillars small { font-size: 13px; color: #c9d4ea; }
+.my-five { display: grid; gap: 8px; margin: 14px 0; }
+.my-five div { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; border: 2px solid; background: #fffaf0; }
+.my-five b { font-size: 22px; min-width: 70px; }
+.my-five span { font-size: 18px; }
+.my-list { padding-left: 22px; }
+.my-list li { margin-bottom: 12px; }
+.my-honest { margin: 28px 0 18px; padding: 18px; border-radius: 16px; background: #fffaf0; border: 2px solid #d9c9a8; }
+.my-honest b { font-size: 21px; color: #7a1d22; }
