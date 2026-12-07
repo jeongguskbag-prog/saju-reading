@@ -1960,3 +1960,18 @@ input[type="text"], input[type="number"], input[type="email"], input[type="tel"]
 .dr-cta { display: grid; gap: 10px; margin-top: 16px; }
 .pg-tile.t10 { background: linear-gradient(135deg, #1f3b6b, #0e1c3a); }
 .dr-ask { display: block; text-align: center; text-decoration: none; margin: 14px 0; padding: 16px; font-size: 19px; }
+/* 고객센터 */
+.hc-cats { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 12px; scrollbar-width: none; }
+.hc-cats::-webkit-scrollbar { display: none; }
+.hc-cats button { flex: none; font: inherit; font-size: 17px; font-weight: 700; padding: 10px 16px; border-radius: 10px; border: 1.5px solid #d9c9a8; background: #fffaf0; color: #5a4630; cursor: pointer; }
+.hc-cats button.on { background: #1a1a1a; border-color: #1a1a1a; color: #fff; }
+.hc-list { list-style: none; margin: 0 0 20px; padding: 0; border-top: 2px solid #1a1a1a; }
+.hc-list li { border-bottom: 1px solid #d9c9a8; }
+.hc-list summary { list-style: none; cursor: pointer; padding: 18px 28px 18px 4px; font-size: 19px; line-height: 1.5; font-weight: 700; position: relative; word-break: keep-all; }
+.hc-list summary::-webkit-details-marker { display: none; }
+.hc-list summary::after { content: "⌄"; position: absolute; right: 6px; top: 14px; font-size: 24px; color: #888; }
+.hc-list details[open] summary::after { content: "⌃"; top: 20px; }
+.hc-list details p { margin: 0 0 18px; padding: 0 4px; font-size: 18px; line-height: 1.75; word-break: keep-all; color: #3a2f20; }
+.hc-contact { display: grid; gap: 10px; padding: 18px; border-radius: 16px; background: #fffaf0; border: 2px solid #d9c9a8; }
+.hc-contact b { font-size: 20px; }
+.hc-contact a.btn-primary, .hc-contact a.btn-secondary { display: block; text-align: center; text-decoration: none; padding: 14px; }

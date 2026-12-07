@@ -22,6 +22,7 @@ export default function SiteFooter({ site = "ko" }: { site?: SiteLocale }) {
           </a>
           <a href="/refund">{f.refund}</a>
           <a href="/order">{f.lookup}</a>
+          {site === "ko" && <a href="/help">고객센터</a>}
           {site === "ko" && (
             <>
               <a href="/today">오늘의 일진</a>
