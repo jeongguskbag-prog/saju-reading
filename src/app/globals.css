@@ -2004,3 +2004,4 @@ input[type="text"], input[type="number"], input[type="email"], input[type="tel"]
 /* 홈: 스크롤해도 ☰ 버튼이 따라온다 */
 .lp-hero .sm-btn { position: fixed; top: 10px; right: 12px; background: rgba(14,28,58,.88); border-color: #e8c36a; color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.35); opacity: 1; }
 @media print { .site-bar { position: static; box-shadow: none; } }
+.dr-card { scroll-margin-top: 84px; }
