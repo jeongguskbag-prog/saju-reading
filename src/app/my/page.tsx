@@ -95,6 +95,11 @@ export default async function MyPage({ searchParams }: { searchParams: Promise<{
             주문 조회
           </a>
         </section>
+        <section className="card">
+          <h2>고객센터</h2>
+          <p className="muted">결제·감정서·쿠폰 등 자주 묻는 질문과 문의 방법을 모아 두었습니다.</p>
+          <a className="btn-secondary" href="/help">고객센터 가기</a>
+        </section>
       </SiteShell>
     );
   }
@@ -130,6 +135,7 @@ export default async function MyPage({ searchParams }: { searchParams: Promise<{
         <p className="muted">
           AI 상담 질문 {questionsLeft(member)}회 남음 · <a href="/consult">AI 상담하기</a>
         </p>
+        <a className="btn-secondary" href="/help">❓ 고객센터 (자주 묻는 질문)</a>
       </section>
 
       {notices.map((n) => (

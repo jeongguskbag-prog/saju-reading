@@ -290,6 +290,16 @@ export default function Landing({ form, checkoutOpen = false, site = "ko", revie
         </div>
       </Section>
 
+      {site === "ko" && (
+        <section className="lp-section">
+          <div className="lp-inner">
+            <a className="coupon-open-btn" href="/help" style={{ display: "flex", alignItems: "center", justifyContent: "center", textDecoration: "none" }}>
+              ❓ 고객센터 · 자주 묻는 질문 보기
+            </a>
+          </div>
+        </section>
+      )}
+
       <SiteFooter site={site} />
       <FloatingKakao site={site} />
       {site === "ko" && <StickyCta />}
