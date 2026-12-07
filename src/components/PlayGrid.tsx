@@ -6,6 +6,7 @@ const TILES = [
   { href: "/?p=naming#saju-form", cls: "t5", icon: "✍", t: "이름 짓기", d: "사주에 맞는 이름" },
   { href: "/animal", cls: "t6", icon: "🐯", t: "내 동물 찾기", d: "겉모습과 속마음" },
   { href: "/tarot", cls: "t8", icon: "🃏", t: "오늘의 타로", d: "카드 한 장 뽑기" },
+  { href: "/dream", cls: "t10", icon: "🌙", t: "꿈해몽", d: "자주 꾸는 꿈 풀이" },
   { href: "/zodiac", cls: "t9", icon: "✨", t: "내 별자리", d: "생일로 바로 찾기" },
   { href: "/story", cls: "t7", icon: "📖", t: "사주 이야기", d: "만화로 쉽게 읽기" },
   { href: "/gift", cls: "t2", icon: "🎁", t: "선물하기", d: "부모님께 마음을" },
