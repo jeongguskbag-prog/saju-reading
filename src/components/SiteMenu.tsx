@@ -7,12 +7,12 @@ const LINKS: { href: string; i: string; c: string; t: string }[] = [
   { href: "/reports", i: "📜", c: "#b3262e", t: "감정서 보기" },
   { href: "/fortune", i: "☀️", c: "#e8a21a", t: "운세" },
   { href: "/tarot", i: "🃏", c: "#9a5bd6", t: "타로" },
-  { href: "/myeongri", i: "📖", c: "#8a6d3b", t: "명리학이란?" },
   { href: "/dream", i: "🌙", c: "#2a78d6", t: "꿈해몽" },
   { href: "/consult", i: "💬", c: "#1baf7a", t: "AI 상담" },
   { href: "/gift", i: "🎁", c: "#e87ba4", t: "선물하기" },
   { href: "/?p=newyear#saju-form", i: "🎉", c: "#d94a2b", t: "신년운세 이벤트" },
   { href: "/order", i: "🔎", c: "#5c7a99", t: "주문 조회" },
+  { href: "/myeongri", i: "📖", c: "#8a6d3b", t: "명리학이란?" },
   { href: "/help", i: "❓", c: "#3a9ab0", t: "고객센터" },
 ];
 const LEGAL = [
