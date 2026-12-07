@@ -11,7 +11,7 @@ import { originFrom } from "@/lib/site";
 import AdminResend from "@/components/AdminResend";
 import AdminCancel from "@/components/AdminCancel";
 import { AdminTestOrderBulk, AdminTestOrderButton } from "@/components/AdminTestOrder";
-import { FUNNEL_LABEL, FUNNEL_STEPS, funnelDays } from "@/lib/funnel";
+import { FUNNEL_LABEL, FUNNEL_STEPS, funnelBySource, funnelDays } from "@/lib/funnel";
 import AdminCsvButton from "@/components/AdminCsvButton";
 import AdminCoupons from "@/components/AdminCoupons";
 import AdminRewrite from "@/components/AdminRewrite";
@@ -66,6 +66,7 @@ export default async function AdminPage() {
   const sigFail = await lastSignatureFail().catch(() => null);
   const smsFail = await lastSmsFail().catch(() => null);
   const funnel = await funnelDays(14).catch(() => []);
+  const bySrc = await funnelBySource(30).catch(() => []);
   const sum = Object.fromEntries(FUNNEL_STEPS.map((st) => [st, funnel.reduce((a, d) => a + d.counts[st], 0)])) as Record<(typeof FUNNEL_STEPS)[number], number>;
   const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 1000) / 10}%` : "-");
   const clientErrors = await recentClientErrors().catch(() => []);
@@ -110,6 +111,40 @@ export default async function AdminPage() {
                   ))}
                 </tr>
               ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section className="card admin-orders">
+        <h2>어디서 온 손님인가 (최근 30일, 유입 꼬리표별)</h2>
+        <p className="muted">
+          링크 끝에 ?src=이름 을 붙여 보낸 손님만 셉니다(예: chungirok.com/?src=danggeun). 처음 들어온 곳을 30일 동안 기억합니다. 꼬리표 없이 온 손님은 위 전체 표에만 있습니다.
+        </p>
+        <div className="admin-table-wrap">
+          <table className="table admin-table">
+            <thead>
+              <tr>
+                <th>꼬리표</th>
+                {FUNNEL_STEPS.map((st) => (
+                  <th key={st}>{FUNNEL_LABEL[st]}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {bySrc.length ? (
+                bySrc.map((r) => (
+                  <tr key={r.src}>
+                    <td>{r.src}</td>
+                    {FUNNEL_STEPS.map((st) => (
+                      <td key={st}>{r.counts[st]}</td>
+                    ))}
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan={FUNNEL_STEPS.length + 1}>아직 꼬리표 달린 방문이 없습니다.</td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>

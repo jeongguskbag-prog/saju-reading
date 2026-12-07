@@ -16,8 +16,15 @@ export const FUNNEL_LABEL: Record<FunnelStep, string> = {
 const KEEP = 60 * 60 * 24 * 120; // 120일
 export const kstDay = (now = new Date()) => new Date(now.getTime() + 9 * 3_600_000).toISOString().slice(0, 10);
 
-/** 한 단계를 센다. visitor가 있으면 같은 날 같은 사람은 한 번만. 실패해도 조용히 넘어간다. */
-export async function trackStep(step: FunnelStep, visitor?: string, now = new Date()): Promise<void> {
+/** 손님이 어디서 왔는지 꼬리표(?src=danggeun 등). 영문 소문자·숫자·_- 24자까지만 받는다. */
+export function normalizeSrc(raw: unknown): string | undefined {
+  if (typeof raw !== "string") return undefined;
+  const s = raw.trim().toLowerCase();
+  return /^[a-z0-9_-]{1,24}$/.test(s) ? s : undefined;
+}
+
+/** 한 단계를 센다. visitor가 있으면 같은 날 같은 사람은 한 번만. src(유입 꼬리표)가 있으면 꼬리표별로도 센다. 실패해도 조용히 넘어간다. */
+export async function trackStep(step: FunnelStep, visitor?: string, now = new Date(), src?: string): Promise<void> {
   const store = getStore();
   if (!store) return;
   const day = kstDay(now);
@@ -27,6 +34,11 @@ export async function trackStep(step: FunnelStep, visitor?: string, now = new Da
       if (!(await store.setIfAbsent(`funnel-seen:${day}:${step}:${visitor}`, 1, 60 * 60 * 48))) return;
     }
     await store.incr(`funnel:${day}:${step}`, KEEP);
+    const tag = normalizeSrc(src);
+    if (tag) {
+      if (await store.setIfAbsent(`funnel-src-seen:${day}:${tag}`, 1, KEEP)) await store.listPush(`funnel-srcs:${day}`, tag);
+      await store.incr(`funnel-src:${day}:${tag}:${step}`, KEEP);
+    }
   } catch {
     // 측정 실패는 손님 흐름을 막지 않는다.
   }
@@ -50,4 +62,27 @@ export async function funnelDays(days = 14, now = new Date()): Promise<FunnelDay
     }),
   );
   return out;
+}
+
+export interface SourceRow {
+  src: string;
+  counts: Record<FunnelStep, number>;
+}
+
+/** 최근 며칠 동안 유입 꼬리표별 단계 수 합계(결제 많은 순) */
+export async function funnelBySource(days = 30, now = new Date()): Promise<SourceRow[]> {
+  const store = getStore();
+  if (!store) return [];
+  const daysList = Array.from({ length: days }, (_, i) => kstDay(new Date(now.getTime() - i * 86_400_000)));
+  const totals = new Map<string, Record<FunnelStep, number>>();
+  for (const day of daysList) {
+    const srcs = [...new Set(await store.listRange(`funnel-srcs:${day}`, 0, 99).catch(() => [] as string[]))];
+    for (const src of srcs) {
+      const vals = await Promise.all(FUNNEL_STEPS.map((step) => store.get<number | string>(`funnel-src:${day}:${src}:${step}`).catch(() => 0)));
+      const row = totals.get(src) ?? (Object.fromEntries(FUNNEL_STEPS.map((s) => [s, 0])) as Record<FunnelStep, number>);
+      FUNNEL_STEPS.forEach((step, i) => (row[step] += Number(vals[i] ?? 0) || 0));
+      totals.set(src, row);
+    }
+  }
+  return [...totals.entries()].map(([src, counts]) => ({ src, counts })).sort((a, b) => b.counts.paid - a.counts.paid || b.counts.visit - a.counts.visit);
 }

@@ -4,8 +4,8 @@ import { parseBirthInput } from "@/lib/input";
 import { memberFromRequest } from "@/lib/member";
 import { checkoutConfig, createOrder, OrderError } from "@/lib/orders";
 import { InputError } from "@/lib/saju/calc";
-import { StoreError } from "@/lib/store";
-import { trackStep } from "@/lib/funnel";
+import { getStore, StoreError } from "@/lib/store";
+import { normalizeSrc, trackStep } from "@/lib/funnel";
 import { isAdminViewer } from "@/lib/checkout-access";
 
 /** 주문 생성: 입력(생년월일시)과 이메일을 받아 토스 결제창에 넘길 값을 돌려준다. */
@@ -35,7 +35,9 @@ export async function POST(request: Request) {
     // 로그인한 회원이 사면 결제 후 그 회원의 감정서 보관함에 넣는다.
     const member = await memberFromRequest(request).catch(() => null);
     const order = await createOrder(parsed.value, email, body?.productId, new Date(), naming, phone, targets, body?.extra, member?.id, body?.coupon || undefined);
-    await trackStep("checkout");
+    const src = normalizeSrc(body?.src);
+    await trackStep("checkout", undefined, new Date(), src);
+    if (src) await getStore()?.set(`order-src:${order.id}`, src, 60 * 60 * 24 * 60).catch(() => undefined);
     return NextResponse.json({
       orderId: order.id,
       orderName: order.orderName,

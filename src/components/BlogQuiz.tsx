@@ -59,7 +59,7 @@ export default function BlogQuiz({ query }: { query: string }) {
                 <span style={{ fontSize: 15, color: "#777" }}>1회용 · {result.expires}까지 · 결제 금액이 1,000원 아래로는 내려가지 않아요</span>
               </p>
               <a
-                href={`/?coupon=${encodeURIComponent(result.code)}`}
+                href={`/?coupon=${encodeURIComponent(result.code)}&src=blogquiz`}
                 style={{ display: "inline-block", fontSize: 19, fontWeight: 700, background: "#8e2a9c", color: "#fff", padding: "14px 22px", borderRadius: 12, textDecoration: "none", marginTop: 6 }}
               >
                 쿠폰 바로 쓰러 가기 →

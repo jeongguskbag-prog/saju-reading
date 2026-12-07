@@ -4,7 +4,7 @@ import { DEFAULT_RELEASE_MINUTES, waitLabel } from "@/lib/release";
 import { useEffect, useRef, useState } from "react";
 import { topicFrom } from "@/lib/topic";
 import { isMobile as isMobilePhone } from "@/lib/phone";
-import { trackClient } from "@/lib/track-client";
+import { trackClient, trafficSource } from "@/lib/track-client";
 import type { BirthInput } from "@/lib/saju/calc";
 import { SupportBox } from "./SupportLinks";
 import SamplePreview from "./SamplePreview";
@@ -182,6 +182,7 @@ export default function PurchaseBox({
           ...(isNaming ? { naming: namingReq } : {}),
           ...(isExtra ? { extra: extraReq ?? {} } : {}),
           ...(activeCoupon ? { coupon: activeCoupon.code } : {}),
+          ...(trafficSource() ? { src: trafficSource() } : {}),
         }),
       });
       const order = await res.json().catch(() => ({}));

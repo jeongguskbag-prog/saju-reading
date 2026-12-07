@@ -41,3 +41,18 @@ describe("블로그 퀴즈", () => {
     await expect(answerQuiz(URL1, 1, "2.2.2.2", NOW)).rejects.toThrow();
   });
 });
+
+import { funnelBySource, normalizeSrc, trackStep } from "@/lib/funnel";
+describe("유입 꼬리표", () => {
+  it("꼬리표별로 단계를 센다", async () => {
+    expect(normalizeSrc("Danggeun")).toBe("danggeun");
+    expect(normalizeSrc("나쁜 값!")).toBeUndefined();
+    await trackStep("visit", "abcdefgh12", NOW, "danggeun");
+    await trackStep("checkout", undefined, NOW, "danggeun");
+    await trackStep("paid", undefined, NOW, "danggeun");
+    await trackStep("visit", "zzzzzzzz12", NOW, "blog");
+    const rows = await funnelBySource(3, NOW);
+    expect(rows[0]).toMatchObject({ src: "danggeun", counts: { visit: 1, checkout: 1, paid: 1 } });
+    expect(rows.find((r) => r.src === "blog")?.counts.visit).toBe(1);
+  });
+});

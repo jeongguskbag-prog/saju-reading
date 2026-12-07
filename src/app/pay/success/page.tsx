@@ -9,7 +9,7 @@ import { creditQuestionOrder } from "@/lib/consult";
 import { checkoutConfig, confirmOrder, OrderError, productOf } from "@/lib/orders";
 import { isAdminViewer } from "@/lib/checkout-access";
 import { originFrom } from "@/lib/site";
-import { StoreError } from "@/lib/store";
+import { getStore, StoreError } from "@/lib/store";
 import { trackStep } from "@/lib/funnel";
 
 export const dynamic = "force-dynamic";
@@ -31,7 +31,10 @@ export default async function PaySuccess({ searchParams }: { searchParams: Param
       const { reviewOnly } = checkoutConfig({ admin: await isAdminViewer() });
       const { order, justPaid, reviewOnly: wasReview } = await confirmOrder({ paymentKey, orderId, amount: Number(amount) }, new Date(), { reviewOnly });
       if (wasReview) review = { orderId: order.id, amount: order.amount, product: productOf(order).name, method: order.method };
-      if (justPaid && !order.questionPack) await trackStep("paid");
+      if (justPaid && !order.questionPack) {
+        const src = await getStore()?.get<string>(`order-src:${order.id}`).catch(() => null);
+        await trackStep("paid", undefined, new Date(), src ?? undefined);
+      }
       // AI 상담 질문권: 감정서를 쓰지 않고 회원에게 질문권만 넣는다(새로고침해도 한 번만).
       if (order.questionPack && !wasReview) {
         await creditQuestionOrder(order);
