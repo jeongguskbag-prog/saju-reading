@@ -1975,3 +1975,9 @@ input[type="text"], input[type="number"], input[type="email"], input[type="tel"]
 .hc-contact { display: grid; gap: 10px; padding: 18px; border-radius: 16px; background: #fffaf0; border: 2px solid #d9c9a8; }
 .hc-contact b { font-size: 20px; }
 .hc-contact a.btn-primary, .hc-contact a.btn-secondary { display: block; text-align: center; text-decoration: none; padding: 14px; }
+/* 홈 가입 안내 */
+.join-banner { display: grid; gap: 10px; padding: 20px 18px; border-radius: 18px; background: #fff7ea; border: 2px solid #e8c36a; text-align: center; }
+.join-banner b { font-size: 22px; color: #7a1d22; line-height: 1.4; }
+.join-banner span { font-size: 18px; line-height: 1.6; word-break: keep-all; color: #4a3d2a; }
+.join-banner .kakao-login { display: flex; align-items: center; justify-content: center; min-height: 52px; text-decoration: none; }
+.join-banner b { word-break: keep-all; }
