@@ -9,7 +9,7 @@ import TasteBanner from "./TasteBanner";
 import TrackVisit from "./TrackVisit";
 import { releaseMinutes, waitLabel } from "@/lib/release";
 import ConsultIntro from "./ConsultIntro";
-import { BRAND, PAGE_HINT, PRODUCT_ORDER, PRODUCTS, withProductYears, won } from "@/lib/product";
+import { BRAND, kakaoFriendUrl, PAGE_HINT, PRODUCT_ORDER, PRODUCTS, withProductYears, won } from "@/lib/product";
 import { CHAPTER_KEYS, withYears } from "@/lib/report-shared";
 import { chaptersFor } from "@/lib/report-shared";
 import { gradeTiers } from "@/lib/saju/grade";
@@ -297,6 +297,11 @@ export default function Landing({ form, checkoutOpen = false, site = "ko", revie
       {site === "ko" && (
         <section className="lp-section">
           <div className="lp-inner">
+            {kakaoFriendUrl() && (
+              <a className="coupon-open-btn" href={kakaoFriendUrl() as string} target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", justifyContent: "center", textDecoration: "none", marginBottom: 12 }}>
+                💬 카카오톡 채널 친구 추가 (소식·이벤트 받기)
+              </a>
+            )}
             <a className="coupon-open-btn" href="/quiz" style={{ display: "flex", alignItems: "center", justifyContent: "center", textDecoration: "none", marginBottom: 12 }}>
               🎁 블로그 퀴즈 맞히고 할인 쿠폰 받기
             </a>

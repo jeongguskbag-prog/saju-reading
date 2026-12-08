@@ -4,7 +4,7 @@ import SiteShell from "@/components/SiteShell";
 import { AccountButtons, ClaimOrderForm, ProfileButtons, SavePendingProfile } from "@/components/MyActions";
 import { isMemberEnabled, memberSetupMissing, MAX_PROFILES, MEMBER_COOKIE, memberFromCookie, memberOrders, REPORT_BONUS_QUESTIONS, WELCOME_QUESTIONS, type SavedProfile } from "@/lib/member";
 import { productOf } from "@/lib/orders";
-import { BRAND } from "@/lib/product";
+import { BRAND, kakaoFriendUrl } from "@/lib/product";
 import { calculateSaju } from "@/lib/saju/calc";
 import { dailyFortune } from "@/lib/saju/daily";
 import { luckyColor } from "@/lib/saju/lucky-color";
@@ -136,6 +136,9 @@ export default async function MyPage({ searchParams }: { searchParams: Promise<{
         <p className="muted">
           AI 상담 질문 {questionsLeft(member)}회 남음 · <a href="/consult">AI 상담하기</a>
         </p>
+        {kakaoFriendUrl() && (
+          <a className="btn-secondary" href={kakaoFriendUrl() as string} target="_blank" rel="noopener noreferrer">💬 카카오톡 채널 친구 추가</a>
+        )}
         <a className="btn-secondary" href="/help">❓ 고객센터 (자주 묻는 질문)</a>
       </section>
 
