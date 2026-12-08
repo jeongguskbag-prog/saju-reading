@@ -3,6 +3,7 @@ import { ReviewError, deleteReview, submitReview } from "@/lib/reviews";
 import { getStore } from "@/lib/store";
 import { getOrder } from "@/lib/orders";
 import { grantReviewBonus } from "@/lib/member";
+import { grantReviewCoupon } from "@/lib/review-coupon";
 
 export const dynamic = "force-dynamic";
 
@@ -19,7 +20,9 @@ export async function POST(request: Request) {
     // 회원 보관함의 감정서면 첫 후기에 AI 상담 무료 질문을 드린다.
     const order = await getOrder(review.orderId);
     const bonus = order ? await grantReviewBonus(order).catch(() => 0) : 0;
-    return Response.json({ review: { name: review.name, rating: review.rating, text: review.text, createdAt: review.createdAt, hidden: Boolean(review.hidden) }, bonus });
+    // 후기 감사 1회용 할인 쿠폰(별점·내용과 관계없이 주문마다 한 번). AI 질문권 묶음 주문은 제외.
+    const coupon = order && !order.questionPack ? await grantReviewCoupon(order.id).catch(() => null) : null;
+    return Response.json({ review: { name: review.name, rating: review.rating, text: review.text, createdAt: review.createdAt, hidden: Boolean(review.hidden) }, bonus, coupon });
   } catch (error) {
     if (error instanceof ReviewError) return Response.json({ error: error.message }, { status: error.status });
     console.error(error);

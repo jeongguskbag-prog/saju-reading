@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { REVIEW_COUPON } from "@/lib/review-coupon-info";
 
 export interface MyReview {
   name: string;
@@ -22,6 +23,7 @@ export default function ReviewForm({ token, initial }: { token: string; initial:
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [bonus, setBonus] = useState(0);
+  const [coupon, setCoupon] = useState<{ code: string; percent: number; expires: string } | null>(null);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -35,6 +37,7 @@ export default function ReviewForm({ token, initial }: { token: string; initial:
       if (!res.ok) throw new Error(data.error ?? "후기를 저장하지 못했습니다.");
       setSaved(data.review);
       if (data.bonus) setBonus(data.bonus);
+      if (data.coupon) setCoupon(data.coupon);
       setEditing(false);
     } catch (err) {
       setError((err as Error).message);
@@ -77,6 +80,12 @@ export default function ReviewForm({ token, initial }: { token: string; initial:
             {saved.name} 님의 후기가 {saved.hidden ? "접수되었습니다." : "첫 화면 '의뢰인 후기'에 실렸습니다."} 소중한 후기 감사합니다.
             {bonus > 0 && ` 감사의 뜻으로 AI 상담 무료 질문 ${bonus}회를 넣어 드렸습니다.`}
           </p>
+          {coupon && (
+            <p className="muted" style={{ background: "#fff7e6", border: "1px solid #e8c36a", borderRadius: 10, padding: "10px 12px" }}>
+              🎁 후기 감사 쿠폰 <b style={{ fontSize: 18, letterSpacing: 1 }}>{coupon.code}</b> — 감정서 {coupon.percent}% 할인, 1회용, {coupon.expires}까지.
+              결제할 때 쿠폰 칸에 넣어 주세요. 사진을 찍어 두시면 좋아요.
+            </p>
+          )}
           <button type="button" className="btn-link" onClick={() => setEditing(true)}>후기 고치기</button>{" "}
           <button type="button" className="btn-link" disabled={busy} onClick={onDelete}>후기 지우기</button>
           {error && <p className="error" role="alert">{error}</p>}
@@ -85,7 +94,7 @@ export default function ReviewForm({ token, initial }: { token: string; initial:
         <form onSubmit={onSubmit} className="form-grid">
           <p className="muted">
             감정서는 어떠셨나요? 남겨 주신 후기는 이름 가운데를 가려(예: 박*구) 첫 화면에 실립니다. 회원 보관함의 감정서에 첫 후기를 남기시면 AI 상담 무료 질문 1회를
-            드립니다.
+            드립니다. 후기를 남겨 주시면 감사의 뜻으로 감정서 {REVIEW_COUPON.percent}% 할인 쿠폰(1회용)을 드리며, 별점과 내용에 관계없이 똑같이 드립니다.
           </p>
           <div className="star-pick" role="radiogroup" aria-label="별점" onMouseLeave={() => setHover(0)}>
             {[1, 2, 3, 4, 5].map((n) => (

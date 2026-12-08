@@ -22,6 +22,7 @@ export default function ReviewsSection({ reviews }: { reviews: Review[] }) {
             <p className="lp-lead">
               감정서를 받아 보신 분들이 직접 남긴 후기입니다. <span className="review-avg">★ {average.toFixed(1)}</span> · {count}건
             </p>
+            <p className="muted" style={{ fontSize: 13, margin: "4px 0 0" }}>※ 후기를 남겨 주신 분께는 별점·내용과 관계없이 감사 할인 쿠폰을 드립니다.</p>
           </div>
           <a className="lp-cta-ghost" href="/order?next=review">후기 작성하기</a>
         </div>
