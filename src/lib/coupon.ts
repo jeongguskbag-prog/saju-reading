@@ -76,10 +76,22 @@ const FAMILY_COUPON: Coupon = {
   createdAt: "2026-12-06T00:00:00Z",
 };
 
+/** 990원 한 장 운세를 받은 분께 보여 주는 신년 운세록 권유용 쿠폰(990원 결제분만큼 깎는다). */
+export const UPSELL_CODE = "HANJANG990";
+const UPSELL_COUPON: Coupon = {
+  code: UPSELL_CODE,
+  amountOff: 990,
+  productIds: ["newyear"],
+  expiresAt: "2027-06-30T14:59:59Z",
+  note: "한 장 운세 → 신년 운세록 권유(내장)",
+  createdAt: "2026-12-14T00:00:00Z",
+};
+
 export async function getCoupon(code: string): Promise<Coupon | null> {
   const stored = await requireStore().get<Coupon>(key(code));
   if (stored) return stored;
   if (code === FAMILY_CODE) return FAMILY_COUPON;
+  if (code === UPSELL_CODE) return UPSELL_COUPON;
   return code === FRIEND_CODE ? FRIEND_COUPON : null;
 }
 

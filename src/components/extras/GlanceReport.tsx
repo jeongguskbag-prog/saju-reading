@@ -90,6 +90,16 @@ export default function GlanceReport({ chart, data, pending, notice, title }: { 
             </section>
           )}
           <SectionsBody text={{ summary: data.text.summary, sections: [], advice: data.text.advice }} adviceTitle="한 해를 잘 보내는 법" />
+          <aside className="glance-upsell no-print" aria-label="더 자세히 보기">
+            <p className="gu-kicker">한 장으로 부족하셨다면</p>
+            <h3>열두 달을 달마다 풀어 드립니다</h3>
+            <p>
+              <b>신년 운세록</b>은 {c.year}년 열두 달을 달별로 자세히 풀어 쓴 감정서입니다. 방금 낸 990원은 그대로 인정해 드려,
+              <b> 8,910원</b>에 받으실 수 있습니다.
+            </p>
+            <a className="btn-primary link-btn" href="/daangn?p=newyear&c=HANJANG990">신년 운세록 8,910원에 보기</a>
+            <p className="muted">쿠폰은 자동으로 적용됩니다. 6월 말까지 쓰실 수 있습니다.</p>
+          </aside>
           <style>{`@media print { .report.glance .part { break-before: auto; break-inside: avoid; margin-top: 8px; } .report.glance .glance-months, .report.glance .glance-months .card { break-inside: auto; } .report.glance .glance-month-table td { padding: 4px 6px; font-size: 13px; line-height: 1.5; } .report.glance .part-head { padding-bottom: 6px; margin-bottom: 8px; } .report.glance .part-head h2 { font-size: 20px; } .report.glance .extra-text p { line-height: 1.55; margin: 0 0 6px; } }`}</style>
         </>
       ) : (

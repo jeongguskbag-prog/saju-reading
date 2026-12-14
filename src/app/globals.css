@@ -2058,3 +2058,21 @@ input[type="text"], input[type="number"], input[type="email"], input[type="tel"]
 .qo-more { margin-top: 4px; }
 .qo-more > summary { cursor: pointer; padding: 14px 4px; font-size: 18px; font-weight: 700; color: #b3202a; }
 .qo-more > .qo-opt { margin-top: 8px; }
+
+/* 한 장 운세 결과 아래: 신년 운세록 권유 */
+.glance-upsell { margin: 28px 0 8px; padding: 22px 18px; border: 2px solid #b3202a; border-radius: 14px; background: rgba(179, 32, 42, 0.05); text-align: center; word-break: keep-all; }
+.glance-upsell .gu-kicker { margin: 0 0 4px; font-size: 15px; color: #b3202a; font-weight: 700; }
+.glance-upsell h3 { margin: 0 0 10px; font-size: 22px; }
+.glance-upsell p { font-size: 17px; line-height: 1.7; }
+.glance-upsell .link-btn { display: block; margin: 14px 0 8px; min-height: 56px; line-height: 56px; font-size: 19px; text-decoration: none; text-align: center; }
+@media print { .no-print { display: none !important; } }
+.qo-coupon { margin: 0; padding: 12px 14px; border-radius: 10px; background: rgba(179, 32, 42, 0.07); font-size: 17px; text-align: center; }
+
+.qo-assure { list-style: none; margin: 14px auto 0; padding: 0; max-width: 420px; text-align: left; display: grid; gap: 6px; font-size: 17px; line-height: 1.5; }
+.qo-assure b { color: #b3202a; margin-right: 6px; }
+.qo-trust { margin-top: 28px; display: grid; gap: 28px; }
+.qo-block h2 { font-size: 22px; margin: 0 0 8px; word-break: keep-all; }
+.qo-block details { border-top: 1px solid var(--line, #d9d3c5); padding: 4px 0; }
+.qo-block summary { cursor: pointer; padding: 14px 2px; font-size: 18px; font-weight: 700; }
+.qo-block details p, .qo-operator p { font-size: 16px; line-height: 1.7; word-break: keep-all; }
+.qo-operator .link-btn { display: block; text-align: center; min-height: 52px; line-height: 52px; text-decoration: none; }

@@ -135,8 +135,17 @@ export default function Landing({ form, checkoutOpen = false, site = "ko", revie
             <h1>{L.h1}</h1>
             <p className="lp-hero-sub">{L.heroSub}</p>
             <div className="lp-cta-row">
-              <a className="lp-cta" href="#saju-form">{L.ctaGrade}</a>
-              <a className="lp-cta-ghost on-cover" href={site === "ko" ? "/reports" : "#price"}>{L.ctaPrice}</a>
+              {site === "ko" && checkoutOpen ? (
+                <>
+                  <a className="lp-cta" href="/daangn">내년 운세 한 장 990원 · 바로 주문</a>
+                  <a className="lp-cta-ghost on-cover" href="#saju-form">{L.ctaGrade}</a>
+                </>
+              ) : (
+                <>
+                  <a className="lp-cta" href="#saju-form">{L.ctaGrade}</a>
+                  <a className="lp-cta-ghost on-cover" href={site === "ko" ? "/reports" : "#price"}>{L.ctaPrice}</a>
+                </>
+              )}
             </div>
             {site === "ko" && (
               <div className="lp-worry" aria-label="요즘 고민">

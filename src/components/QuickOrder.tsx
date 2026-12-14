@@ -57,6 +57,8 @@ export default function QuickOrder({ checkout, defaultProduct = "glance" }: { ch
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const errRef = useRef<HTMLParagraphElement>(null);
+  const [couponCode, setCouponCode] = useState("");
+  const [coupon, setCoupon] = useState<{ code: string; discount: number; amount: number; label: string; productId: ProductId } | null>(null);
   const [naming, setNaming] = useState<NamingForm>(emptyNamingForm);
   const [gunghap, setGunghap] = useState<GunghapForm>(() => emptyGunghapForm("female"));
   const [taekil, setTaekil] = useState<TaekilForm>(emptyTaekilForm);
@@ -71,6 +73,8 @@ export default function QuickOrder({ checkout, defaultProduct = "glance" }: { ch
 
   useEffect(() => {
     trackClient("choose");
+    const c = new URLSearchParams(location.search).get("c");
+    if (c) setCouponCode(c.slice(0, 24));
     const q = new URLSearchParams(location.search).get("p");
     if (q && QUICK.some((i) => i.id === q && PRODUCTS[i.id]?.available)) setProductId(q as ProductId);
   }, []);
@@ -79,6 +83,22 @@ export default function QuickOrder({ checkout, defaultProduct = "glance" }: { ch
   }, [error]);
 
   const product = PRODUCTS[productId];
+  // 링크로 받은 쿠폰은 상품을 고르면 자동으로 확인해 적용한다(안 맞는 상품이면 조용히 무시).
+  useEffect(() => {
+    if (!couponCode) return;
+    let alive = true;
+    fetch("/api/coupon", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: couponCode, productId }) })
+      .then((r) => r.json().then((d) => ({ ok: r.ok, d })))
+      .then(({ ok, d }) => {
+        if (!alive) return;
+        setCoupon(ok && d.code ? { code: d.code, discount: d.discount, amount: d.amount, label: d.label, productId } : null);
+      })
+      .catch(() => alive && setCoupon(null));
+    return () => {
+      alive = false;
+    };
+  }, [couponCode, productId]);
+  const activeCoupon = coupon && coupon.productId === productId ? coupon : null;
 
   async function onBuy(e: React.FormEvent) {
     e.preventDefault();
@@ -158,6 +178,7 @@ export default function QuickOrder({ checkout, defaultProduct = "glance" }: { ch
           productId,
           ...(isNaming ? { naming: namingReq } : {}),
           ...(isExtraKind(productId) ? { extra: extraReq ?? {} } : {}),
+          ...(activeCoupon ? { coupon: activeCoupon.code } : {}),
           ...(trafficSource() ? { src: trafficSource() } : {}),
         }),
       });
@@ -299,8 +320,11 @@ export default function QuickOrder({ checkout, defaultProduct = "glance" }: { ch
 
       {error && <p ref={errRef} className="error" role="alert">{error}</p>}
 
+      {activeCoupon && (
+        <p className="qo-coupon">✓ {activeCoupon.label} 적용: {won(product.price)} → <b>{won(activeCoupon.amount)}</b></p>
+      )}
       <button className="btn-primary qo-buy" type="submit" disabled={busy}>
-        {busy ? "결제창을 여는 중…" : `${won(product.price)} 결제하기`}
+        {busy ? "결제창을 여는 중…" : `${won(activeCoupon ? activeCoupon.amount : product.price)} 결제하기`}
       </button>
       <p className="muted qo-note">결제 후 약 5분 안에 받아 보실 수 있습니다. 명리학 원리로 풀어 본 참고용 이야기이며, 건강·투자·법률 판단을 대신하지 않습니다.</p>
     </form>
