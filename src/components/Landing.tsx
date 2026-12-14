@@ -9,7 +9,7 @@ import TasteBanner from "./TasteBanner";
 import TrackVisit from "./TrackVisit";
 import { releaseMinutes, waitLabel } from "@/lib/release";
 import ConsultIntro from "./ConsultIntro";
-import { BRAND, kakaoFriendUrl, PAGE_HINT, PRODUCT_ORDER, PRODUCTS, withProductYears, won } from "@/lib/product";
+import { BRAND, kakaoFriendUrl, orderHref, PAGE_HINT, PRODUCT_ORDER, PRODUCTS, QUICK_ORDER_IDS, withProductYears, won } from "@/lib/product";
 import { CHAPTER_KEYS, withYears } from "@/lib/report-shared";
 import { chaptersFor } from "@/lib/report-shared";
 import { gradeTiers } from "@/lib/saju/grade";
@@ -368,7 +368,7 @@ export function ReportsList({ site = "ko", checkoutOpen, formHref = "#saju-form"
                 )}
                 {available &&
                   (checkoutOpen && sales ? (
-                    <a className={featured ? "lp-cta" : "lp-cta-ghost"} href={formHref.startsWith("/") ? `/?p=${id}#saju-form` : formHref}>
+                    <a className={featured ? "lp-cta" : "lp-cta-ghost"} href={formHref.startsWith("/") || QUICK_ORDER_IDS.includes(id) ? orderHref(id) : formHref}>
                       {L.applyCta}
                     </a>
                   ) : (

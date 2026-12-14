@@ -84,7 +84,7 @@ export function revisitNotices(orders: Order[], season: NewyearSeason | null, no
         key: "newyear",
         title: `${season.year}년 ${season.reading}년(${season.color} ${season.animal}의 해) 신년 운세`,
         text: `내 사주와 ${season.year}년 세운이 만나는 흐름을 열두 달로 풀어 드립니다. 가족 사주로도 신청할 수 있습니다.`,
-        href: "/?p=newyear#saju-form",
+        href: "/daangn?p=newyear",
         cta: "신년 운세록 보기",
       });
     }

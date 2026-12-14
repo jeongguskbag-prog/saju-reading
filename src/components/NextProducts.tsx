@@ -1,4 +1,4 @@
-import { PRODUCTS, sellableProducts, withProductYears, won, type ProductId } from "@/lib/product";
+import { orderHref, PRODUCTS, sellableProducts, withProductYears, won, type ProductId } from "@/lib/product";
 
 /** 이 감정서를 본 분께 함께 권하는 감정서 */
 const NEXT: Record<ProductId, ProductId[]> = {
@@ -29,7 +29,7 @@ export default function NextProducts({ productId }: { productId: ProductId }) {
       <ul>
         {picks.map((p) => (
           <li key={p.id}>
-            <a href={`/?p=${p.id}#saju-form`}>
+            <a href={orderHref(p.id)}>
               <b>{p.name}</b>
               <span>{withProductYears(p.summary, [y, y + 1])}</span>
               <em>{won(p.price)}</em>

@@ -19,7 +19,7 @@ export default function SeasonBanner() {
           {won(PRODUCTS.newyear.price)}). 부모님·가족께 드리는 새해 선물로도 좋습니다.
         </p>
         <div className="season-actions">
-          <a className="lp-cta" href="/?p=newyear#saju-form">
+          <a className="lp-cta" href="/daangn?p=newyear">
             {s.year} 신년 운세 보기
           </a>
           <a className="lp-cta-ghost on-cover" href="/gift">

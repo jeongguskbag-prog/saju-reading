@@ -1,7 +1,7 @@
 // 첫 화면 바로 아래 "눌러서 놀아보세요": 눌러 볼 거리를 큰 색 칸 여섯 개로 보여 준다(모두 실제 있는 화면으로 연결).
 const TILES = [
   { href: "/today", cls: "t1", icon: "☀", t: "오늘의 운세", d: "매일 바뀌어요" },
-  { href: "/?p=newyear#saju-form", cls: "t4", icon: "🔮", t: "2027 신년운세", d: "열두 달 흐름" },
+  { href: "/daangn?p=newyear", cls: "t4", icon: "🔮", t: "2027 신년운세", d: "열두 달 흐름" },
   { href: "/?p=gunghap#saju-form", cls: "t3", icon: "💞", t: "궁합 보기", d: "두 사람의 기운" },
   { href: "/?p=naming#saju-form", cls: "t5", icon: "✍", t: "이름 짓기", d: "사주에 맞는 이름" },
   { href: "/animal", cls: "t6", icon: "🐯", t: "내 동물 찾기", d: "겉모습과 속마음" },

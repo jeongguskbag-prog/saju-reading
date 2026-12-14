@@ -124,7 +124,7 @@ export const STORIES: Story[] = [
     body: [
       "신년 운세록은 한 해의 총운과 월별 흐름, 조심할 시기와 잡을 시기를 그림으로 정리한 책자입니다. 연말과 새해 시작에 가장 많이 찾으시는 상품이에요.",
     ],
-    cta: { label: "신년 운세록 보러 가기", href: "/?p=newyear#saju-form", product: "newyear" },
+    cta: { label: "신년 운세록 보러 가기", href: "/daangn?p=newyear", product: "newyear" },
   },
   {
     slug: "product-core",
@@ -262,7 +262,7 @@ export const STORIES: Story[] = [
       "송나라 때 정리된 뒤 오랜 세월 고전이 전해져 왔고, 조선에서도 관청에서 다루던 학문이었습니다. 그만큼 오랜 전통을 가진 분야예요.",
       "다만 솔직하게 말씀드리면, 명리학은 과학적으로 증명된 것이 아니라 오랜 경험과 전통에 바탕을 둔 해석입니다. 그래서 천기록은 정해진 운명이 아니라, 나를 이해하고 한 해를 준비하는 참고 자료로 풀이해 드립니다.",
     ],
-    cta: { label: "내 사주로 2027년 흐름 보기", href: "/?p=newyear#saju-form" },
+    cta: { label: "내 사주로 2027년 흐름 보기", href: "/daangn?p=newyear" },
   },
 ];
 
