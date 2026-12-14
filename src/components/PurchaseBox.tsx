@@ -81,6 +81,7 @@ export default function PurchaseBox({
   useEffect(() => {
     const q = new URLSearchParams(location.search).get("coupon");
     if (q) {
+      try { sessionStorage.setItem("chk-coupon", q.slice(0, 24)); } catch { /* 무시 */ }
       setCouponCode(q.slice(0, 24));
       setCouponOpen(true);
     }

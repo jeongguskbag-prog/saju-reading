@@ -73,7 +73,9 @@ export default function QuickOrder({ checkout, defaultProduct = "glance" }: { ch
 
   useEffect(() => {
     trackClient("choose");
-    const c = new URLSearchParams(location.search).get("c");
+    const sp = new URLSearchParams(location.search);
+    let c = sp.get("c") || sp.get("coupon");
+    if (!c) { try { c = sessionStorage.getItem("chk-coupon"); } catch { /* 무시 */ } }
     if (c) setCouponCode(c.slice(0, 24));
     const q = new URLSearchParams(location.search).get("p");
     if (q && QUICK.some((i) => i.id === q && PRODUCTS[i.id]?.available)) setProductId(q as ProductId);
