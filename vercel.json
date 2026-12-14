@@ -1,9 +1,28 @@
 {
   "crons": [
-    { "path": "/api/cron/monthly", "schedule": "0 0 1 * *" },
-    { "path": "/api/cron/monthly", "schedule": "0 1 1 * *" },
-    { "path": "/api/cron/monthly", "schedule": "0 2 1 * *" },
-    { "path": "/api/cron/daily-tarot", "schedule": "30 23 * * *" },
-    { "path": "/api/cron/daily-tarot", "schedule": "30 0 * * *" }
+    {
+      "path": "/api/cron/monthly",
+      "schedule": "0 0 1 * *"
+    },
+    {
+      "path": "/api/cron/monthly",
+      "schedule": "0 1 1 * *"
+    },
+    {
+      "path": "/api/cron/monthly",
+      "schedule": "0 2 1 * *"
+    },
+    {
+      "path": "/api/cron/daily-tarot",
+      "schedule": "30 23 * * *"
+    },
+    {
+      "path": "/api/cron/daily-tarot",
+      "schedule": "30 0 * * *"
+    },
+    {
+      "path": "/api/cron/quiz-warm",
+      "schedule": "*/30 * * * *"
+    }
   ]
 }

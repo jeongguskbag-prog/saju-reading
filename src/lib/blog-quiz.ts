@@ -139,6 +139,9 @@ async function makeQuiz(url: string): Promise<Quiz> {
   const q = await writeJson({
     label: "블로그 퀴즈",
     maxTokens: 1500,
+    // 2026-12-14 사용자: 퀴즈가 너무 늦게 열림 → 짧은 문제 1개라 빠른 모델·낮은 생각 깊이로
+    model: process.env.QUIZ_MODEL || "claude-sonnet-5-5",
+    effort: "low",
     system:
       "블로그 글을 끝까지 읽은 사람만 맞힐 수 있는 객관식 문제 1개를 만듭니다. 규칙: 정답은 본문에 분명히 적힌 사실(숫자·이름·방법) 하나. " +
       "보기는 3개, 짧게(20자 안팎), 오답도 그럴듯하지만 본문과 확실히 다름. 말장난·함정·애매한 문제 금지. 본문에 없는 내용 금지. " +
@@ -220,4 +223,37 @@ export async function answerQuiz(url: string, choice: unknown, ip: string, now =
     }
   }
   throw new QuizError("쿠폰을 만들지 못했습니다. 잠시 뒤 다시 시도해 주세요.", 503);
+}
+
+
+/** 2026-12-14: 독자가 열기 전에 새 글 퀴즈를 미리 만들어 둠(크론이 30분마다) → 독자는 바로 열림 */
+export async function warmNaverQuizzes(perBlog = 4): Promise<{ made: string[]; skipped: number; failed: string[] }> {
+  const store = requireStore();
+  const out = { made: [] as string[], skipped: 0, failed: [] as string[] };
+  for (const id of NAVER_BLOGS) {
+    let xml = "";
+    try {
+      xml = await fetchText(`https://rss.blog.naver.com/${id}.xml`);
+    } catch {
+      out.failed.push(`${id} RSS`);
+      continue;
+    }
+    for (const item of xml.split(/<item>/i).slice(1, 1 + perBlog)) {
+      const link = item.match(/<link>([\s\S]*?)<\/link>/i)?.[1]?.replace(/<!\[CDATA\[|\]\]>/g, "").trim() ?? "";
+      const url = normalizeBlogUrl(link.split("?")[0]);
+      if (!url) continue;
+      if (await store.get<Quiz>(quizKey(url))) {
+        out.skipped++;
+        continue;
+      }
+      try {
+        const quiz = await makeQuiz(url);
+        await store.set(quizKey(url), quiz, KEEP);
+        out.made.push(quiz.title);
+      } catch {
+        out.failed.push(url);
+      }
+    }
+  }
+  return out;
 }

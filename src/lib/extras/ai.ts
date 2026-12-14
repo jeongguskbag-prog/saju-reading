@@ -14,17 +14,17 @@ export const COMMON_RULES = `공통 원칙:
 - 의뢰인의 구체적인 사연이나 사건을 지어내지 않습니다.
 - 결과를 보장하지 않습니다. 전통 술수에 바탕을 둔 참고 자료이며 결정은 의뢰인의 몫임을 존중합니다.`;
 
-export async function writeJson<T>(opts: { system: string; user: string; schema: Record<string, unknown>; zod: z.ZodType<T>; label: string; maxTokens?: number }): Promise<T> {
+export async function writeJson<T>(opts: { system: string; user: string; schema: Record<string, unknown>; zod: z.ZodType<T>; label: string; maxTokens?: number; model?: string; effort?: "low" | "medium" | "high" }): Promise<T> {
   if (!isAiEnabled()) throw new ReadingError("ANTHROPIC_API_KEY가 설정되지 않았습니다.", 503);
   const client = new Anthropic();
   let message;
   try {
     message = await client.beta.messages.create({
-      model: process.env.ANTHROPIC_MODEL || DEFAULT_MODEL,
+      model: opts.model || process.env.ANTHROPIC_MODEL || DEFAULT_MODEL,
       max_tokens: opts.maxTokens ?? 16000,
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default",
-      output_config: { effort: "medium", format: { type: "json_schema", schema: opts.schema } },
+      output_config: { effort: opts.effort ?? "medium", format: { type: "json_schema", schema: opts.schema } },
       system: opts.system,
       messages: [{ role: "user", content: opts.user }],
     });

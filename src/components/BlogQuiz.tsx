@@ -12,13 +12,27 @@ export default function BlogQuiz({ query }: { query: string }) {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    fetch(`/api/quiz?${query}`)
-      .then(async (r) => {
+    // 2026-12-14: 한 번에 너무 오래 걸리면(30초) 끊고 다시 시도, '준비 중'(503)이면 3초 뒤 자동으로 다시 불러옴
+    let alive = true;
+    const load = async (tries: number): Promise<void> => {
+      try {
+        const r = await fetch(`/api/quiz?${query}`, { signal: AbortSignal.timeout(30_000) });
         const d = await r.json().catch(() => ({}));
+        if (r.status === 503 && tries < 6) {
+          await new Promise((ok) => setTimeout(ok, 3000));
+          return alive ? load(tries + 1) : undefined;
+        }
         if (!r.ok) throw new Error(d.error || "퀴즈를 불러오지 못했습니다.");
-        setQuiz(d);
-      })
-      .catch((e: Error) => setError(e.message));
+        if (alive) setQuiz(d);
+      } catch (e) {
+        if (tries < 2 && alive) return load(tries + 1);
+        if (alive) setError((e as Error).name === "TimeoutError" ? "연결이 느려요. 새로고침해 주세요." : (e as Error).message);
+      }
+    };
+    load(0);
+    return () => {
+      alive = false;
+    };
   }, [query]);
 
   async function pick(i: number) {
@@ -32,7 +46,7 @@ export default function BlogQuiz({ query }: { query: string }) {
   }
 
   if (error) return <p className="error" style={{ fontSize: 18 }}>{error}</p>;
-  if (!quiz) return <p style={{ fontSize: 18 }}>퀴즈를 준비하고 있어요… (처음 여는 글은 10초쯤 걸려요)</p>;
+  if (!quiz) return <p style={{ fontSize: 18 }}>퀴즈를 불러오고 있어요…</p>;
   return (
     <div className="blog-quiz" style={{ fontSize: 18, lineHeight: 1.7 }}>
       <p style={{ color: "#777", fontSize: 15 }}>📖 {quiz.title}</p>
