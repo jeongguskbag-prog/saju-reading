@@ -2076,3 +2076,7 @@ input[type="text"], input[type="number"], input[type="email"], input[type="tel"]
 .qo-block summary { cursor: pointer; padding: 14px 2px; font-size: 18px; font-weight: 700; }
 .qo-block details p, .qo-operator p { font-size: 16px; line-height: 1.7; word-break: keep-all; }
 .qo-operator .link-btn { display: block; text-align: center; min-height: 52px; line-height: 52px; text-decoration: none; }
+
+.qo-honest{margin:20px 0;padding:20px 18px;border:2px solid #b3202c;border-radius:16px;background:#fff7f3;text-align:center}
+.qo-honest>b{display:block;font-size:1.35rem;color:#b3202c;margin-bottom:8px}
+.qo-honest p{margin:0;font-size:1.1rem;line-height:1.75;color:#2a2a2a}
