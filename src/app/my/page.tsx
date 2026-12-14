@@ -248,7 +248,7 @@ export default async function MyPage({ searchParams }: { searchParams: Promise<{
             </table>
           </div>
           <p className="muted small">
-            서로의 성향과 잘 맞는 점·조심할 점을 자세히 보려면 <a href="/?p=gunghap#saju-form">궁합 감정서</a>를 이용해 보세요. 이 표는 참고용입니다.
+            서로의 성향과 잘 맞는 점·조심할 점을 자세히 보려면 <a href="/daangn?p=gunghap">궁합 감정서</a>를 이용해 보세요. 이 표는 참고용입니다.
           </p>
         </section>
       )}

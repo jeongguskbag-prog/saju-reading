@@ -84,7 +84,7 @@ export default function MyMonth({ chart, name, year, month, purpose, today }: { 
             ? `${cal.purposeLabel}에 좋은 날: ${picks.map((d) => `${d.day}일(${WD[d.weekday]})`).join(", ")}. 내 사주와의 합충, 용신, 역서의 마땅한 일(宜)·꺼리는 일(忌), 건제 12직을 함께 따졌습니다.`
             : `이달에는 ${cal.purposeLabel}에 특히 좋은 날이 적습니다. 다음 달도 확인해 보세요.`
           : "날마다 그날 일진이 내 사주의 균형을 돕는지(용신)와 내 일지와의 합·충으로 정한 참고용 표시입니다. 목적을 고르면 그 일에 맞는 길일을 찾아 드립니다."}{" "}
-        더 자세한 날짜 풀이는 <a href="/?p=taekil#saju-form">택일록</a>에서 받아 보실 수 있습니다.
+        더 자세한 날짜 풀이는 <a href="/daangn?p=taekil">택일록</a>에서 받아 보실 수 있습니다.
       </p>
     </section>
   );

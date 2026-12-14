@@ -150,7 +150,7 @@ export const withProductYears = (text: string, years: [number, number]) =>
   text.replace(/\{Y1\}/g, String(years[0])).replace(/\{Y2\}/g, String(years[1]));
 
 /** 추가 입력 없이 바로 살 수 있는 상품은 한 화면 주문(/daangn)으로, 나머지는 사주 입력 화면으로 보낸다. */
-export const QUICK_ORDER_IDS: readonly string[] = ["glance", "newyear", "money", "love", "career"];
+export const QUICK_ORDER_IDS: readonly string[] = ["glance", "newyear", "money", "love", "career", "core", "full", "gunghap", "taekil", "iching", "ziwei", "naming"];
 export const orderHref = (id: string) => (QUICK_ORDER_IDS.includes(id) ? `/daangn?p=${id}` : `/?p=${id}#saju-form`);
 
 export const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;

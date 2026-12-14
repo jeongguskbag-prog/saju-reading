@@ -2,8 +2,8 @@
 const TILES = [
   { href: "/today", cls: "t1", icon: "☀", t: "오늘의 운세", d: "매일 바뀌어요" },
   { href: "/daangn?p=newyear", cls: "t4", icon: "🔮", t: "2027 신년운세", d: "열두 달 흐름" },
-  { href: "/?p=gunghap#saju-form", cls: "t3", icon: "💞", t: "궁합 보기", d: "두 사람의 기운" },
-  { href: "/?p=naming#saju-form", cls: "t5", icon: "✍", t: "이름 짓기", d: "사주에 맞는 이름" },
+  { href: "/daangn?p=gunghap", cls: "t3", icon: "💞", t: "궁합 보기", d: "두 사람의 기운" },
+  { href: "/daangn?p=naming", cls: "t5", icon: "✍", t: "이름 짓기", d: "사주에 맞는 이름" },
   { href: "/animal", cls: "t6", icon: "🐯", t: "내 동물 찾기", d: "겉모습과 속마음" },
   { href: "/tarot", cls: "t8", icon: "🃏", t: "오늘의 타로", d: "카드 한 장 뽑기" },
   { href: "/dream", cls: "t10", icon: "🌙", t: "꿈해몽", d: "자주 꾸는 꿈 풀이" },

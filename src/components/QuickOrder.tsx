@@ -8,16 +8,28 @@ import { requestTossPayment } from "@/lib/toss-pay";
 import { PRODUCTS, won, type ProductId } from "@/lib/product";
 import { newyearChoices } from "@/lib/extras/requests";
 import YearField from "./YearField";
+import NamingFields, { emptyNamingForm, toNamingRequest, type NamingForm } from "./NamingFields";
+import GunghapFields, { emptyGunghapForm, toGunghapRequest, type GunghapForm } from "./extras/GunghapFields";
+import IchingFields, { emptyIchingForm, toIchingRequest, type IchingForm } from "./extras/IchingFields";
+import TaekilFields, { emptyTaekilForm, toTaekilRequest, type TaekilForm } from "./extras/TaekilFields";
+import { isExtraKind } from "@/lib/extras/kinds";
 import { useT } from "./LocaleProvider";
 import type { CheckoutInfo } from "./PurchaseBox";
 
 /** 이 화면에서 바로 살 수 있는 상품(추가 입력이 필요 없는 것만). 첫째가 처음 골라 둔 상품이다. */
-const QUICK: { id: ProductId; label: string; hint: string }[] = [
+const QUICK: { id: ProductId; label: string; hint: string; more?: boolean }[] = [
   { id: "glance", label: "한 장 운세", hint: "내년 한 해 흐름·연애·재물·일, 좋은 달과 조심할 달" },
   { id: "newyear", label: "신년 운세록", hint: "열두 달 달별 풀이까지 자세히" },
   { id: "money", label: "재물운", hint: "돈이 들어오고 새는 길, 앞으로 3년" },
   { id: "love", label: "연애운", hint: "연애·인연의 흐름과 때" },
   { id: "career", label: "직업운", hint: "일·직업의 방향과 좋은 때" },
+  { id: "core", label: "핵심 명식록", hint: "내 사주의 뼈대와 타고난 성향", more: true },
+  { id: "full", label: "종합 감정서", hint: "평생 흐름과 대운까지 자세히", more: true },
+  { id: "gunghap", label: "궁합", hint: "두 사람의 기운이 맞는 점·조심할 점", more: true },
+  { id: "taekil", label: "택일", hint: "이사·결혼·개업 등 좋은 날 고르기", more: true },
+  { id: "iching", label: "주역 점", hint: "궁금한 일 하나를 물어보는 점", more: true },
+  { id: "ziwei", label: "자미두수", hint: "자미두수 명반 풀이(태어난 시각 필요)", more: true },
+  { id: "naming", label: "작명·개명", hint: "사주에 맞는 이름 후보", more: true },
 ];
 
 const HOURS = Array.from({ length: 24 }, (_, h) => h);
@@ -45,6 +57,11 @@ export default function QuickOrder({ checkout, defaultProduct = "glance" }: { ch
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const errRef = useRef<HTMLParagraphElement>(null);
+  const [naming, setNaming] = useState<NamingForm>(emptyNamingForm);
+  const [gunghap, setGunghap] = useState<GunghapForm>(() => emptyGunghapForm("female"));
+  const [taekil, setTaekil] = useState<TaekilForm>(emptyTaekilForm);
+  const [iching, setIching] = useState<IchingForm>(emptyIchingForm);
+  const isNaming = productId === "naming";
 
   // 받을 곳: 문자·카톡이 열려 있으면 휴대폰 번호만으로 받는다(이메일은 선택). 닫혀 있으면 이메일이 필요하다.
   const phoneDelivery = Boolean(checkout.kakao || checkout.sms);
@@ -78,7 +95,35 @@ export default function QuickOrder({ checkout, defaultProduct = "glance" }: { ch
       if (Number(year) * 10000 + Number(month) * 100 + Number(day) > now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate())
         return setError("생년월일이 오늘보다 뒤입니다. 다시 확인해 주세요.");
     }
-    if (!name.trim()) return setError("감정서에 들어갈 성함을 적어 주세요.");
+    let namingReq: unknown;
+    let extraReq: unknown;
+    if (isNaming) {
+      const r = toNamingRequest(naming);
+      if (!r.ok) return setError(r.error);
+      namingReq = r.value;
+    }
+    if (productId === "gunghap") {
+      const r = toGunghapRequest(gunghap);
+      if (!r.ok) return setError(r.error);
+      extraReq = r.value;
+    }
+    if (productId === "iching") {
+      const r = toIchingRequest(iching);
+      if (!r.ok) return setError(r.error);
+      extraReq = r.value;
+    }
+    if (productId === "taekil") {
+      const r = toTaekilRequest(taekil);
+      if (!r.ok) return setError(r.error);
+      extraReq = r.value;
+    }
+    if (productId === "ziwei" && timeUnknown) return setError("자미두수 명반은 태어난 시각이 있어야 세울 수 있습니다. 태어난 시각을 넣어 주세요.");
+    const reportName = isNaming
+      ? naming.mode === "rename"
+        ? `${naming.surname.trim()}${naming.currentHangul.trim()}`
+        : `${naming.surname.trim()}○○`
+      : name.trim();
+    if (!reportName) return setError("감정서에 들어갈 성함을 적어 주세요.");
     if (!phone.trim()) return setError("휴대폰 번호를 적어 주세요.");
     if (!isMobilePhone(phone)) return setError("휴대폰 번호를 확인해 주세요. (예: 010-1234-5678)");
     if (!phoneDelivery && !email.trim()) return setError("결과를 받을 이메일 주소를 적어 주세요.");
@@ -86,7 +131,7 @@ export default function QuickOrder({ checkout, defaultProduct = "glance" }: { ch
     if (!agree) return setError("주문 내용과 청약철회 안내에 동의해 주세요.");
 
     const input: BirthInput = {
-      name: name.trim(),
+      name: isNaming ? "" : name.trim(),
       gender: gender as BirthInput["gender"],
       calendar,
       isLeapMonth: calendar === "lunar" ? isLeap : undefined,
@@ -98,20 +143,21 @@ export default function QuickOrder({ checkout, defaultProduct = "glance" }: { ch
       options: { solarTimeCorrection: true, dayBoundary: "at23" },
     };
     const choices = newyearChoices();
-    const extra = productId === "newyear" ? { year: new Date().getMonth() >= 9 ? choices[1] : choices[0] } : {};
+    if (productId === "newyear") extraReq = { year: new Date().getMonth() >= 9 ? choices[1] : choices[0] };
     setBusy(true);
     try {
       const res = await fetch("/api/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          input,
+          input: { ...input, name: reportName },
           email: email.trim(),
           phone: phone.trim(),
           targets,
           agree: true,
           productId,
-          extra,
+          ...(isNaming ? { naming: namingReq } : {}),
+          ...(isExtraKind(productId) ? { extra: extraReq ?? {} } : {}),
           ...(trafficSource() ? { src: trafficSource() } : {}),
         }),
       });
@@ -126,37 +172,47 @@ export default function QuickOrder({ checkout, defaultProduct = "glance" }: { ch
     }
   }
 
+  const renderOpt = (it: (typeof QUICK)[number]) => {
+    const p = PRODUCTS[it.id];
+    return (
+      <label key={it.id} className={`plan-option qo-opt${productId === it.id ? " on" : ""}`}>
+        <input type="radio" name="qo-product" checked={productId === it.id} onChange={() => setProductId(it.id)} />
+        <span className="plan-name">{it.label}</span>
+        <span className="plan-price">{won(p.price)}</span>
+        {productId === it.id && <span className="plan-sum">{it.hint}</span>}
+      </label>
+    );
+  };
+
   if (!checkout.enabled) return <p className="lp-lead">지금은 주문을 받지 않는 시간입니다. 잠시 뒤에 다시 들러 주세요.</p>;
 
   return (
     <form className="qo card form-grid" onSubmit={onBuy} noValidate>
       <fieldset className="plan-pick qo-pick">
         <legend className="qo-step"><b>1</b> 운세를 고르세요</legend>
-        {items.map((it) => {
-          const p = PRODUCTS[it.id];
-          return (
-            <label key={it.id} className={`plan-option qo-opt${productId === it.id ? " on" : ""}`}>
-              <input type="radio" name="qo-product" checked={productId === it.id} onChange={() => setProductId(it.id)} />
-              <span className="plan-name">{it.label}</span>
-              <span className="plan-price">{won(p.price)}</span>
-              {productId === it.id && <span className="plan-sum">{it.hint}</span>}
-            </label>
-          );
-        })}
+        {items.filter((it) => !it.more || productId === it.id).map((it) => renderOpt(it))}
+        {items.some((it) => it.more && productId !== it.id) && (
+          <details className="qo-more">
+            <summary>다른 감정서도 보기</summary>
+            {items.filter((it) => it.more && productId !== it.id).map((it) => renderOpt(it))}
+          </details>
+        )}
       </fieldset>
 
       <div className="qo-step"><b>2</b> 태어난 때를 알려 주세요</div>
 
+      {!isNaming && (
       <div className="field">
         <label htmlFor="qo-name">성함</label>
         <input id="qo-name" type="text" autoComplete="name" value={name} maxLength={40} onChange={(e) => setName(e.target.value)} placeholder="예: 홍길동" />
       </div>
+      )}
 
       <div className="field">
         <span className="label">성별</span>
         <div className="segmented" role="group" aria-label="성별">
-          <button type="button" aria-pressed={gender === "female"} onClick={() => setGender("female")}>여자</button>
-          <button type="button" aria-pressed={gender === "male"} onClick={() => setGender("male")}>남자</button>
+          <button type="button" aria-pressed={gender === "female"} onClick={() => { setGender("female"); setGunghap((g) => (g.name ? g : { ...g, gender: "male" })); }}>여자</button>
+          <button type="button" aria-pressed={gender === "male"} onClick={() => { setGender("male"); setGunghap((g) => (g.name ? g : { ...g, gender: "female" })); }}>남자</button>
         </div>
       </div>
 
@@ -208,6 +264,11 @@ export default function QuickOrder({ checkout, defaultProduct = "glance" }: { ch
           </label>
         </div>
       </div>
+
+      {isNaming && <NamingFields value={naming} onChange={setNaming} />}
+      {productId === "gunghap" && <GunghapFields value={gunghap} onChange={setGunghap} />}
+      {productId === "iching" && <IchingFields value={iching} onChange={setIching} />}
+      {productId === "taekil" && <TaekilFields value={taekil} onChange={setTaekil} />}
 
       <div className="qo-step"><b>3</b> 받으실 곳</div>
 

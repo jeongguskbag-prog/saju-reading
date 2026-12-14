@@ -2055,3 +2055,6 @@ input[type="text"], input[type="number"], input[type="email"], input[type="tel"]
 .lp-quick { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; background: #b3202a; color: #fff; text-decoration: none; font-size: 18px; line-height: 1.3; }
 .lp-quick b { font-size: 20px; }
 .lp-quick em { font-style: normal; font-weight: 700; white-space: nowrap; background: #fff; color: #b3202a; border-radius: 999px; padding: 8px 14px; font-size: 16px; }
+.qo-more { margin-top: 4px; }
+.qo-more > summary { cursor: pointer; padding: 14px 4px; font-size: 18px; font-weight: 700; color: #b3202a; }
+.qo-more > .qo-opt { margin-top: 8px; }

@@ -19,7 +19,7 @@ const CARDS: Card[] = [
   { tabs: ["pick", "free"], img: "today", title: "오늘의 운세", sub: "매일 바뀌는 하루 흐름", href: "/today", free: true },
   { tabs: ["pick", "money", "love"], img: "newyear", title: "2027 신년운세", sub: "열두 달 흐름을 한눈에", href: "/daangn?p=newyear", product: "newyear", badge: "인기" },
   { tabs: ["pick", "love"], img: "love", title: "연애운", sub: "나의 인연 흐름", href: "/daangn?p=love", product: "love" },
-  { tabs: ["love", "pick"], img: "love", title: "궁합 (연분록)", sub: "두 사람의 기운 맞춰 보기", href: "/?p=gunghap#saju-form", product: "gunghap" },
+  { tabs: ["love", "pick"], img: "love", title: "궁합 (연분록)", sub: "두 사람의 기운 맞춰 보기", href: "/daangn?p=gunghap", product: "gunghap" },
   { tabs: ["money", "pick"], img: "money", title: "재물운", sub: "타고난 재물 그릇", href: "/daangn?p=money", product: "money" },
   { tabs: ["money"], img: "career", title: "직업·커리어운", sub: "이직·사업 때를 살펴요", href: "/daangn?p=career", product: "career" },
   { tabs: ["money", "free"], img: "career", title: "큰 결정 앞에서", sub: "왜 사주를 볼까 (만화)", href: "/story/why-big-decision", free: true },

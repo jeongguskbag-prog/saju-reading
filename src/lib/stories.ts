@@ -42,7 +42,7 @@ export const STORIES: Story[] = [
       "큰 결정 앞에서는 누구나 불안합니다. 사주는 그 결정을 대신 내려 주지는 않지만, 올해와 내년이 어떤 흐름인지 미리 보여 주어 마음의 준비를 도와줍니다.",
       "천기록은 열두 달 흐름을 그림으로 보여 드려서, 서두를 달과 살필 달을 한눈에 알 수 있어요.",
     ],
-    cta: { label: "올해·내년 흐름 보러 가기", href: "/?p=core#saju-form", product: "core" },
+    cta: { label: "올해·내년 흐름 보러 가기", href: "/daangn?p=core", product: "core" },
   },
   {
     slug: "why-tired",
@@ -59,7 +59,7 @@ export const STORIES: Story[] = [
       "사주에서는 사람의 운을 10년 단위의 대운과 해마다의 세운으로 봅니다. 힘든 시기가 내 탓만이 아니라 흐름의 한 구간이라는 걸 알면 마음이 한결 가벼워져요.",
       "감정서에는 사주가 상대적으로 약한 부분을 보완하는 방법도 함께 담겨 있습니다.",
     ],
-    cta: { label: "내 대운 흐름 보러 가기", href: "/?p=full#saju-form", product: "full" },
+    cta: { label: "내 대운 흐름 보러 가기", href: "/daangn?p=full", product: "full" },
   },
   {
     slug: "why-know-myself",
@@ -92,7 +92,7 @@ export const STORIES: Story[] = [
     body: [
       "궁합은 맞다 안 맞다를 가르는 시험이 아닙니다. 두 사람의 기운이 어디에서 서로 돕고 어디에서 부딪히는지 알면, 관계를 풀어 가는 방법이 보입니다.",
     ],
-    cta: { label: "두 사람 궁합 보러 가기", href: "/?p=gunghap#saju-form", product: "gunghap" },
+    cta: { label: "두 사람 궁합 보러 가기", href: "/daangn?p=gunghap", product: "gunghap" },
   },
   {
     slug: "why-gift",
@@ -140,7 +140,7 @@ export const STORIES: Story[] = [
     body: [
       "핵심 명식록은 사주 여덟 글자와 오행 균형, 그리고 올해와 내년의 흐름을 간결하게 담았습니다. 가볍게 시작하고 싶은 분께 알맞아요.",
     ],
-    cta: { label: "핵심 명식록 보러 가기", href: "/?p=core#saju-form", product: "core" },
+    cta: { label: "핵심 명식록 보러 가기", href: "/daangn?p=core", product: "core" },
   },
   {
     slug: "product-full",
@@ -156,7 +156,7 @@ export const STORIES: Story[] = [
     body: [
       "종합 감정서는 타고난 본질부터 재물, 직업, 관계, 건강, 시기별 흐름까지 깊게 다룹니다. 좋은 점은 살리고 부족한 점은 보완하는 방법까지 담았어요.",
     ],
-    cta: { label: "종합 감정서 보러 가기", href: "/?p=full#saju-form", product: "full" },
+    cta: { label: "종합 감정서 보러 가기", href: "/daangn?p=full", product: "full" },
   },
   {
     slug: "product-naming",
@@ -172,7 +172,7 @@ export const STORIES: Story[] = [
     body: [
       "작명록은 사주에 맞는 이름 후보를 한자와 뜻, 수리 길흉과 함께 보여 드립니다. 아기 이름뿐 아니라 개명을 고민하시는 분께도 쓰여요.",
     ],
-    cta: { label: "작명록 보러 가기", href: "/?p=naming#saju-form", product: "naming" },
+    cta: { label: "작명록 보러 가기", href: "/daangn?p=naming", product: "naming" },
   },
   {
     slug: "curious-samjae",
@@ -204,7 +204,7 @@ export const STORIES: Story[] = [
     body: [
       "대운은 태어난 달을 기준으로 10년마다 바뀌는 흐름입니다. 언제 시작하는지는 사람마다 달라서, 같은 나이라도 지금의 계절이 서로 다를 수 있어요.",
     ],
-    cta: { label: "내 대운 보러 가기", href: "/?p=full#saju-form", product: "full" },
+    cta: { label: "내 대운 보러 가기", href: "/daangn?p=full", product: "full" },
   },
   {
     slug: "curious-ddi",
