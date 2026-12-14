@@ -104,6 +104,12 @@ export default function Landing({ form, checkoutOpen = false, site = "ko", revie
   const years: [number, number] = [year, year + 1];
   return (
     <div className="lp">
+      {site === "ko" && checkoutOpen && (
+        <a className="lp-quick" href="/daangn">
+          <span>2027년 내 운세 <b>한 장 990원</b></span>
+          <em>바로 주문 ›</em>
+        </a>
+      )}
       <header className="lp-hero">
         {site === "ko" && (
           <video className="lp-hero-video" autoPlay muted loop playsInline preload="metadata" poster="/hero/night.jpg" aria-hidden tabIndex={-1}>

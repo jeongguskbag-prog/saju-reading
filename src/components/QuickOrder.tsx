@@ -1,0 +1,247 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import type { BirthInput } from "@/lib/saju/calc";
+import { isMobile as isMobilePhone } from "@/lib/phone";
+import { trackClient, trafficSource } from "@/lib/track-client";
+import { requestTossPayment } from "@/lib/toss-pay";
+import { PRODUCTS, won, type ProductId } from "@/lib/product";
+import { newyearChoices } from "@/lib/extras/requests";
+import YearField from "./YearField";
+import { useT } from "./LocaleProvider";
+import type { CheckoutInfo } from "./PurchaseBox";
+
+/** 이 화면에서 바로 살 수 있는 상품(추가 입력이 필요 없는 것만). 첫째가 처음 골라 둔 상품이다. */
+const QUICK: { id: ProductId; label: string; hint: string }[] = [
+  { id: "glance", label: "한 장 운세", hint: "내년 한 해 흐름·연애·재물·일, 좋은 달과 조심할 달" },
+  { id: "newyear", label: "신년 운세록", hint: "열두 달 달별 풀이까지 자세히" },
+  { id: "money", label: "재물운", hint: "돈이 들어오고 새는 길, 앞으로 3년" },
+  { id: "love", label: "연애운", hint: "연애·인연의 흐름과 때" },
+  { id: "career", label: "직업운", hint: "일·직업의 방향과 좋은 때" },
+];
+
+const HOURS = Array.from({ length: 24 }, (_, h) => h);
+const MINUTES = Array.from({ length: 12 }, (_, i) => i * 5);
+
+/** 한 화면 주문: 상품 고르기 → 생년월일시 → 휴대폰 → 결제. 무료 결과를 거치지 않고 바로 토스 결제창을 연다. */
+export default function QuickOrder({ checkout, defaultProduct = "glance" }: { checkout: CheckoutInfo; defaultProduct?: ProductId }) {
+  const t = useT();
+  const items = QUICK.filter((q) => PRODUCTS[q.id]?.available);
+  const [productId, setProductId] = useState<ProductId>(items.some((i) => i.id === defaultProduct) ? defaultProduct : items[0].id);
+  const [name, setName] = useState("");
+  const [gender, setGender] = useState<"" | "female" | "male">("");
+  const [calendar, setCalendar] = useState<"solar" | "lunar">("solar");
+  const [isLeap, setIsLeap] = useState(false);
+  const [year, setYear] = useState("");
+  const [month, setMonth] = useState("");
+  const [day, setDay] = useState("");
+  const [hour, setHour] = useState("");
+  const [minute, setMinute] = useState("");
+  const [timeUnknown, setTimeUnknown] = useState(false);
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [agree, setAgree] = useState(false);
+  const [pay, setPay] = useState<"CARD" | "TRANSFER">("CARD");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const errRef = useRef<HTMLParagraphElement>(null);
+
+  // 받을 곳: 문자·카톡이 열려 있으면 휴대폰 번호만으로 받는다(이메일은 선택). 닫혀 있으면 이메일이 필요하다.
+  const phoneDelivery = Boolean(checkout.kakao || checkout.sms);
+  const targets: ("email" | "kakao" | "sms")[] = phoneDelivery
+    ? [checkout.kakao ? "kakao" : "sms", ...(email.trim() ? (["email"] as const) : [])]
+    : ["email"];
+
+  useEffect(() => {
+    trackClient("choose");
+    const q = new URLSearchParams(location.search).get("p");
+    if (q && QUICK.some((i) => i.id === q && PRODUCTS[i.id]?.available)) setProductId(q as ProductId);
+  }, []);
+  useEffect(() => {
+    if (error) errRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [error]);
+
+  const product = PRODUCTS[productId];
+
+  async function onBuy(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+    const missing = [
+      !gender && "성별",
+      (!year || !month || !day) && "생년월일",
+      !timeUnknown && !hour && "태어난 시(모르면 '모름'을 눌러 주세요)",
+    ].filter((x): x is string => Boolean(x));
+    if (missing.length) return setError(`${missing.join(", ")}을(를) 입력해 주세요.`);
+    if (!/^\d{4}$/.test(year) || Number(year) < 1900) return setError("태어난 해를 네 자리 숫자로 적어 주세요. (예: 1965)");
+    if (calendar === "solar") {
+      const now = new Date();
+      if (Number(year) * 10000 + Number(month) * 100 + Number(day) > now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate())
+        return setError("생년월일이 오늘보다 뒤입니다. 다시 확인해 주세요.");
+    }
+    if (!name.trim()) return setError("감정서에 들어갈 성함을 적어 주세요.");
+    if (!phone.trim()) return setError("휴대폰 번호를 적어 주세요.");
+    if (!isMobilePhone(phone)) return setError("휴대폰 번호를 확인해 주세요. (예: 010-1234-5678)");
+    if (!phoneDelivery && !email.trim()) return setError("결과를 받을 이메일 주소를 적어 주세요.");
+    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) return setError("이메일 주소를 확인해 주세요.");
+    if (!agree) return setError("주문 내용과 청약철회 안내에 동의해 주세요.");
+
+    const input: BirthInput = {
+      name: name.trim(),
+      gender: gender as BirthInput["gender"],
+      calendar,
+      isLeapMonth: calendar === "lunar" ? isLeap : undefined,
+      year: Number(year),
+      month: Number(month),
+      day: Number(day),
+      hour: timeUnknown ? null : Number(hour),
+      minute: timeUnknown ? null : Number(minute || 0),
+      options: { solarTimeCorrection: true, dayBoundary: "at23" },
+    };
+    const choices = newyearChoices();
+    const extra = productId === "newyear" ? { year: new Date().getMonth() >= 9 ? choices[1] : choices[0] } : {};
+    setBusy(true);
+    try {
+      const res = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          input,
+          email: email.trim(),
+          phone: phone.trim(),
+          targets,
+          agree: true,
+          productId,
+          extra,
+          ...(trafficSource() ? { src: trafficSource() } : {}),
+        }),
+      });
+      const order = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(order.error ?? "주문을 만들지 못했습니다.");
+      await requestTossPayment(order, pay);
+    } catch (err) {
+      const code = (err as { code?: string }).code;
+      setError(code === "USER_CANCEL" || code === "PAY_PROCESS_CANCELED" ? "결제를 취소했습니다. 다시 눌러 결제하실 수 있습니다." : (err as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (!checkout.enabled) return <p className="lp-lead">지금은 주문을 받지 않는 시간입니다. 잠시 뒤에 다시 들러 주세요.</p>;
+
+  return (
+    <form className="qo card form-grid" onSubmit={onBuy} noValidate>
+      <fieldset className="plan-pick qo-pick">
+        <legend className="qo-step"><b>1</b> 운세를 고르세요</legend>
+        {items.map((it) => {
+          const p = PRODUCTS[it.id];
+          return (
+            <label key={it.id} className={`plan-option qo-opt${productId === it.id ? " on" : ""}`}>
+              <input type="radio" name="qo-product" checked={productId === it.id} onChange={() => setProductId(it.id)} />
+              <span className="plan-name">{it.label}</span>
+              <span className="plan-price">{won(p.price)}</span>
+              {productId === it.id && <span className="plan-sum">{it.hint}</span>}
+            </label>
+          );
+        })}
+      </fieldset>
+
+      <div className="qo-step"><b>2</b> 태어난 때를 알려 주세요</div>
+
+      <div className="field">
+        <label htmlFor="qo-name">성함</label>
+        <input id="qo-name" type="text" autoComplete="name" value={name} maxLength={40} onChange={(e) => setName(e.target.value)} placeholder="예: 홍길동" />
+      </div>
+
+      <div className="field">
+        <span className="label">성별</span>
+        <div className="segmented" role="group" aria-label="성별">
+          <button type="button" aria-pressed={gender === "female"} onClick={() => setGender("female")}>여자</button>
+          <button type="button" aria-pressed={gender === "male"} onClick={() => setGender("male")}>남자</button>
+        </div>
+      </div>
+
+      <div className="field">
+        <span className="label">생년월일</span>
+        <div className="segmented" role="group" aria-label="양력 음력" style={{ marginBottom: 8 }}>
+          <button type="button" aria-pressed={calendar === "solar"} onClick={() => setCalendar("solar")}>양력</button>
+          <button type="button" aria-pressed={calendar === "lunar"} onClick={() => setCalendar("lunar")}>음력</button>
+        </div>
+        <div className="row qo-date">
+          <YearField value={year} onChange={setYear} />
+          <select aria-label="월" value={month} onChange={(e) => setMonth(e.target.value)}>
+            <option value="" disabled>월</option>
+            {Array.from({ length: 12 }, (_, i) => <option key={i + 1} value={i + 1}>{i + 1}월</option>)}
+          </select>
+          <select aria-label="일" value={day} onChange={(e) => setDay(e.target.value)}>
+            <option value="" disabled>일</option>
+            {Array.from({ length: 31 }, (_, i) => <option key={i + 1} value={i + 1}>{i + 1}일</option>)}
+          </select>
+        </div>
+        {calendar === "lunar" && (
+          <label className="check" style={{ marginTop: 8 }}>
+            <input type="checkbox" checked={isLeap} onChange={(e) => setIsLeap(e.target.checked)} /> 윤달입니다
+          </label>
+        )}
+      </div>
+
+      <div className="field">
+        <span className="label">태어난 시각</span>
+        <div className="row">
+          <select
+            aria-label="시"
+            value={hour}
+            disabled={timeUnknown}
+            onChange={(e) => {
+              setHour(e.target.value);
+              if (!minute) setMinute("0");
+            }}
+          >
+            <option value="" disabled>시</option>
+            {HOURS.map((h) => <option key={h} value={h}>{t.hourOption(h)}</option>)}
+          </select>
+          <select aria-label="분" value={minute} disabled={timeUnknown} onChange={(e) => setMinute(e.target.value)}>
+            <option value="" disabled>분</option>
+            {MINUTES.map((m) => <option key={m} value={m}>{t.minuteOption(m)}</option>)}
+          </select>
+          <label className="check">
+            <input type="checkbox" checked={timeUnknown} onChange={(e) => setTimeUnknown(e.target.checked)} /> 모름
+          </label>
+        </div>
+      </div>
+
+      <div className="qo-step"><b>3</b> 받으실 곳</div>
+
+      <div className="field">
+        <label htmlFor="qo-phone">휴대폰 번호</label>
+        <input id="qo-phone" type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="010-1234-5678" />
+        <p className="muted">{phoneDelivery ? "결제하시면 이 번호로 감정서 보는 주소를 보내 드립니다." : "주문 확인과 연락에 씁니다."}</p>
+      </div>
+      <div className="field">
+        <label htmlFor="qo-email">이메일 {phoneDelivery && <span className="muted">(선택)</span>}</label>
+        <input id="qo-email" type="email" inputMode="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="example@naver.com" />
+        {!phoneDelivery && <p className="muted">결제하시면 이 주소로 감정서 보는 주소를 보내 드립니다.</p>}
+      </div>
+
+      <div className="qo-step"><b>4</b> 결제</div>
+
+      <div className="segmented" role="group" aria-label="결제 방법">
+        <button type="button" aria-pressed={pay === "CARD"} onClick={() => setPay("CARD")}>카드·간편결제</button>
+        <button type="button" aria-pressed={pay === "TRANSFER"} onClick={() => setPay("TRANSFER")}>계좌이체</button>
+      </div>
+
+      <label className="check qo-agree">
+        <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
+        <span>
+          주문 내용을 확인했고, 디지털 상품은 결과를 받은 뒤에는 환불이 어렵다는 <a href="/refund" target="_blank" rel="noopener">청약철회 안내</a>와 <a href="/terms" target="_blank" rel="noopener">이용약관</a>에 동의합니다.
+        </span>
+      </label>
+
+      {error && <p ref={errRef} className="error" role="alert">{error}</p>}
+
+      <button className="btn-primary qo-buy" type="submit" disabled={busy}>
+        {busy ? "결제창을 여는 중…" : `${won(product.price)} 결제하기`}
+      </button>
+      <p className="muted qo-note">결제 후 약 5분 안에 받아 보실 수 있습니다. 명리학 원리로 풀어 본 참고용 이야기이며, 건강·투자·법률 판단을 대신하지 않습니다.</p>
+    </form>
+  );
+}

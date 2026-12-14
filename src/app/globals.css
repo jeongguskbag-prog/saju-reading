@@ -2021,3 +2021,37 @@ input[type="text"], input[type="number"], input[type="email"], input[type="tel"]
 .my-list li { margin-bottom: 12px; }
 .my-honest { margin: 28px 0 18px; padding: 18px; border-radius: 16px; background: #fffaf0; border: 2px solid #d9c9a8; }
 .my-honest b { font-size: 21px; color: #7a1d22; }
+
+/* 한 화면 주문(/daangn): 글씨를 크게, 눌러야 할 곳은 넓게 */
+.qo-page { max-width: 560px; margin: 0 auto; padding: 8px 0 40px; }
+.qo-hero { text-align: center; padding: 20px 4px 12px; word-break: keep-all; }
+.qo-kicker { margin: 0 0 6px; font-size: 15px; letter-spacing: 0.08em; color: var(--text-2); }
+.qo-hero h1 { margin: 0 0 10px; font-size: 32px; line-height: 1.3; }
+.qo-hero h1 em { font-style: normal; color: #b3202a; }
+.qo-lead { margin: 0 0 6px; font-size: 18px; line-height: 1.6; }
+.qo-lead.small { font-size: 15px; color: var(--text-2); }
+.qo { gap: 18px; font-size: 18px; }
+.qo label, .qo .label { font-size: 18px; }
+.qo input[type="text"], .qo input[type="tel"], .qo input[type="email"], .qo select { min-height: 52px; font-size: 18px; }
+.qo .segmented button { min-height: 52px; font-size: 18px; }
+.qo-step { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; margin-top: 6px; }
+.qo-step b { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 16px; }
+.qo-opt { padding: 14px 14px; grid-template-columns: auto minmax(0,1fr) auto; }
+.qo-opt.on { padding: 13px 13px; background: rgba(179, 32, 42, 0.06); }
+.qo-opt .plan-name { font-size: 19px; }
+.qo-opt .plan-price { font-size: 19px; }
+.qo-opt .plan-sum { font-size: 15px; }
+.qo-opt input { width: 22px; height: 22px; }
+.qo-agree { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.6; }
+.qo-agree input { width: 22px; height: 22px; margin-top: 2px; flex: none; }
+.qo-buy { min-height: 60px; font-size: 21px; }
+.qo-note { font-size: 14px; text-align: center; word-break: keep-all; }
+.qo-date { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 8px; }
+.qo-date .year-field { min-width: 0; }
+.qo-date .year-field input { padding-right: 30px; }
+.qo-agree a { color: #b3202a; text-decoration: underline; }
+
+/* 홈 맨 위 띠: 990원 한 장 운세 바로 주문 */
+.lp-quick { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; background: #b3202a; color: #fff; text-decoration: none; font-size: 18px; line-height: 1.3; }
+.lp-quick b { font-size: 20px; }
+.lp-quick em { font-style: normal; font-weight: 700; white-space: nowrap; background: #fff; color: #b3202a; border-radius: 999px; padding: 8px 14px; font-size: 16px; }
