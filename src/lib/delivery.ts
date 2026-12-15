@@ -149,7 +149,37 @@ export async function deliverReport(report: Report, origin: string, render = ren
             ? "안 보냄(문자 설정 없음)"
             : "실패(위쪽 '마지막 문자·알림톡 발송 실패' 사유 참고)",
   });
-  if (outcome === "sent") return "sent";
+  if (outcome === "sent") {
+    if (texted) await scheduleReviewAsk(report.order, origin).catch(() => {});
+    return "sent";
+  }
   await unmarkMailed(report.order.id);
   return "failed";
+}
+
+/** 후기 요청 문자를 보낼 시각: 발송 이틀 뒤, 낮 10시~저녁 8시(한국 시각) 안으로 맞춘다(밤에는 보내지 않는다). */
+export function reviewAskTime(from: Date): Date {
+  const KST = 9 * 3600_000;
+  let t = new Date(from.getTime() + 48 * 3600_000);
+  const k = new Date(t.getTime() + KST); // UTC 필드가 한국 시각
+  const h = k.getUTCHours();
+  if (h < 10) k.setUTCHours(10, 0, 0, 0);
+  else if (h >= 20) { k.setUTCDate(k.getUTCDate() + 1); k.setUTCHours(10, 0, 0, 0); }
+  t = new Date(k.getTime() - KST);
+  return t;
+}
+
+/** 감정서를 문자로 보낸 주문에 이틀 뒤 후기 요청 문자를 한 번 예약한다. 설정이 없으면 조용히 건너뛴다. */
+export async function scheduleReviewAsk(order: Order, origin: string, now = new Date()): Promise<boolean> {
+  if (!order.token || !order.phone || !isSmsEnabled() || !isDeliveryScheduleEnabled()) return false;
+  const { Client } = await import("@upstash/qstash");
+  const client = new Client({ token: process.env.QSTASH_TOKEN!, ...(process.env.QSTASH_URL ? { baseUrl: process.env.QSTASH_URL } : {}) });
+  await client.publishJSON({
+    url: `${origin}/api/review-ask`,
+    body: { token: order.token },
+    notBefore: Math.floor(reviewAskTime(now).getTime() / 1000),
+    retries: 2,
+    deduplicationId: `reviewask-${order.id}`,
+  });
+  return true;
 }
