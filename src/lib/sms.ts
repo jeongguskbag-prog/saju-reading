@@ -92,7 +92,8 @@ export function reportSmsText(order: Order, url: string, expiresAt: string, link
 ${url}
 ${links ? `PDF 파일: ${links.pdf}\nHTML 파일: ${links.html}\n` : ""}열람 기간: ${ymd(expiresAt)}까지(${REPORT_VALID_DAYS}일)
 링크를 아는 사람은 누구나 열 수 있으니 소중히 보관해 주세요.
-궁금한 점은 AI 사주 상담으로: ${consultLink(url)}`;
+궁금한 점은 AI 사주 상담으로: ${consultLink(url)}
+읽어 보셨다면 솔직한 후기를 남겨 주세요(후기를 남기시면 다음 주문에 쓰실 30% 할인 쿠폰을 드립니다): ${url}#review`;
 }
 
 /** 솔라피 인증 머리글: HMAC-SHA256(날짜+솔트, API 시크릿) */
