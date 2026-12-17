@@ -18,7 +18,7 @@ export function trafficSource(): string | undefined {
   return undefined;
 }
 
-export function trackClient(step: "visit" | "chart" | "choose"): void {
+export function trackClient(step: "visit" | "chart" | "choose" | "qo_start" | "qo_birth" | "qo_phone" | "qo_agree" | "qo_click" | "qo_error", msg?: string): void {
   try {
     let vid = "";
     try {
@@ -31,7 +31,7 @@ export function trackClient(step: "visit" | "chart" | "choose"): void {
       vid = Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
     }
     const src = trafficSource();
-    const body = JSON.stringify({ step, vid, ...(src ? { src } : {}) });
+    const body = JSON.stringify({ step, vid, ...(src ? { src } : {}), ...(msg ? { msg: msg.slice(0, 60) } : {}) });
     if (navigator.sendBeacon) navigator.sendBeacon("/api/track", new Blob([body], { type: "application/json" }));
     else fetch("/api/track", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true }).catch(() => {});
   } catch {

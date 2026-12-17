@@ -1,4 +1,4 @@
-import { CLIENT_STEPS, trackStep, type FunnelStep } from "@/lib/funnel";
+import { CLIENT_STEPS, QO_STEPS, trackQo, trackStep, type FunnelStep, type QoStep } from "@/lib/funnel";
 import { clientIp } from "@/lib/rate-limit";
 import { getStore } from "@/lib/store";
 
@@ -12,7 +12,11 @@ export async function POST(request: Request) {
   const store = getStore();
   const hour = new Date().toISOString().slice(0, 13);
   if (store && (await store.incr(`track-rate:${clientIp(request.headers)}:${hour}`, 3600).catch(() => 0)) > 200) return new Response(null, { status: 204 });
-  const body = (await request.json().catch(() => null)) as { step?: string; vid?: string; src?: string } | null;
+  const body = (await request.json().catch(() => null)) as { step?: string; vid?: string; src?: string; msg?: string } | null;
+  if (typeof body?.vid === "string" && QO_STEPS.includes(body.step as QoStep)) {
+    await trackQo(body.step as QoStep, body.vid, new Date(), typeof body.msg === "string" ? body.msg : undefined);
+    return new Response(null, { status: 204 });
+  }
   const step = body?.step as FunnelStep;
   if (!CLIENT_STEPS.includes(step) || typeof body?.vid !== "string") return new Response(null, { status: 204 });
   await trackStep(step, body.vid, new Date(), body.src);

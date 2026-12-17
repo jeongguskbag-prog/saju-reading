@@ -81,8 +81,30 @@ export default function QuickOrder({ checkout, defaultProduct = "glance" }: { ch
     if (q && QUICK.some((i) => i.id === q && PRODUCTS[i.id]?.available)) setProductId(q as ProductId);
   }, []);
   useEffect(() => {
-    if (error) errRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (error) {
+      errRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      trackClient("qo_error", error);
+    }
   }, [error]);
+  const sentSteps = useRef(new Set<string>());
+  const once = (st: "qo_start" | "qo_birth" | "qo_phone" | "qo_agree") => {
+    if (sentSteps.current.has(st)) return;
+    sentSteps.current.add(st);
+    trackClient(st);
+  };
+  // 어디까지 하다 나가는지 보는 기록(개인정보 없음, 하루 한 사람 한 번)
+  useEffect(() => {
+    if (name || gender || year || phone || email) once("qo_start");
+  }, [name, gender, year, phone, email]);
+  useEffect(() => {
+    if (/^\d{4}$/.test(year) && month && day) once("qo_birth");
+  }, [year, month, day]);
+  useEffect(() => {
+    if (isMobilePhone(phone)) once("qo_phone");
+  }, [phone]);
+  useEffect(() => {
+    if (agree) once("qo_agree");
+  }, [agree]);
 
   const product = PRODUCTS[productId];
   // 링크로 받은 쿠폰은 상품을 고르면 자동으로 확인해 적용한다(안 맞는 상품이면 조용히 무시).
@@ -103,6 +125,7 @@ export default function QuickOrder({ checkout, defaultProduct = "glance" }: { ch
   const activeCoupon = coupon && coupon.productId === productId ? coupon : null;
 
   async function onBuy(e: React.FormEvent) {
+    trackClient("qo_click");
     e.preventDefault();
     setError(null);
     const missing = [

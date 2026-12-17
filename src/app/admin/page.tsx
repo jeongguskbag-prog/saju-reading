@@ -11,7 +11,7 @@ import { originFrom } from "@/lib/site";
 import AdminResend from "@/components/AdminResend";
 import AdminCancel from "@/components/AdminCancel";
 import { AdminTestOrderBulk, AdminTestOrderButton } from "@/components/AdminTestOrder";
-import { FUNNEL_LABEL, FUNNEL_STEPS, funnelBySource, funnelDays } from "@/lib/funnel";
+import { FUNNEL_LABEL, FUNNEL_STEPS, QO_LABEL, QO_STEPS, funnelBySource, funnelDays, qoDays, qoRecentErrors } from "@/lib/funnel";
 import AdminCsvButton from "@/components/AdminCsvButton";
 import AdminCoupons from "@/components/AdminCoupons";
 import AdminRewrite from "@/components/AdminRewrite";
@@ -67,6 +67,8 @@ export default async function AdminPage() {
   const smsFail = await lastSmsFail().catch(() => null);
   const funnel = await funnelDays(14).catch(() => []);
   const bySrc = await funnelBySource(30).catch(() => []);
+  const qo = await qoDays(14).catch(() => []);
+  const qoErrors = await qoRecentErrors(20).catch(() => [] as string[]);
   const sum = Object.fromEntries(FUNNEL_STEPS.map((st) => [st, funnel.reduce((a, d) => a + d.counts[st], 0)])) as Record<(typeof FUNNEL_STEPS)[number], number>;
   const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 1000) / 10}%` : "-");
   const clientErrors = await recentClientErrors().catch(() => []);
@@ -114,6 +116,42 @@ export default async function AdminPage() {
             </tbody>
           </table>
         </div>
+      </section>
+      <section className="card admin-orders">
+        <h2>한 화면 주문(/daangn) 안에서 어디까지 하나 (최근 14일)</h2>
+        <p className="muted">같은 사람은 하루 한 번만 셉니다. 2026-12-17부터 모은 숫자입니다. 숫자가 갑자기 줄어드는 단계가 손님이 나가는 곳입니다.</p>
+        <div className="admin-table-wrap">
+          <table className="table admin-table">
+            <thead>
+              <tr>
+                <th>날짜</th>
+                {QO_STEPS.map((st) => (
+                  <th key={st}>{QO_LABEL[st]}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {qo.map((d) => (
+                <tr key={d.day}>
+                  <td>{d.day.slice(5).replace("-", "/")}</td>
+                  {QO_STEPS.map((st) => (
+                    <td key={st}>{d.counts[st]}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {qoErrors.length ? (
+          <>
+            <h3>최근 뜬 오류 안내</h3>
+            <ul className="muted">
+              {qoErrors.map((m, i) => (
+                <li key={i}>{m}</li>
+              ))}
+            </ul>
+          </>
+        ) : null}
       </section>
       <section className="card admin-orders">
         <h2>어디서 온 손님인가 (최근 30일, 유입 꼬리표별)</h2>

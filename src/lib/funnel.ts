@@ -86,3 +86,46 @@ export async function funnelBySource(days = 30, now = new Date()): Promise<Sourc
   }
   return [...totals.entries()].map(([src, counts]) => ({ src, counts })).sort((a, b) => b.counts.paid - a.counts.paid || b.counts.visit - a.counts.visit);
 }
+
+// 한 화면 주문(/daangn) 안에서 어디까지 하다 나가는지 보는 단계(2026-12-17). 같은 사람은 하루 한 번만 센다.
+export const QO_STEPS = ["qo_start", "qo_birth", "qo_phone", "qo_agree", "qo_click", "qo_error"] as const;
+export type QoStep = (typeof QO_STEPS)[number];
+export const QO_LABEL: Record<QoStep, string> = {
+  qo_start: "칸에 손댐(입력 시작)",
+  qo_birth: "생년월일 입력",
+  qo_phone: "휴대폰 번호 입력",
+  qo_agree: "동의 체크",
+  qo_click: "결제 버튼 누름",
+  qo_error: "오류 안내가 뜸",
+};
+const QO_ERR_LIST = "qo-errors";
+
+export async function trackQo(step: QoStep, visitor: string, now = new Date(), message?: string): Promise<void> {
+  const store = getStore();
+  if (!store || !/^[A-Za-z0-9_-]{8,40}$/.test(visitor)) return;
+  const day = kstDay(now);
+  try {
+    if (step === "qo_error" && message) {
+      await store.listPush(QO_ERR_LIST, `${day} ${message.replace(/\s+/g, " ").slice(0, 60)}`);
+    }
+    if (!(await store.setIfAbsent(`qo-seen:${day}:${step}:${visitor}`, 1, 60 * 60 * 48))) return;
+    await store.incr(`qo:${day}:${step}`, KEEP);
+  } catch {
+    // 측정 실패는 손님 흐름을 막지 않는다.
+  }
+}
+
+export async function qoDays(days = 14, now = new Date()): Promise<{ day: string; counts: Record<QoStep, number> }[]> {
+  const store = getStore();
+  if (!store) return [];
+  return Promise.all(
+    Array.from({ length: days }, (_, i) => kstDay(new Date(now.getTime() - i * 86_400_000))).map(async (day) => {
+      const vals = await Promise.all(QO_STEPS.map((st) => store.get<number | string>(`qo:${day}:${st}`).catch(() => 0)));
+      return { day, counts: Object.fromEntries(QO_STEPS.map((st, i) => [st, Number(vals[i] ?? 0) || 0])) as Record<QoStep, number> };
+    }),
+  );
+}
+
+export async function qoRecentErrors(limit = 20): Promise<string[]> {
+  return (await getStore()?.listRange(QO_ERR_LIST, 0, limit - 1).catch(() => [] as string[])) ?? [];
+}
