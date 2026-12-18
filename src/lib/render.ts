@@ -73,7 +73,9 @@ html, body { font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Appl
     await page.evaluate(() => document.fonts.ready);
     const html = await page.evaluate(() => (window as unknown as { __reportHtml: () => string }).__reportHtml());
     await page.emulateMediaType("print");
-    const pdf = Buffer.from(await page.pdf({ format: "A4", printBackground: true, preferCSSPageSize: true }));
+    // 기본 제한(30초)에 걸려 "Timed out after waiting 30000ms"로 실패하는 일이 12/6부터 반복되어, 넉넉히 90초로 늘린다.
+    // 글꼴은 위에서 이미 기다렸으니 인쇄 단계에서 또 기다리지 않는다.
+    const pdf = Buffer.from(await page.pdf({ format: "A4", printBackground: true, preferCSSPageSize: true, timeout: 90_000, waitForFonts: false }));
     return { pdf, html, baseName: reportBaseName(report) };
   } finally {
     await browser.close().catch(() => {});
