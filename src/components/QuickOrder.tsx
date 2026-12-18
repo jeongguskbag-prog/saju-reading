@@ -131,9 +131,12 @@ export default function QuickOrder({ checkout, defaultProduct = "glance" }: { ch
     const missing = [
       !gender && "성별",
       (!year || !month || !day) && "생년월일",
-      !timeUnknown && !hour && "태어난 시(모르면 '모름'을 눌러 주세요)",
+      !timeUnknown && !hour && "태어난 시",
     ].filter((x): x is string => Boolean(x));
-    if (missing.length) return setError(`${missing.join(", ")}을(를) 입력해 주세요.`);
+    if (missing.length)
+      return setError(
+        `아직 빠진 곳이 있어요: ${missing.join(", ")}. ${missing.includes("태어난 시") ? "태어난 시간을 모르시면 '모름'에 체크해 주세요. " : ""}위로 올라가 채워 주세요.`,
+      );
     if (!/^\d{4}$/.test(year) || Number(year) < 1900) return setError("태어난 해를 네 자리 숫자로 적어 주세요. (예: 1965)");
     if (calendar === "solar") {
       const now = new Date();
