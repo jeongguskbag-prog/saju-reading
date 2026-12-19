@@ -119,11 +119,17 @@ export async function deliverReport(report: Report, origin: string, render = ren
   if (!(await markMailed(report.order.id))) return "already";
   let files: ReportFiles | null = null;
   let filesNote = "ok";
-  try {
-    files = await render(origin, report);
-  } catch (error) {
-    console.error("감정서 파일 만들기 실패, 링크만 보냅니다", report.order.id, error);
-    filesNote = `실패: ${String((error as Error)?.message ?? error).slice(0, 300)}`;
+  // 서버리스 크롬은 처음 켤 때 한 번 막히는 일이 있어(손님이 화면에서 받을 때는 되는데 예약 발송 때만 시간 초과),
+  // 실패하면 크롬을 새로 켜서 한 번 더 만든다. 두 번 다 실패해야 "파일 실패"로 적는다.
+  for (let attempt = 1; attempt <= 2 && !files; attempt++) {
+    try {
+      files = await render(origin, report);
+      if (attempt > 1) filesNote = "ok(두 번째 시도에 성공)";
+    } catch (error) {
+      console.error(`감정서 파일 만들기 실패(${attempt}/2)`, report.order.id, error);
+      filesNote = `실패: ${String((error as Error)?.message ?? error).slice(0, 300)}`;
+      if (attempt < 2) await new Promise((r) => setTimeout(r, 2000));
+    }
   }
   const links = fileLinks(origin, report.order.token!);
   let mailNote = wantsEmail(report.order) ? "보냄" : "이메일로 받기 안 고름";

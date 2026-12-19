@@ -123,6 +123,23 @@ describe("감정서 파일 발송", () => {
     expect(body.text).toContain("/html");
   });
 
+  it("파일 만들기가 처음에 실패해도 한 번 더 시도해 첨부한다", async () => {
+    const paid = await paidCore();
+    await fillParts(paid.token!);
+    const mail = vi.fn(async () => json({ id: "m1" }));
+    vi.stubGlobal("fetch", mail);
+    const report = (await getReport(paid.token!, now))!;
+    let n = 0;
+    const flaky = async () => {
+      if (++n === 1) throw new Error("Timed out after waiting 30000ms");
+      return fakeFiles();
+    };
+    expect(await deliverReport(report, "https://x.test", flaky)).toBe("sent");
+    expect(n).toBe(2);
+    const body = JSON.parse((mail.mock.calls[0] as unknown as [string, RequestInit])[1].body as string);
+    expect(body.attachments).toHaveLength(2);
+  }, 15_000);
+
   it("발송 예약된 주문은 완성되어도 바로 보내지 않는다", async () => {
     const paid = await paidCore();
     await fillParts(paid.token!);
