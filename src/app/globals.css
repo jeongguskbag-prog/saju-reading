@@ -2114,11 +2114,60 @@ input[type="text"], input[type="number"], input[type="email"], input[type="tel"]
 .lp-products .lp-plan .lp-cta, .lp-products .lp-plan .lp-cta-ghost { justify-self: start; width: auto; white-space: nowrap; min-height: 46px; padding: 0 30px; font-size: 18px; }
 
 /* 사이트 페이지 바탕: 하얀(한지색) 바탕 대신 은은한 그림. 사이트 머리글이 있는 화면에만, 인쇄·감정서 화면에는 넣지 않는다. */
-body:has(.site-bar)::before {
+body:has(.site-bar)::before, body:has(.lp)::before {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(rgba(236,233,225,.88), rgba(236,233,225,.82)), url(/topic/today.jpg) center/cover no-repeat;
 }
 @media (prefers-color-scheme: dark) {
-  body:has(.site-bar)::before { background: linear-gradient(rgba(34,33,31,.9), rgba(34,33,31,.84)), url(/topic/today.jpg) center/cover no-repeat; }
+  body:has(.site-bar)::before, body:has(.lp)::before { background: linear-gradient(rgba(34,33,31,.9), rgba(34,33,31,.84)), url(/topic/today.jpg) center/cover no-repeat; }
 }
-@media print { body:has(.site-bar)::before { display: none; } }
+@media print { body:has(.site-bar)::before, body:has(.lp)::before { display: none; } }
+
+/* ── 하얀(한지색) 상자에도 은은한 그림 ──
+   --card-img 에 그림을 넣고, 상자 색을 85% 덮어 글씨는 그대로 또렷하게 읽히게 한다(어두운 화면에서도 상자 색을 따라간다). */
+.lp { background: transparent; }
+.lp-section.sunk { background: color-mix(in srgb, var(--surface-2) 72%, transparent); }
+.st-card, .lp-fold, .excerpt-card, .basis-note, .topic-card, .mini-chart {
+  --card-img: url(/topic/today.jpg);
+  background-image: linear-gradient(color-mix(in srgb, var(--surface) 90%, transparent), color-mix(in srgb, var(--surface) 80%, transparent)), var(--card-img);
+  background-size: cover; background-position: center; background-repeat: no-repeat;
+}
+.topic-card.tone-sky { --card-img: url(/topic/today.jpg); }
+.topic-card.tone-lilac { --card-img: url(/topic/newyear.jpg); }
+.topic-card.tone-gold { --card-img: url(/topic/money.jpg); }
+.topic-card.tone-mint { --card-img: url(/topic/career.jpg); }
+.topic-card.tone-rose { --card-img: url(/topic/love.jpg); }
+.topic-card.tone-paper { --card-img: url(/topic/family.jpg); }
+.excerpt-card { --card-img: url(/story/full-1.jpg); }
+.basis-note { --card-img: url(/topic/newyear.jpg); }
+.mini-chart { --card-img: url(/topic/career.jpg); }
+.st-cards > li:nth-child(8n+1) .st-card { --card-img: url(/topic/today.jpg); }
+.st-cards > li:nth-child(8n+2) .st-card { --card-img: url(/topic/newyear.jpg); }
+.st-cards > li:nth-child(8n+3) .st-card { --card-img: url(/topic/love.jpg); }
+.st-cards > li:nth-child(8n+4) .st-card { --card-img: url(/topic/money.jpg); }
+.st-cards > li:nth-child(8n+5) .st-card { --card-img: url(/topic/career.jpg); }
+.st-cards > li:nth-child(8n+6) .st-card { --card-img: url(/topic/family.jpg); }
+.st-cards > li:nth-child(8n+7) .st-card { --card-img: url(/topic/ddi.jpg); }
+.st-cards > li:nth-child(8n+8) .st-card { --card-img: url(/topic/tired.jpg); }
+.st-card.product { --card-img: url(/story/core-1.jpg) !important; }
+.st-cards > li:nth-child(2) .st-card.product { --card-img: url(/story/full-1.jpg) !important; }
+.st-cards > li:nth-child(3) .st-card.product { --card-img: url(/story/newyear-1.jpg) !important; }
+.st-cards > li:nth-child(4) .st-card.product { --card-img: url(/story/naming-1.jpg) !important; }
+@media print { .st-card, .lp-fold, .excerpt-card, .basis-note, .topic-card, .mini-chart { background-image: none; } }
+
+/* ── 버튼도 그림 배경: 붉은 버튼은 붉은 비단 빛, 테두리 버튼은 남빛으로 덮은 그림. 안내 칩은 칩마다 다른 그림. ── */
+.lp-cta, .lp-cta-ghost {
+  --btn-img: url(/topic/newyear.jpg);
+  border: 1px solid rgba(255,255,255,.35); color: #fff; font-weight: 800; text-shadow: 0 1px 5px rgba(0,0,0,.6);
+  box-shadow: 0 6px 16px rgba(0,0,0,.28);
+}
+.lp-cta { background: linear-gradient(90deg, rgba(150,26,34,.93), rgba(196,48,54,.84)), var(--btn-img) center/cover no-repeat; color: #fff; }
+.lp-cta-ghost { background: linear-gradient(90deg, rgba(28,36,70,.9), rgba(52,40,92,.8)), var(--btn-img) center/cover no-repeat; }
+.lp-cta:hover, .lp-cta-ghost:hover { filter: brightness(1.12); border-color: rgba(255,255,255,.7); }
+.lp-worry a { color: #fff; text-shadow: 0 1px 5px rgba(0,0,0,.65); border: 1px solid rgba(255,255,255,.35);
+  background: linear-gradient(90deg, rgba(24,18,44,.82), rgba(24,18,44,.62)), var(--btn-img, url(/topic/today.jpg)) center/cover no-repeat; }
+.lp-worry a:nth-child(1) { --btn-img: url(/topic/career.jpg); }
+.lp-worry a:nth-child(2) { --btn-img: url(/topic/today.jpg); }
+.lp-worry a:nth-child(3) { --btn-img: url(/topic/love.jpg); }
+.lp-worry a:nth-child(4) { --btn-img: url(/topic/money.jpg); }
+.lp-worry a:nth-child(5) { --btn-img: url(/topic/family.jpg); }
