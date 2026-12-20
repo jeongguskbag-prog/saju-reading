@@ -1,4 +1,5 @@
 // 브랜드와 판매 상품 정보. 가격·문구를 바꿀 때는 여기만 고친다.
+import type React from "react";
 export const BRAND = {
   name: "천기록",
   hanja: "天機錄",
@@ -141,6 +142,24 @@ export const PAGE_HINT: Partial<Record<ProductId, string>> = {
 export const PRODUCT_ORDER: CoreProductId[] = ["core", "full", "naming"];
 /** 추가 상품 줄 */
 export const EXTRA_ORDER: ExtraKind[] = ["glance", "love", "money", "career", "gunghap", "newyear", "taekil", "iching", "ziwei"];
+/** 상품 카드·버튼 배경 그림(public 아래). 글자만 있는 카드가 없도록 모든 상품에 하나씩 둔다. */
+export const PRODUCT_IMG: Record<ProductId, string> = {
+  core: "/story/core-1.jpg",
+  full: "/story/full-1.jpg",
+  naming: "/story/naming-1.jpg",
+  glance: "/topic/today.jpg",
+  newyear: "/topic/newyear.jpg",
+  love: "/topic/love.jpg",
+  money: "/topic/money.jpg",
+  career: "/topic/career.jpg",
+  gunghap: "/topic/gunghap.jpg",
+  taekil: "/topic/taekil.jpg",
+  iching: "/topic/iching.jpg",
+  ziwei: "/topic/ziwei.jpg",
+};
+/** 카드에 배경 그림 주소를 넘기는 style(CSS 변수 --plan-img) */
+export const planImgStyle = (id: ProductId) => ({ "--plan-img": `url(${PRODUCT_IMG[id]})` }) as React.CSSProperties;
+
 export const DEFAULT_PRODUCT: ProductId = "full";
 export const sellableProducts = () => [...PRODUCT_ORDER, ...EXTRA_ORDER].map((id) => PRODUCTS[id]).filter((p) => p.available);
 /** 사주 감정서 줄만(앱·외국어 화면처럼 추가 상품을 아직 열지 않은 곳) */

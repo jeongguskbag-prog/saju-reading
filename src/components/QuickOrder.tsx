@@ -5,7 +5,7 @@ import type { BirthInput } from "@/lib/saju/calc";
 import { isMobile as isMobilePhone } from "@/lib/phone";
 import { trackClient, trafficSource } from "@/lib/track-client";
 import { requestTossPayment } from "@/lib/toss-pay";
-import { PRODUCTS, won, type ProductId } from "@/lib/product";
+import { PRODUCT_IMG, PRODUCTS, won, type ProductId } from "@/lib/product";
 import { newyearChoices } from "@/lib/extras/requests";
 import YearField from "./YearField";
 import NamingFields, { emptyNamingForm, toNamingRequest, type NamingForm } from "./NamingFields";
@@ -226,6 +226,7 @@ export default function QuickOrder({ checkout, defaultProduct = "glance" }: { ch
     return (
       <label key={it.id} className={`plan-option qo-opt${productId === it.id ? " on" : ""}`}>
         <input type="radio" name="qo-product" checked={productId === it.id} onChange={() => setProductId(it.id)} />
+        <span className="qo-thumb" style={{ backgroundImage: `url(${PRODUCT_IMG[it.id]})` }} aria-hidden />
         <span className="plan-name">{it.label}</span>
         <span className="plan-price">{won(p.price)}</span>
         {productId === it.id && <span className="plan-sum">{it.hint}</span>}

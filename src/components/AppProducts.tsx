@@ -1,6 +1,6 @@
 "use client";
 
-import { EXTRA_ORDER, PRODUCT_ORDER, PRODUCTS, withProductYears, type ProductId } from "@/lib/product";
+import { EXTRA_ORDER, PRODUCT_ORDER, PRODUCTS, planImgStyle, withProductYears, type ProductId } from "@/lib/product";
 // 앱은 운영자가 직접 쓰는 화면이라 결제는 없고, 웹과 같은 금액을 보여 주어 어떤 감정서인지 알아보기 쉽게 한다.
 import { useT } from "./LocaleProvider";
 import type { Messages } from "@/lib/messages";
@@ -47,7 +47,8 @@ export default function AppProducts({
     const available = p.available && (id !== "naming" || t.htmlLang === "ko");
     const selected = available && value === id;
     return (
-      <div key={id} className={`lp-plan${selected ? " paid" : ""}${available ? "" : " soon"}`}>
+      <div key={id} className={`lp-plan${selected ? " paid" : ""}${available ? "" : " soon"}`} style={planImgStyle(id)}>
+        <div className="lp-plan-img" aria-hidden />
         {id === "full" && <span className="lp-pick">{t.productPick}</span>}
         <h3>{copy.name}</h3>
         {available && <p className="lp-price">{t.price(p.price)}</p>}

@@ -9,7 +9,7 @@ import TasteBanner from "./TasteBanner";
 import TrackVisit from "./TrackVisit";
 import { releaseMinutes, waitLabel } from "@/lib/release";
 import ConsultIntro from "./ConsultIntro";
-import { BRAND, kakaoFriendUrl, orderHref, PAGE_HINT, PRODUCT_ORDER, PRODUCTS, QUICK_ORDER_IDS, withProductYears, won } from "@/lib/product";
+import { BRAND, kakaoFriendUrl, orderHref, PAGE_HINT, planImgStyle, PRODUCT_ORDER, PRODUCTS, QUICK_ORDER_IDS, withProductYears, won } from "@/lib/product";
 import { CHAPTER_KEYS, withYears } from "@/lib/report-shared";
 import { chaptersFor } from "@/lib/report-shared";
 import { gradeTiers } from "@/lib/saju/grade";
@@ -360,7 +360,8 @@ export function ReportsList({ site = "ko", checkoutOpen, formHref = "#saju-form"
             // 작명록은 한국 이름(한글·인명용 한자) 기준이라 한국어 화면에서만 판다.
             const available = p.available && (site === "ko" || id !== "naming");
             return (
-              <div key={id} className={`lp-plan${featured ? " paid" : ""}${available ? "" : " soon"}`}>
+              <div key={id} className={`lp-plan${featured ? " paid" : ""}${available ? "" : " soon"}`} style={planImgStyle(id)}>
+                <div className="lp-plan-img" aria-hidden />
                 {featured && <span className="lp-pick">{L.pick}</span>}
                 {site === "ko" && SAMPLE_THUMB[id] && <img className="lp-plan-thumb" src={SAMPLE_THUMB[id]} alt={`${text.name} 표지`} width={300} loading="lazy" />}
                 <h3>{text.name}</h3>

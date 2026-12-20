@@ -1,5 +1,5 @@
 // 첫 화면(한국어)의 "함께 보는 감정서": 궁합·신년 운세·택일·주역 점·자미두수. 아직 준비 중인 것은 준비 중으로만 보여 준다.
-import { EXTRA_ORDER, orderHref, PRODUCTS, QUICK_ORDER_IDS, won, withProductYears } from "@/lib/product";
+import { EXTRA_ORDER, orderHref, planImgStyle, PRODUCTS, QUICK_ORDER_IDS, won, withProductYears } from "@/lib/product";
 import { releaseMinutes, waitLabel } from "@/lib/release";
 
 const DETAIL: Record<(typeof EXTRA_ORDER)[number], { hanja: string; how: string }> = {
@@ -23,7 +23,8 @@ export default function ExtraProducts({ years, checkoutOpen, formHref = "#saju-f
         {EXTRA_ORDER.map((id) => {
           const p = PRODUCTS[id];
           return (
-            <div key={id} className={`lp-plan${p.available ? "" : " soon"}`}>
+            <div key={id} className={`lp-plan${p.available ? "" : " soon"}`} style={planImgStyle(id)}>
+              <div className="lp-plan-img" aria-hidden />
               <h3>
                 {p.name.replace(/^천기록 /, "")} <small className="lp-hanja">{DETAIL[id].hanja}</small>
               </h3>
