@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { BRAND } from "@/lib/product";
+import { BRAND, BUSINESS, SUPPORT } from "@/lib/product";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import FontLinks from "@/components/FontLinks";
@@ -42,6 +42,27 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </head>
       <body>
         {/* 인쇄(PDF) 때는 이 상자 밖의 요소(휴대폰 앱·확장 프로그램이 끼워 넣은 버튼 등)를 모두 숨긴다. */}
+        {/* 검색엔진·AI 검색이 사이트가 무엇인지 바로 알 수 있게 하는 구조화 데이터 */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Organization",
+                  "@id": `${siteUrl}/#org`,
+                  name: BUSINESS.companyName,
+                  url: siteUrl,
+                  logo: `${siteUrl}/icon.png`,
+                  contactPoint: { "@type": "ContactPoint", telephone: "+82-70-8027-2349", email: BUSINESS.email, contactType: "customer support", availableLanguage: "ko" },
+                  sameAs: [SUPPORT.kakaoChannelUrl],
+                },
+                { "@type": "WebSite", "@id": `${siteUrl}/#site`, url: siteUrl, name: "천기록", inLanguage: "ko-KR", publisher: { "@id": `${siteUrl}/#org` } },
+              ],
+            }),
+          }}
+        />
         <div id="app-root">{children}</div>
         <Analytics />
       </body>
