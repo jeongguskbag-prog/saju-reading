@@ -2185,3 +2185,7 @@ body:has(.site-bar)::before, body:has(.lp)::before {
 .son-month li.wk b{color:#c0392b}
 .son-cta{display:grid;gap:10px;justify-items:start;padding:20px;border-radius:16px;background:linear-gradient(rgba(18,10,28,.6),rgba(18,10,28,.88)),url(/topic/taekil.jpg) center/cover;color:#fff;margin:14px 0}
 .son-cta b{font-size:22px}
+
+/* 명식 카드: 일간으로 보는 나의 성향 한 줄 */
+.dm-line{margin:12px 0 4px;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--surface-2) 85%,transparent);border:1px solid var(--line,#e3dccb);font-size:18px;line-height:1.6}
+.dm-line b{display:block;margin-bottom:4px;font-size:19px}

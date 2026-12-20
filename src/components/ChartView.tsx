@@ -2,7 +2,8 @@ import type { CSSProperties } from "react";
 import type { Pillar, SajuChart } from "@/lib/saju/calc";
 import { LuckyVisual, MonthStrip } from "./Visuals";
 import { ELEMENTS, STEM_ELEMENT, type Element } from "@/lib/saju/constants";
-import { useT } from "./LocaleProvider";
+import { DAY_MASTER_LINE } from "@/lib/saju/day-master";
+import { useLocale, useT } from "./LocaleProvider";
 
 const elVar = (e: Element) => ({ "--el": `var(--el-${e})` }) as CSSProperties;
 
@@ -39,6 +40,8 @@ function PillarColumn({ pillar, label, isDay }: { pillar: Pillar | null; label: 
 
 export function PillarsCard({ chart }: { chart: SajuChart }) {
   const t = useT();
+  const locale = useLocale();
+  const dm = locale === "ko" ? DAY_MASTER_LINE[chart.dayMaster.stem] : null;
   const { pillars } = chart;
   return (
     <section className="card">
@@ -49,6 +52,12 @@ export function PillarsCard({ chart }: { chart: SajuChart }) {
         <PillarColumn pillar={pillars.month} label={t.pillarMonth} />
         <PillarColumn pillar={pillars.year} label={t.pillarYear} />
       </div>
+      {dm && (
+        <p className="dm-line">
+          <b>나는 어떤 사람? · {chart.dayMaster.ko}일간, {dm.image}</b>
+          {dm.line}
+        </p>
+      )}
       <div className="facts">
         <span>{t.factSolar} <b>{chart.solarDate}</b></span>
         <span>{t.factLunar} <b>{chart.lunarDate}</b></span>
