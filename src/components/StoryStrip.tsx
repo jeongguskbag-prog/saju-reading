@@ -13,7 +13,7 @@ export default function StoryStrip() {
           <div key={k} className="st-group">
             <h3>{KIND_LABEL[k]}</h3>
             <ul className="st-cards">
-              {STORIES.filter((s) => s.kind === k).map((s) => (
+              {STORIES.filter((s) => s.kind === k).slice(0, 2).map((s) => (
                 <li key={s.slug}>
                   <a href={`/story/${s.slug}`} className={`st-card ${k}`}>
                     <b>{s.title}</b>
@@ -25,7 +25,7 @@ export default function StoryStrip() {
             </ul>
           </div>
         ))}
-        <p className="st-all"><a href="/story">이야기 전체 보기</a></p>
+        <p className="st-all"><a href="/story">이야기 전체 보기 ›</a></p>
       </div>
     </section>
   );
