@@ -1,5 +1,5 @@
 // 첫 화면(한국어)의 "함께 보는 감정서": 궁합·신년 운세·택일·주역 점·자미두수. 아직 준비 중인 것은 준비 중으로만 보여 준다.
-import { EXTRA_ORDER, orderHref, planImgStyle, PRODUCTS, QUICK_ORDER_IDS, won, withProductYears } from "@/lib/product";
+import { EXTRA_ORDER, orderHref, planImgStyle, PRODUCT_INCLUDES, PRODUCTS, QUICK_ORDER_IDS, won, withProductYears } from "@/lib/product";
 import { releaseMinutes, waitLabel } from "@/lib/release";
 
 const DETAIL: Record<(typeof EXTRA_ORDER)[number], { hanja: string; how: string }> = {
@@ -32,6 +32,11 @@ export default function ExtraProducts({ years, checkoutOpen, formHref = "#saju-f
               {p.available && <p className="lp-wait">⏳ 결제 후 약 {waitLabel(releaseMinutes(id))} 뒤 발송 · 미리보기는 바로</p>}
               <p className="lp-plan-sum">{withProductYears(p.summary, years)}</p>
               <p className="lp-plan-parts">{DETAIL[id].how}</p>
+              {PRODUCT_INCLUDES[id] && (
+                <ul className="lp-inc" aria-label="들어가는 내용">
+                  {PRODUCT_INCLUDES[id]!.map((t) => <li key={t}>{t}</li>)}
+                </ul>
+              )}
               {p.available ? (
                 checkoutOpen ? (
                   <a className="lp-cta-ghost" href={formHref.startsWith("/") || QUICK_ORDER_IDS.includes(id) ? orderHref(id) : formHref}>

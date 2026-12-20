@@ -160,6 +160,19 @@ export const PRODUCT_IMG: Record<ProductId, string> = {
 /** 카드에 배경 그림 주소를 넘기는 style(CSS 변수 --plan-img) */
 export const planImgStyle = (id: ProductId) => ({ "--plan-img": `url(${PRODUCT_IMG[id]})` }) as React.CSSProperties;
 
+/** 감정서에 실제로 들어가는 항목(실제 감정서 제목과 맞춘다). 주문 전에 무엇을 받는지 보여 주는 데 쓴다. */
+export const PRODUCT_INCLUDES: Partial<Record<ProductId, string[]>> = {
+  glance: ["한 해의 흐름", "연애·재물·일 한 줄", "열두 달 표", "분기별 전략", "좋은 달·살필 달"],
+  newyear: ["한 해의 바탕", "내 명식과 만나는 자리", "삼재 여부", "열두 달의 흐름", "달마다 할 일", "한 해의 개운"],
+  love: ["연애운 한눈에", "배우자성·배우자 자리", "도화", "앞으로 3년 인연의 때", "잘 맞는 상대"],
+  money: ["나의 돈 그릇", "들어오고 새는 길", "앞으로 3년", "대운의 재물 시기"],
+  career: ["일하는 방식", "잘 맞는 일의 결", "앞으로 3년", "대운의 일 시기"],
+  gunghap: ["두 사람의 명식", "두 사람의 인연", "관계의 근거", "함께 걷는 대운"],
+  taekil: ["기간 전체 일진표", "추천일 선정", "내 사주와의 합충", "택일 기준"],
+  iching: ["물음", "점사 원문", "본괘·변효·지괘 풀이"],
+  ziwei: ["열두 궁 명반", "궁마다 풀이", "10년 대한"],
+};
+
 export const DEFAULT_PRODUCT: ProductId = "full";
 export const sellableProducts = () => [...PRODUCT_ORDER, ...EXTRA_ORDER].map((id) => PRODUCTS[id]).filter((p) => p.available);
 /** 사주 감정서 줄만(앱·외국어 화면처럼 추가 상품을 아직 열지 않은 곳) */
