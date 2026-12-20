@@ -8,6 +8,8 @@ const TILES = [
   { href: "/tarot", cls: "t8", icon: "🃏", t: "오늘의 타로", d: "카드 한 장 뽑기" },
   { href: "/dream", cls: "t10", icon: "🌙", t: "꿈해몽", d: "자주 꾸는 꿈 풀이" },
   { href: "/zodiac", cls: "t9", icon: "✨", t: "내 별자리", d: "생일로 바로 찾기" },
+  { href: "/manseryeok", cls: "t3", icon: "📜", t: "무료 만세력", d: "내 사주 네 기둥" },
+  { href: "/son-eopneun-nal", cls: "t5", icon: "🏠", t: "손 없는 날", d: "이사·결혼 좋은 날" },
   { href: "/story", cls: "t7", icon: "📖", t: "사주 이야기", d: "만화로 쉽게 읽기" },
   { href: "/gift", cls: "t2", icon: "🎁", t: "선물하기", d: "부모님께 마음을" },
 ] as const;

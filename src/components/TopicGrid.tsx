@@ -25,6 +25,8 @@ const CARDS: Card[] = [
   { tabs: ["money", "free"], img: "career", title: "큰 결정 앞에서", sub: "왜 사주를 볼까 (만화)", href: "/story/why-big-decision", free: true },
   { tabs: ["family"], img: "family", title: "부모님께 선물", sub: "마음을 전하는 감정서", href: "/gift" },
   { tabs: ["family", "free"], img: "family", title: "가족 사주 이야기", sub: "가족이 함께 보는 이유", href: "/story/why-family", free: true },
+  { tabs: ["free", "pick"], img: "ziwei", title: "무료 만세력", sub: "생년월일시로 내 사주 보기", href: "/manseryeok", free: true },
+  { tabs: ["free", "family", "pick"], img: "taekil", title: "2027 손 없는 날", sub: "이사·결혼·개업 날짜 잡기", href: "/son-eopneun-nal", free: true },
   { tabs: ["free", "pick"], img: "tired", title: "요즘 왜 안 풀릴까", sub: "힘든 시기도 흐름이에요", href: "/story/why-tired", free: true },
   { tabs: ["free"], img: "ddi", title: "내 띠 이야기", sub: "열두 띠로 보는 성격", href: "/story/curious-ddi", free: true },
   { tabs: ["free"], img: "money", title: "삼재, 정말 있을까", sub: "궁금증 풀이", href: "/story/curious-samjae", free: true },
