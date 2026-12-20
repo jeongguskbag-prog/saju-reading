@@ -35,7 +35,7 @@ export default function ExtraProducts({ years, checkoutOpen, formHref = "#saju-f
               {p.available ? (
                 checkoutOpen ? (
                   <a className="lp-cta-ghost" href={formHref.startsWith("/") || QUICK_ORDER_IDS.includes(id) ? orderHref(id) : formHref}>
-                    내 사주 입력하고 신청하기
+                    신청하기
                   </a>
                 ) : (
                   <p className="lp-soon">정식 오픈 준비 중</p>

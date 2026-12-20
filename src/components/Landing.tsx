@@ -379,7 +379,7 @@ export function ReportsList({ site = "ko", checkoutOpen, formHref = "#saju-form"
                 {available &&
                   (checkoutOpen && sales ? (
                     <a className={featured ? "lp-cta" : "lp-cta-ghost"} href={formHref.startsWith("/") || QUICK_ORDER_IDS.includes(id) ? orderHref(id) : formHref}>
-                      {L.applyCta}
+                      {site === "ko" ? "신청하기" : L.applyCta}
                     </a>
                   ) : (
                     <p className="lp-soon">{L.payPending}</p>

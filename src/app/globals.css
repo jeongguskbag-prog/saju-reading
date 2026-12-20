@@ -2107,3 +2107,6 @@ input[type="text"], input[type="number"], input[type="email"], input[type="tel"]
 .qo-opt { grid-template-columns: auto 64px 1fr auto; }
 .qo-opt .qo-thumb { width: 64px; height: 64px; border-radius: 10px; background: center/cover no-repeat; box-shadow: 0 2px 8px rgba(20,12,30,.25); }
 .qo-opt .plan-sum { grid-column: 2 / 5; }
+
+/* 상품 카드 버튼: 작게, 글자는 한 줄 */
+.lp-products .lp-plan .lp-cta, .lp-products .lp-plan .lp-cta-ghost { justify-self: start; width: auto; white-space: nowrap; min-height: 46px; padding: 0 30px; font-size: 18px; }
