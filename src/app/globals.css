@@ -2085,8 +2085,10 @@ input[type="text"], input[type="number"], input[type="email"], input[type="tel"]
 .lp-plan-img { display: none; }
 .lp-products .lp-plan {
   background: linear-gradient(180deg, rgba(18,10,28,.50) 0%, rgba(18,10,28,.74) 40%, rgba(18,10,28,.9) 100%), var(--plan-img) center/cover no-repeat;
-  border: 1px solid rgba(255,255,255,.14); color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.65); overflow: hidden;
+  border: 1px solid rgba(255,255,255,.14); color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.65);
+  grid-template-columns: minmax(0, 1fr);
 }
+.lp-products .lp-plan > * { max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
 .lp-products .lp-plan.paid { border: 2px solid #ffd27a; }
 .lp-products .lp-plan.soon { opacity: .85; border-style: dashed; filter: grayscale(.35); }
 .lp-products .lp-plan h3, .lp-products .lp-plan .lp-plan-sum { color: #fff; }
@@ -2110,3 +2112,13 @@ input[type="text"], input[type="number"], input[type="email"], input[type="tel"]
 
 /* 상품 카드 버튼: 작게, 글자는 한 줄 */
 .lp-products .lp-plan .lp-cta, .lp-products .lp-plan .lp-cta-ghost { justify-self: start; width: auto; white-space: nowrap; min-height: 46px; padding: 0 30px; font-size: 18px; }
+
+/* 사이트 페이지 바탕: 하얀(한지색) 바탕 대신 은은한 그림. 사이트 머리글이 있는 화면에만, 인쇄·감정서 화면에는 넣지 않는다. */
+body:has(.site-bar)::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(rgba(236,233,225,.88), rgba(236,233,225,.82)), url(/topic/today.jpg) center/cover no-repeat;
+}
+@media (prefers-color-scheme: dark) {
+  body:has(.site-bar)::before { background: linear-gradient(rgba(34,33,31,.9), rgba(34,33,31,.84)), url(/topic/today.jpg) center/cover no-repeat; }
+}
+@media print { body:has(.site-bar)::before { display: none; } }
