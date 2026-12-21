@@ -22,8 +22,8 @@ export const metadata: Metadata = {
   verification: {
     ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
     // 네이버 서치어드바이저 소유확인 코드(공개되어도 되는 값). Vercel 값이 있으면 그것을 우선한다.
-    // 예전에 Vercel에 넣어 둔 값과 2026-12-21에 새로 받은 값을 함께 내보낸다(둘 다 확인되게).
-    other: { "naver-site-verification": [...new Set([process.env.NAVER_SITE_VERIFICATION, "0b921d87ad6f7463743c509c2ec71678d0a8d663"].filter((v): v is string => !!v))] },
+    // 예전에 Vercel에 넣어 둔 값과 2026-12-21에 받은 값(chungirok.com용, www.chungirok.com용)을 함께 내보낸다(둘 다 확인되게).
+    other: { "naver-site-verification": [...new Set([process.env.NAVER_SITE_VERIFICATION, "0b921d87ad6f7463743c509c2ec71678d0a8d663", "ad1e65ad4baa42bf3d9a4beef19376624cc2a878"].filter((v): v is string => !!v))] },
   },
 };
 
