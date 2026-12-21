@@ -21,7 +21,8 @@ export const metadata: Metadata = {
   // 네이버 서치어드바이저·구글 서치콘솔 소유 확인(Vercel 설정값으로 넣는다)
   verification: {
     ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
-    ...(process.env.NAVER_SITE_VERIFICATION ? { other: { "naver-site-verification": process.env.NAVER_SITE_VERIFICATION } } : {}),
+    // 네이버 서치어드바이저 소유확인 코드(공개되어도 되는 값). Vercel 값이 있으면 그것을 우선한다.
+    other: { "naver-site-verification": process.env.NAVER_SITE_VERIFICATION || "0b921d87ad6f7463743c509c2ec71678d0a8d663" },
   },
 };
 
