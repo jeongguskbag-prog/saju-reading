@@ -2189,3 +2189,15 @@ body:has(.site-bar)::before, body:has(.lp)::before {
 /* 명식 카드: 일간으로 보는 나의 성향 한 줄 */
 .dm-line{margin:12px 0 4px;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--surface-2) 85%,transparent);border:1px solid var(--line,#e3dccb);font-size:18px;line-height:1.6}
 .dm-line b{display:block;margin-bottom:4px;font-size:19px}
+
+/* 상품 고르기: 궁금증 한 줄 + 생일 입력 후 미리 보기 카드 (2026-12-23) */
+.qo-opt .qo-ask { grid-column: 2 / 5; font-size: 16px; line-height: 1.5; font-weight: 600; color: var(--text-2); word-break: keep-all; }
+.qo-opt.on .qo-ask { color: #b3202a; }
+.qo-tease { border: 1px solid rgba(179, 32, 42, 0.35); border-radius: 12px; padding: 16px 16px 14px; background: linear-gradient(180deg, rgba(179, 32, 42, 0.07), rgba(179, 32, 42, 0.02)); }
+.qo-tease-top { display: flex; gap: 14px; align-items: center; }
+.qo-tease-stem { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 10px; background: #b3202a; color: #fff; font-family: var(--display); font-size: 38px; line-height: 1; }
+.qo-tease-k { margin: 0 0 4px; font-size: 14px; color: #b3202a; font-weight: 700; }
+.qo-tease-h { margin: 0; font-size: 19px; line-height: 1.45; word-break: keep-all; }
+.qo-tease-line { margin: 12px 0 0; font-size: 17px; line-height: 1.7; word-break: keep-all; }
+.qo-tease-lock { margin: 12px 0 0; padding-top: 12px; border-top: 1px dashed rgba(179, 32, 42, 0.4); font-size: 17px; line-height: 1.65; word-break: keep-all; }
+.qo-tease-lock span { display: block; margin: 4px 0; font-weight: 700; color: #b3202a; }

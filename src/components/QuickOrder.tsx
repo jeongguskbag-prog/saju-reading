@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import type { BirthInput } from "@/lib/saju/calc";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { calculateSaju, type BirthInput } from "@/lib/saju/calc";
+import { DAY_MASTER_LINE } from "@/lib/saju/day-master";
 import { isMobile as isMobilePhone } from "@/lib/phone";
 import { trackClient, trafficSource } from "@/lib/track-client";
 import { requestTossPayment } from "@/lib/toss-pay";
@@ -17,20 +18,30 @@ import { useT } from "./LocaleProvider";
 import type { CheckoutInfo } from "./PurchaseBox";
 
 /** 이 화면에서 바로 살 수 있는 상품(추가 입력이 필요 없는 것만). 첫째가 처음 골라 둔 상품이다. */
-const QUICK: { id: ProductId; label: string; hint: string; more?: boolean }[] = [
-  { id: "glance", label: "한 장 운세", hint: "내년 한 해 흐름·연애·재물·일, 좋은 달과 조심할 달" },
-  { id: "newyear", label: "신년 운세록", hint: "열두 달 달별 풀이까지 자세히" },
-  { id: "money", label: "재물운", hint: "돈이 들어오고 새는 길, 앞으로 3년" },
-  { id: "love", label: "연애운", hint: "연애·인연의 흐름과 때" },
-  { id: "career", label: "직업운", hint: "일·직업의 방향과 좋은 때" },
-  { id: "core", label: "핵심 명식록", hint: "내 사주의 뼈대와 타고난 성향", more: true },
-  { id: "full", label: "종합 감정서", hint: "평생 흐름과 대운까지 자세히", more: true },
-  { id: "gunghap", label: "궁합", hint: "두 사람의 기운이 맞는 점·조심할 점", more: true },
-  { id: "taekil", label: "택일", hint: "이사·결혼·개업 등 좋은 날 고르기", more: true },
-  { id: "iching", label: "주역 점", hint: "궁금한 일 하나를 물어보는 점", more: true },
-  { id: "ziwei", label: "자미두수", hint: "자미두수 명반 풀이(태어난 시각 필요)", more: true },
-  { id: "naming", label: "작명·개명", hint: "사주에 맞는 이름 후보", more: true },
+const QUICK: { id: ProductId; label: string; ask: string; hint: string; more?: boolean }[] = [
+  { id: "glance", label: "한 장 운세", ask: "내년, 내 한 해는 어떻게 흘러갈까?", hint: "내년 한 해 흐름·연애·재물·일, 좋은 달과 조심할 달" },
+  { id: "newyear", label: "신년 운세록", ask: "어느 달이 좋고, 어느 달을 조심해야 할까?", hint: "열두 달 달별 풀이까지 자세히" },
+  { id: "money", label: "재물운", ask: "내 돈은 어디로 들어오고, 어디로 새고 있을까?", hint: "돈이 들어오고 새는 길, 앞으로 3년" },
+  { id: "love", label: "연애운", ask: "내 인연은 언제, 어떤 사람일까?", hint: "연애·인연의 흐름과 때" },
+  { id: "career", label: "직업운", ask: "나에게 맞는 일의 결, 움직일 때는 언제일까?", hint: "일·직업의 방향과 좋은 때" },
+  { id: "core", label: "핵심 명식록", ask: "나는 어떤 기운을 타고난 사람일까?", hint: "내 사주의 뼈대와 타고난 성향", more: true },
+  { id: "full", label: "종합 감정서", ask: "내 평생의 큰 흐름, 언제가 전환점일까?", hint: "평생 흐름과 대운까지 자세히", more: true },
+  { id: "gunghap", label: "궁합", ask: "우리 두 사람, 어디가 맞고 어디가 부딪힐까?", hint: "두 사람의 기운이 맞는 점·조심할 점", more: true },
+  { id: "taekil", label: "택일", ask: "이사·결혼·개업, 어느 날이 좋을까?", hint: "이사·결혼·개업 등 좋은 날 고르기", more: true },
+  { id: "iching", label: "주역 점", ask: "마음에 걸린 그 일, 어떤 흐름일까?", hint: "궁금한 일 하나를 물어보는 점", more: true },
+  { id: "ziwei", label: "자미두수", ask: "별로 보는 내 명반에는 무엇이 있을까?", hint: "자미두수 명반 풀이(태어난 시각 필요)", more: true },
+  { id: "naming", label: "작명·개명", ask: "내 사주에 맞는 이름은 무엇일까?", hint: "사주에 맞는 이름 후보", more: true },
 ];
+
+/** 생일을 넣으면 보여 주는 '미리 보기' 카드 아래쪽의 잠긴 궁금증(상품별). 내용은 결제 후 감정서에서 풀린다. */
+const LOCKED_ASK: Partial<Record<ProductId, string>> = {
+  glance: "내게 좋은 달과 조심할 달은 언제일까요?",
+  newyear: "열두 달 중 어느 달이 내게 좋고, 어느 달을 살펴야 할까요?",
+  money: "내 돈이 들어오는 때와 새는 길은 어디일까요?",
+  love: "인연이 닿는 때는 언제일까요?",
+  career: "내게 맞는 일의 결과, 움직이기 좋은 때는 언제일까요?",
+  core: "이 글자가 내 사주 안에서 어떤 자리에 앉아 있을까요?",
+};
 
 const HOURS = Array.from({ length: 24 }, (_, h) => h);
 const MINUTES = Array.from({ length: 12 }, (_, i) => i * 5);
@@ -107,6 +118,29 @@ export default function QuickOrder({ checkout, defaultProduct = "glance" }: { ch
   }, [agree]);
 
   const product = PRODUCTS[productId];
+  // 생년월일을 넣으면 바로, 태어난 날의 글자(일간) 한 줄을 미리 보여 준다. 나머지 풀이는 결제 후 감정서에 담긴다.
+  const teaser = useMemo(() => {
+    if (!/^\d{4}$/.test(year) || Number(year) < 1900 || !month || !day) return null;
+    try {
+      const noHour = timeUnknown || hour === "";
+      const chart = calculateSaju({
+        name: "",
+        gender: (gender || "female") as BirthInput["gender"],
+        calendar,
+        isLeapMonth: calendar === "lunar" ? isLeap : undefined,
+        year: Number(year),
+        month: Number(month),
+        day: Number(day),
+        hour: noHour ? null : Number(hour),
+        minute: noHour ? null : Number(minute || 0),
+        options: { solarTimeCorrection: true, dayBoundary: "at23" },
+      });
+      const dm = DAY_MASTER_LINE[chart.dayMaster.stem];
+      return dm ? { stem: chart.dayMaster.stem, ko: chart.dayMaster.ko, ...dm } : null;
+    } catch {
+      return null; // 없는 날짜 등은 조용히 넘어간다(주문 때 다시 확인한다)
+    }
+  }, [year, month, day, calendar, isLeap, gender, hour, minute, timeUnknown]);
   // 링크로 받은 쿠폰은 상품을 고르면 자동으로 확인해 적용한다(안 맞는 상품이면 조용히 무시).
   useEffect(() => {
     if (!couponCode) return;
@@ -229,6 +263,7 @@ export default function QuickOrder({ checkout, defaultProduct = "glance" }: { ch
         <span className="qo-thumb" style={{ backgroundImage: `url(${PRODUCT_IMG[it.id]})` }} aria-hidden />
         <span className="plan-name">{it.label}</span>
         <span className="plan-price">{won(p.price)}</span>
+        <span className="qo-ask">{it.ask}</span>
         {productId === it.id && <span className="plan-sum">{it.hint}</span>}
       </label>
     );
@@ -239,7 +274,7 @@ export default function QuickOrder({ checkout, defaultProduct = "glance" }: { ch
   return (
     <form className="qo card form-grid" onSubmit={onBuy} noValidate>
       <fieldset className="plan-pick qo-pick">
-        <legend className="qo-step"><b>1</b> 운세를 고르세요</legend>
+        <legend className="qo-step"><b>1</b> 무엇이 가장 궁금하세요?</legend>
         {items.filter((it) => !it.more || productId === it.id).map((it) => renderOpt(it))}
         {items.some((it) => it.more && productId !== it.id) && (
           <details className="qo-more">
@@ -319,6 +354,24 @@ export default function QuickOrder({ checkout, defaultProduct = "glance" }: { ch
       {productId === "gunghap" && <GunghapFields value={gunghap} onChange={setGunghap} />}
       {productId === "iching" && <IchingFields value={iching} onChange={setIching} />}
       {productId === "taekil" && <TaekilFields value={taekil} onChange={setTaekil} />}
+
+      {teaser && (
+        <aside className="qo-tease" aria-live="polite">
+          <div className="qo-tease-top">
+            <span className="qo-tease-stem" aria-hidden>{teaser.stem}</span>
+            <div>
+              <p className="qo-tease-k">입력하신 생일로 먼저 살짝 봤어요</p>
+              <p className="qo-tease-h">태어난 날의 글자는 <b>{teaser.ko}({teaser.stem})</b> · {teaser.image}</p>
+            </div>
+          </div>
+          <p className="qo-tease-line">{teaser.line}</p>
+          <p className="qo-tease-lock">
+            🔒 이 기운이 <b>2027 정미년</b>을 만나면 어떻게 달라질까요?
+            <span>{LOCKED_ASK[productId] ?? "내 기운이 앞으로 어떻게 흘러가는지"}</span>
+            결제하시면 감정서에서 풀어 드립니다.
+          </p>
+        </aside>
+      )}
 
       <div className="qo-step"><b>3</b> 받으실 곳</div>
 
