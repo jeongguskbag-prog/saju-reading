@@ -1,4 +1,4 @@
-import { BUSINESS, orPending } from "@/lib/product";
+import { BUSINESS, kakaoChatUrl, orPending } from "@/lib/product";
 import { siteCopy, SITE_ORDER, SITES, type SiteLocale } from "@/lib/site-copy";
 import BrandSeal from "./BrandSeal";
 
@@ -39,6 +39,11 @@ export default function SiteFooter({ site = "ko" }: { site?: SiteLocale }) {
           <div><dt>{f.biz.address}</dt><dd>{pending(b.address)}</dd></div>
           <div><dt>{f.biz.contact}</dt><dd>{[b.phone, b.email].filter(Boolean).join(" / ") || f.pending}</dd></div>
         </dl>
+        {site === "ko" && (
+          <p className="site-footer-note">
+            문의는 전화 대신 <a href={kakaoChatUrl() ?? "/help"} target="_blank" rel="noopener noreferrer"><b>카카오톡 1:1 상담</b></a>으로 남겨 주세요. 확인하는 대로 답변드립니다.
+          </p>
+        )}
         <p className="site-footer-note">{f.note(t.brand.name)}</p>
         <nav className="site-footer-langs" aria-label={f.languages}>
           {SITE_ORDER.map((l) => (

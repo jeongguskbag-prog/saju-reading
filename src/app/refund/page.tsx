@@ -5,7 +5,6 @@ import { BRAND, BUSINESS, sellableProducts, won } from "@/lib/product";
 export const metadata: Metadata = { title: `환불 규정 — ${BRAND.name}` };
 
 export default function Refund() {
-  const contact = [BUSINESS.phone, BUSINESS.email].filter(Boolean).join(" / ") || "등록 예정";
   return (
     <PolicyPage title="환불 규정">
       <p className="refund-key">
@@ -72,7 +71,7 @@ export default function Refund() {
 
       <h2>환불 요청 방법</h2>
       <ol>
-        <li>고객센터({contact})로 주문번호(감정서 화면·완성 메일·결제 알림 메일에 있음)와 결제 이메일을 보내 주세요.</li>
+        <li>카카오톡 1:1 상담(전화보다 카톡을 권해 드립니다) 또는 이메일({BUSINESS.email})로 주문번호(감정서 화면·완성 메일·결제 알림 메일에 있음)와 결제 이메일을 보내 주세요.</li>
         <li>확인 후 영업일 3일 이내에 결제를 취소합니다.</li>
         <li>카드 결제 취소는 카드사에 따라 반영까지 영업일 기준 3~7일이 걸릴 수 있습니다.</li>
       </ol>

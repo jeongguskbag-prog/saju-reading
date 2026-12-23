@@ -1,4 +1,4 @@
-import { BUSINESS, SUPPORT, orPending } from "@/lib/product";
+import { BUSINESS, SUPPORT, orPending, kakaoChatUrl } from "@/lib/product";
 import SamplePreview from "./SamplePreview";
 import ReviewsSection from "./ReviewsSection";
 import type { Review } from "@/lib/reviews";
@@ -48,7 +48,8 @@ export default function QuickTrust({ reviews }: { reviews: Review[] }) {
           {orPending(BUSINESS.address)}<br />
           고객센터 {orPending(BUSINESS.phone)} · {BUSINESS.email}
         </p>
-        <p><a className="btn-secondary link-btn" href={SUPPORT.kakaoChannelUrl} target="_blank" rel="noopener">카카오톡으로 물어보기</a></p>
+        <p>문의는 전화 대신 <b>카카오톡 1:1 상담</b>으로 남겨 주세요. 확인하는 대로 답변드립니다.</p>
+        <p><a className="btn-secondary link-btn" href={kakaoChatUrl() ?? SUPPORT.kakaoChannelUrl} target="_blank" rel="noopener noreferrer">카카오톡 1:1 상담하기</a></p>
         <p className="muted">결제는 토스페이먼츠로 안전하게 처리됩니다. 명리학 원리로 풀어 본 참고용 이야기이며, 건강·투자·법률 판단을 대신하지 않습니다.</p>
       </section>
     </div>
