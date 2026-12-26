@@ -18,6 +18,8 @@ export default function AdminCoupons({ rows, products }: { rows: AdminCouponRow[
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [kind, setKind] = useState<"percent" | "amountOff">("percent");
+  const [extending, setExtending] = useState<string | null>(null);
+  const [extDate, setExtDate] = useState("");
 
   async function post(body: Record<string, unknown>) {
     setBusy(true);
@@ -137,17 +139,39 @@ export default function AdminCoupons({ rows, products }: { rows: AdminCouponRow[
                       {r.disabled ? "꺼짐 · 켜기" : "사용 중 · 끄기"}
                     </button>
                     <br />
-                    <button
-                      type="button"
-                      className="btn-link"
-                      disabled={busy}
-                      onClick={async () => {
-                        const d = window.prompt(`${r.code} 쿠폰을 며칠까지로 늘릴까요? (예: 2027-01-31)`, "");
-                        if (d && (await post({ code: r.code, extend: true, expiresAt: d.trim() }))) location.reload();
-                      }}
-                    >
-                      기한 연장
-                    </button>
+                    {extending === r.code ? (
+                      <span style={{ display: "inline-flex", flexDirection: "column", gap: 6, marginTop: 6 }}>
+                        <input type="date" value={extDate} onChange={(e) => setExtDate(e.target.value)} aria-label="연장할 날짜" />
+                        <span style={{ display: "flex", gap: 10 }}>
+                          <button
+                            type="button"
+                            className="btn-link"
+                            disabled={busy || !extDate}
+                            onClick={async () => {
+                              if (await post({ code: r.code, extend: true, expiresAt: extDate })) location.reload();
+                            }}
+                          >
+                            이날까지로 저장
+                          </button>
+                          <button type="button" className="btn-link" onClick={() => setExtending(null)}>
+                            취소
+                          </button>
+                        </span>
+                      </span>
+                    ) : (
+                      <button
+                        type="button"
+                        className="btn-link"
+                        disabled={busy}
+                        onClick={() => {
+                          setExtending(r.code);
+                          setExtDate("");
+                          setMsg(null);
+                        }}
+                      >
+                        기한 연장
+                      </button>
+                    )}
                   </td>
                 </tr>
               ))}
