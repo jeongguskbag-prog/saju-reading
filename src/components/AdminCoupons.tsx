@@ -136,6 +136,18 @@ export default function AdminCoupons({ rows, products }: { rows: AdminCouponRow[
                     >
                       {r.disabled ? "꺼짐 · 켜기" : "사용 중 · 끄기"}
                     </button>
+                    <br />
+                    <button
+                      type="button"
+                      className="btn-link"
+                      disabled={busy}
+                      onClick={async () => {
+                        const d = window.prompt(`${r.code} 쿠폰을 며칠까지로 늘릴까요? (예: 2027-01-31)`, "");
+                        if (d && (await post({ code: r.code, extend: true, expiresAt: d.trim() }))) location.reload();
+                      }}
+                    >
+                      기한 연장
+                    </button>
                   </td>
                 </tr>
               ))}

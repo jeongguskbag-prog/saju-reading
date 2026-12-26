@@ -146,6 +146,20 @@ export async function createCoupon(input: {
   return coupon;
 }
 
+/** 관리자: 쿠폰 기한 바꾸기(연장). "2027-01-31"처럼 그날 밤 23:59:59(한국 시간)까지. 이미 지난 쿠폰도 다시 살아난다(꺼 둔 상태는 그대로). */
+export async function extendCoupon(codeInput: unknown, date: unknown, now = new Date()): Promise<Coupon> {
+  const code = normalizeCode(codeInput);
+  const c = code ? await getCoupon(code) : null;
+  if (!c) throw new CouponError("쿠폰을 찾지 못했습니다.");
+  const m = String(date ?? "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) throw new CouponError("기한은 2026-12-31처럼 적어 주세요.");
+  const end = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 23, 59, 59) - 9 * 3_600_000);
+  if (end.getTime() < now.getTime()) throw new CouponError("기한이 이미 지났습니다.");
+  const next: Coupon = { ...c, expiresAt: end.toISOString() };
+  await requireStore().set(key(c.code), next);
+  return next;
+}
+
 /** 관리자: 쿠폰 끄기·켜기 */
 export async function setCouponDisabled(code: string, disabled: boolean): Promise<void> {
   const c = await getCoupon(code);

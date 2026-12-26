@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { couponUses, createCoupon, discountFor, MIN_PAY, previewCoupon, setCouponDisabled } from "@/lib/coupon";
+import { couponUses, createCoupon, extendCoupon, discountFor, MIN_PAY, previewCoupon, setCouponDisabled } from "@/lib/coupon";
 import { confirmOrder, createOrder } from "@/lib/orders";
 import { createMemoryStore, setStoreForTest } from "@/lib/store";
 import type { BirthInput } from "@/lib/saju/calc";
@@ -51,6 +51,17 @@ describe("할인 쿠폰", () => {
     await setCouponDisabled("XMAS", true);
     await expect(previewCoupon("XMAS", "full", 49000, NOW)).rejects.toThrow("사용할 수 없는");
     await expect(previewCoupon("NONE", "full", 49000, NOW)).rejects.toThrow("사용할 수 없는");
+  });
+
+  it("기한이 지난 쿠폰도 연장하면 다시 쓸 수 있고, 지난 날짜·없는 코드는 막는다", async () => {
+    await createCoupon({ code: "OPENX", percent: 50, expiresAt: "2026-12-12" }, NOW);
+    const later = new Date("2026-12-27T00:00:00Z");
+    await expect(previewCoupon("OPENX", "full", 19900, later)).rejects.toThrow("기한");
+    await expect(extendCoupon("OPENX", "2026-12-01", later)).rejects.toThrow("지났습니다");
+    await expect(extendCoupon("NOPE", "2027-01-31", later)).rejects.toThrow("찾지");
+    await extendCoupon("OPENX", "2027-01-31", later);
+    expect((await previewCoupon("OPENX", "full", 19900, later)).discount).toBeGreaterThan(0);
+    await expect(previewCoupon("OPENX", "full", 19900, new Date("2027-02-01T00:00:00Z"))).rejects.toThrow("기한");
   });
 
   it("주문 금액에 할인이 들어가고, 결제 승인 때 사용 횟수를 세며 한도를 넘으면 결제하지 않는다", async () => {
