@@ -14,6 +14,8 @@ import { AdminTestOrderBulk, AdminTestOrderButton } from "@/components/AdminTest
 import { FUNNEL_LABEL, FUNNEL_STEPS, QO_LABEL, QO_STEPS, funnelBySource, funnelDays, qoDays, qoRecentErrors } from "@/lib/funnel";
 import AdminCsvButton from "@/components/AdminCsvButton";
 import AdminCoupons from "@/components/AdminCoupons";
+import AdminInquiries from "@/components/AdminInquiries";
+import { listInquiriesForAdmin } from "@/lib/inquiry";
 import AdminRewrite from "@/components/AdminRewrite";
 import { renderSignature } from "@/lib/orders";
 import { usageDays } from "@/lib/ai-usage";
@@ -61,6 +63,7 @@ export default async function AdminPage() {
   const rows = orders.map((o) => orderRow(o, origin));
   const total = orders.filter((o) => o.status === "paid").reduce((s, o) => s + o.amount, 0);
   const reviews = await listReviews({ limit: 100, includeHidden: true });
+  const inquiries = await listInquiriesForAdmin(100);
   const settings = deliverySettings();
   const deliveries = await orderDeliveries(orders.slice(0, 20)).catch(() => []);
   const sigFail = await lastSignatureFail().catch(() => null);
@@ -233,6 +236,7 @@ export default async function AdminPage() {
         </p>
         <AdminMonthlySend />
       </section>
+      <AdminInquiries rows={inquiries} />
       <AdminCoupons rows={coupons} products={sellableProducts().map((p) => ({ id: p.id, name: p.name }))} />
       {clientErrors.length > 0 && (
         <section className="card admin-orders">
