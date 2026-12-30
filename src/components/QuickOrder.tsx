@@ -284,6 +284,16 @@ export default function QuickOrder({ checkout, defaultProduct = "glance" }: { ch
         )}
       </fieldset>
 
+      {couponCode && (
+        <p className={`qo-coupon${activeCoupon ? "" : " qo-coupon-off"}`} role="status">
+          {activeCoupon ? (
+            <>🎟 {activeCoupon.label} 적용됨: {won(product.price)} → <b>{won(activeCoupon.amount)}</b></>
+          ) : (
+            <>🎟 쿠폰 {couponCode.toUpperCase()}은(는) 이 상품에는 적용되지 않아요. 신년 운세록·종합 감정서·핵심 명식록 등을 고르면 할인돼요.</>
+          )}
+        </p>
+      )}
+
       <div className="qo-step"><b>2</b> 태어난 때를 알려 주세요</div>
 
       {!isNaming && (
