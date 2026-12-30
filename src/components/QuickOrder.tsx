@@ -69,6 +69,8 @@ export default function QuickOrder({ checkout, defaultProduct = "glance" }: { ch
   const [error, setError] = useState<string | null>(null);
   const errRef = useRef<HTMLParagraphElement>(null);
   const [couponCode, setCouponCode] = useState("");
+  const [couponOpen, setCouponOpen] = useState(false);
+  const [couponInput, setCouponInput] = useState("");
   const [coupon, setCoupon] = useState<{ code: string; discount: number; amount: number; label: string; productId: ProductId } | null>(null);
   const [naming, setNaming] = useState<NamingForm>(emptyNamingForm);
   const [gunghap, setGunghap] = useState<GunghapForm>(() => emptyGunghapForm("female"));
@@ -292,12 +294,38 @@ export default function QuickOrder({ checkout, defaultProduct = "glance" }: { ch
         )}
       </fieldset>
 
+      {couponOpen ? (
+        <div className="qo-coupon-form">
+          <label htmlFor="qo-coupon-code">할인 쿠폰 코드</label>
+          <div className="coupon-row">
+            <input
+              id="qo-coupon-code"
+              type="text"
+              value={couponInput}
+              onChange={(e) => setCouponInput(e.target.value)}
+              placeholder="예: OPEN50"
+              autoCapitalize="characters"
+              autoComplete="off"
+              maxLength={24}
+            />
+            <button type="button" className="btn-secondary" disabled={!couponInput.trim()} onClick={() => setCouponCode(couponInput.trim().slice(0, 24))}>
+              적용
+            </button>
+          </div>
+        </div>
+      ) : (
+        !couponCode && (
+          <button type="button" className="coupon-open-btn qo-coupon-btn" onClick={() => setCouponOpen(true)}>
+            🎟 할인 쿠폰 입력하기
+          </button>
+        )
+      )}
       {couponCode && (
         <p className={`qo-coupon${activeCoupon ? "" : " qo-coupon-off"}`} role="status">
           {activeCoupon ? (
             <>🎟 {activeCoupon.label} 적용됨: {won(product.price)} → <b>{won(activeCoupon.amount)}</b></>
           ) : (
-            <>🎟 쿠폰 {couponCode.toUpperCase()}은(는) 이 상품에는 적용되지 않아요. 신년 운세록·종합 감정서·핵심 명식록 등을 고르면 할인돼요.</>
+            <>🎟 쿠폰 {couponCode.toUpperCase()}은(는) 지금 고른 상품에는 쓸 수 없거나 없는 코드예요. 신년 운세록·종합 감정서·핵심 명식록 등을 고르거나 코드를 다시 확인해 주세요.</>
           )}
         </p>
       )}

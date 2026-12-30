@@ -2202,3 +2202,7 @@ body:has(.site-bar)::before, body:has(.lp)::before {
 .qo-tease-line { margin: 12px 0 0; font-size: 17px; line-height: 1.7; word-break: keep-all; }
 .qo-tease-lock { margin: 12px 0 0; padding-top: 12px; border-top: 1px dashed rgba(179, 32, 42, 0.4); font-size: 17px; line-height: 1.65; word-break: keep-all; }
 .qo-tease-lock span { display: block; margin: 4px 0; font-weight: 700; color: #b3202a; }
+
+.qo-coupon-btn { margin: 0 0 14px; }
+.qo-coupon-form { margin: 0 0 14px; }
+.qo-coupon-form label { display: block; font-weight: 700; margin-bottom: 6px; }
