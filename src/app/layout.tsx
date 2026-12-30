@@ -1,3 +1,4 @@
+import CouponKeeper from "@/components/CouponKeeper";
 import type { Metadata, Viewport } from "next";
 import { BRAND, BUSINESS, SUPPORT } from "@/lib/product";
 import "./globals.css";
@@ -68,6 +69,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             }),
           }}
         />
+        <CouponKeeper />
         <div id="app-root">{children}</div>
         <Analytics />
       </body>
