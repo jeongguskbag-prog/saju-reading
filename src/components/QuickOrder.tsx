@@ -90,6 +90,14 @@ export default function QuickOrder({ checkout, defaultProduct = "glance" }: { ch
     if (c) setCouponCode(c.slice(0, 24));
     const q = new URLSearchParams(location.search).get("p");
     if (q && QUICK.some((i) => i.id === q && PRODUCTS[i.id]?.available)) setProductId(q as ProductId);
+    else if (c && !q) {
+      // 쿠폰 링크로 들어왔고 상품을 따로 정하지 않았다면, 쿠폰이 맞는 신년 운세록을 먼저 골라 둔다.
+      const code = c.slice(0, 24);
+      fetch("/api/coupon", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code, productId: "newyear" }) })
+        .then((r) => r.ok)
+        .then((ok) => { if (ok) setProductId("newyear"); })
+        .catch(() => { /* 무시 */ });
+    }
   }, []);
   useEffect(() => {
     if (error) {
