@@ -1,5 +1,6 @@
 "use client";
 
+import { storedRef } from "@/lib/ref-client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { calculateSaju, type BirthInput } from "@/lib/saju/calc";
 import { DAY_MASTER_LINE } from "@/lib/saju/day-master";
@@ -252,6 +253,7 @@ export default function QuickOrder({ checkout, defaultProduct = "glance" }: { ch
           ...(isExtraKind(productId) ? { extra: extraReq ?? {} } : {}),
           ...(activeCoupon ? { coupon: activeCoupon.code } : {}),
           ...(trafficSource() ? { src: trafficSource() } : {}),
+          ...(storedRef() ? { ref: storedRef() } : {}),
         }),
       });
       const order = await res.json().catch(() => ({}));

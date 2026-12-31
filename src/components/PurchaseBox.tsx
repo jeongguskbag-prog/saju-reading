@@ -1,5 +1,6 @@
 "use client";
 
+import { storedRef } from "@/lib/ref-client";
 import { DEFAULT_RELEASE_MINUTES, waitLabel } from "@/lib/release";
 import { useEffect, useRef, useState } from "react";
 import { topicFrom } from "@/lib/topic";
@@ -184,6 +185,7 @@ export default function PurchaseBox({
           ...(isExtra ? { extra: extraReq ?? {} } : {}),
           ...(activeCoupon ? { coupon: activeCoupon.code } : {}),
           ...(trafficSource() ? { src: trafficSource() } : {}),
+          ...(storedRef() ? { ref: storedRef() } : {}),
         }),
       });
       const order = await res.json().catch(() => ({}));

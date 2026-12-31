@@ -2206,3 +2206,7 @@ body:has(.site-bar)::before, body:has(.lp)::before {
 .qo-coupon-btn { margin: 0 0 14px; }
 .qo-coupon-form { margin: 0 0 14px; }
 .qo-coupon-form label { display: block; font-weight: 700; margin-bottom: 6px; }
+
+.invite-card .invite-actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+.invite-card .invite-actions button { flex: 1 1 140px; min-height: 52px; font-size: 18px; }
+.invite-card .invite-url { word-break: break-all; font-size: 15px; background: rgba(0, 0, 0, 0.05); border-radius: 10px; padding: 10px 12px; margin: 0 0 10px; }

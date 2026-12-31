@@ -13,6 +13,8 @@ import { questionsLeft } from "@/lib/consult";
 import { familyRows, revisitNotices } from "@/lib/revisit";
 import { newyearSeason } from "@/lib/season";
 import KakaoChannelAdd from "@/components/KakaoChannelAdd";
+import InviteCard from "@/components/InviteCard";
+import { REFERRAL_MAX_REWARDS, REFERRAL_REWARD_QUESTIONS, referralSummary, referralUrl } from "@/lib/referral";
 import MyMonth from "@/components/MyMonth";
 import MyMonthlyMail from "@/components/MyMonthlyMail";
 import MyDailyTarot from "@/components/MyDailyTarot";
@@ -124,6 +126,7 @@ export default async function MyPage({ searchParams }: { searchParams: Promise<{
   }
   const calPurpose = isPurpose(q.purpose) ? q.purpose : null;
   const orders = await memberOrders(member).catch(() => []);
+  const referral = await referralSummary(member.id).catch(() => null);
   const notices = revisitNotices(orders, newyearSeason());
   const family = member.profiles.length >= 2 ? familyRows(member.profiles) : [];
 
@@ -141,6 +144,17 @@ export default async function MyPage({ searchParams }: { searchParams: Promise<{
         )}
         <a className="btn-secondary" href="/help">❓ 고객센터 (자주 묻는 질문)</a>
       </section>
+
+      {referral && (
+        <InviteCard
+          url={referralUrl(referral.code)}
+          rewarded={referral.rewarded}
+          max={REFERRAL_MAX_REWARDS}
+          questions={referral.questions}
+          rewardPerFriend={REFERRAL_REWARD_QUESTIONS}
+          friendOff={3000}
+        />
+      )}
 
       {notices.map((n) => (
         <section key={n.key} className="card my-notice">

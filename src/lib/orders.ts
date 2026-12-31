@@ -71,6 +71,8 @@ export interface Order {
   giftOrderId?: string;
   /** 쓴 할인 쿠폰(amount는 할인 뒤 금액) */
   coupon?: CouponApplied;
+  /** 친구 초대 링크로 들어와 산 주문이면 초대 코드와 초대한 회원(결제가 끝나면 초대한 회원에게 보상) */
+  referral?: { code: string; memberId: string };
   /** 시험 주문 표시(관리자가 붙인다). 관리 화면 목록·건수·금액·CSV에서 빠진다. 감정서와 손님 화면에는 영향이 없다. */
   testOrder?: boolean;
 }
@@ -189,6 +191,7 @@ export async function createOrder(
   extraRequest?: unknown,
   memberId?: string,
   couponCode?: unknown,
+  referralCode?: unknown,
 ): Promise<Order> {
   const product = sellableProducts().find((p) => p.id === productId);
   if (!product) throw new OrderError("지금은 신청할 수 없는 상품입니다.");
@@ -242,6 +245,7 @@ export async function createOrder(
       throw error;
     }
   }
+  const referral = referralCode ? await (await import("./referral")).referralForOrder(referralCode, memberId).catch(() => undefined) : undefined;
   const ymd = now.toISOString().slice(0, 10).replace(/-/g, "");
   const order: Order = {
     id: `CGR-${ymd}-${randomBytes(8).toString("hex")}`,
@@ -259,6 +263,7 @@ export async function createOrder(
     status: "pending",
     createdAt: now.toISOString(),
     ...(memberId ? { memberId } : {}),
+    ...(referral ? { referral } : {}),
   };
   await requireStore().set(orderKey(order.id), order, PENDING_TTL);
   return order;
@@ -397,6 +402,11 @@ export async function confirmOrder(
     const { linkOrder } = await import("./member");
     await linkOrder(paid.memberId, paid.id).catch((error) => console.error("보관함에 넣지 못했습니다", error));
   }
+  // 친구 초대 링크로 산 주문이면 초대한 회원에게 AI 상담 질문권을 넣어 준다(실패해도 결제는 그대로 끝낸다).
+  if (paid.referral) {
+    const { rewardReferral } = await import("./referral");
+    await rewardReferral(paid, now).catch((error) => console.error("추천 보상을 넣지 못했습니다", error));
+  }
   return { order: paid, justPaid: true };
 }
 
@@ -448,6 +458,10 @@ export async function cancelOrder(orderId: string, reason: string, now = new Dat
   const cancelled: Order = { ...order, status: "cancelled", cancelledAt: now.toISOString(), cancelReason: reason.slice(0, 200) };
   if (order.coupon) await releaseCouponUse(order.coupon.code).catch(() => undefined);
   await requireStore().set(orderKey(order.id), cancelled);
+  if (order.referral) {
+    const { revokeReferral } = await import("./referral");
+    await revokeReferral(order.id).catch((error) => console.error("추천 보상을 거두지 못했습니다", error));
+  }
   return cancelled;
 }
 
