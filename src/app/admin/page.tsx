@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cookies, headers } from "next/headers";
 import AdminLogin from "@/components/AdminLogin";
 import SiteShell from "@/components/SiteShell";
+import PullToRefresh from "@/components/PullToRefresh";
 import { ADMIN_COOKIE, checkAdminSession, checkOwnerApp, isAdminEnabled, ORDER_COLUMNS, OWNER_APP_COOKIE, orderRow } from "@/lib/admin";
 import OwnerAppRegister from "@/components/OwnerAppRegister";
 import { listPaidOrders } from "@/lib/orders";
@@ -91,6 +92,7 @@ export default async function AdminPage() {
   }));
   return (
     <SiteShell admin="in">
+      <PullToRefresh />
       <section className="card admin-orders">
         <h2>방문·결제 흐름 (최근 14일)</h2>
         <p className="muted">
