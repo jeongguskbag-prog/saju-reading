@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
   return [
     page("/", 1, "weekly"),
+    page("/about", 0.9, "weekly"),
     page("/reports", 0.9, "weekly"),
     page("/fortune", 0.8, "weekly"),
     ...sellableProducts().map((p) => page(productPageHref(p.id), 0.9, "monthly")),

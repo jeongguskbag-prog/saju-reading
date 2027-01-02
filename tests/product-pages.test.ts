@@ -32,7 +32,7 @@ describe("상품 설명 페이지", () => {
       expect(urls.some((u) => u.endsWith(productPageHref(p.id)))).toBe(true);
       expect(txt).toContain(productPageHref(p.id));
     }
-    for (const k of ["/reports", "/fortune"]) expect(urls.some((u) => u.endsWith(k))).toBe(true);
+    for (const k of ["/about", "/reports", "/fortune"]) expect(urls.some((u) => u.endsWith(k))).toBe(true);
   });
   it("주소 목록에 넣은 페이지를 로봇 안내가 막지 않는다", () => {
     const rules = ([] as { disallow?: string | string[] }[]).concat(robots().rules as never);

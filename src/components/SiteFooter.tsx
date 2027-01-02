@@ -25,6 +25,7 @@ export default function SiteFooter({ site = "ko" }: { site?: SiteLocale }) {
           {site === "ko" && <a href="/help">고객센터</a>}
           {site === "ko" && (
             <>
+              <a href="/about">천기록 소개</a>
               <a href="/today">오늘의 일진</a>
               <a href="/guide">사주 기초 용어</a>
               <a href="/gift">사주 선물하기</a>
