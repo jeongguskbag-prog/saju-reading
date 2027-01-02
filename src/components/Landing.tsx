@@ -138,7 +138,7 @@ export default function Landing({ form, checkoutOpen = false, site = "ko", revie
             <div className="lp-cta-row">
               {site === "ko" && checkoutOpen ? (
                 <>
-                  <a className="lp-cta" href="/daangn">내년 운세 한 장 990원 · 바로 주문</a>
+                  <a className="lp-cta" href="/daangn">신년운세 한 장 990원 · 바로 주문</a>
                   <a className="lp-cta-ghost on-cover" href="#saju-form">{L.ctaGrade}</a>
                 </>
               ) : (

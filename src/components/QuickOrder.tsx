@@ -20,7 +20,7 @@ import type { CheckoutInfo } from "./PurchaseBox";
 
 /** 이 화면에서 바로 살 수 있는 상품(추가 입력이 필요 없는 것만). 첫째가 처음 골라 둔 상품이다. */
 const QUICK: { id: ProductId; label: string; ask: string; hint: string; more?: boolean }[] = [
-  { id: "glance", label: "한 장 운세", ask: "내년, 내 한 해는 어떻게 흘러갈까?", hint: "내년 한 해 흐름·연애·재물·일, 좋은 달과 조심할 달" },
+  { id: "glance", label: "한 장 운세", ask: "내 한 해는 어떻게 흘러갈까?", hint: "한 해 흐름·연애·재물·일, 좋은 달과 조심할 달" },
   { id: "newyear", label: "신년 운세록", ask: "어느 달이 좋고, 어느 달을 조심해야 할까?", hint: "열두 달 달별 풀이까지 자세히" },
   { id: "money", label: "재물운", ask: "내 돈은 어디로 들어오고, 어디로 새고 있을까?", hint: "돈이 들어오고 새는 길, 앞으로 3년" },
   { id: "love", label: "연애운", ask: "내 인연은 언제, 어떤 사람일까?", hint: "연애·인연의 흐름과 때" },
