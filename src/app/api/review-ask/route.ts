@@ -34,7 +34,7 @@ export async function POST(request: Request) {
 
   const name = o.input.name?.trim() || "의뢰인";
   const text = `[${BRAND.name}] ${name} 님, 감정서는 잘 읽어 보셨나요?
-괜찮으셨다면 솔직한 후기를 한 줄만 남겨 주세요. 아쉬운 점도 괜찮습니다.
+좋았던 점도 아쉬웠던 점도 솔직하게 한 줄만 남겨 주세요.
 ${origin}/r/${token}#review`;
   const sent = await solapiSend([{ to: o.phone, from: process.env.SMS_FROM!.replace(/\D/g, ""), text, subject: `[${BRAND.name}] 후기 부탁드립니다`, autoTypeDetect: true }]);
   if (!sent) await getStore()?.del(`review-ask:${o.id}`).catch(() => {});
