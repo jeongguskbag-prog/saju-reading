@@ -13,7 +13,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const s = getStory((await params).slug);
   if (!s) return {};
-  return { title: `${s.title} — ${BRAND.name}`, description: s.hook, alternates: { canonical: `/story/${s.slug}` } };
+  return { title: `${s.title} — ${BRAND.name}`, description: s.desc ?? s.hook, alternates: { canonical: `/story/${s.slug}` } };
 }
 
 export default async function StoryPage({ params }: { params: Promise<{ slug: string }> }) {

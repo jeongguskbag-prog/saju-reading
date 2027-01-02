@@ -8,6 +8,7 @@ import SeasonBanner from "./SeasonBanner";
 import TasteBanner from "./TasteBanner";
 import TrackVisit from "./TrackVisit";
 import { releaseMinutes, waitLabel } from "@/lib/release";
+import { productPageHref } from "@/lib/product-pages";
 import ConsultIntro from "./ConsultIntro";
 import { BRAND, kakaoFriendUrl, orderHref, PAGE_HINT, planImgStyle, PRODUCT_ORDER, PRODUCTS, QUICK_ORDER_IDS, withProductYears, won } from "@/lib/product";
 import { CHAPTER_KEYS, withYears } from "@/lib/report-shared";
@@ -376,6 +377,7 @@ export function ReportsList({ site = "ko", checkoutOpen, formHref = "#saju-form"
                 ) : (
                   <p className="lp-soon">{L.productSoon}</p>
                 )}
+                {site === "ko" && available && <a className="lp-more" href={productPageHref(id)}>{text.name} 자세히 보기 ›</a>}
                 {available &&
                   (checkoutOpen && sales ? (
                     <a className={featured ? "lp-cta" : "lp-cta-ghost"} href={formHref.startsWith("/") || QUICK_ORDER_IDS.includes(id) ? orderHref(id) : formHref}>

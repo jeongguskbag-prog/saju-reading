@@ -1,5 +1,7 @@
 import { CANONICAL_ORIGIN } from "@/lib/canonical";
-import { BUSINESS } from "@/lib/product";
+import { BUSINESS, PAGE_HINT, sellableProducts, won } from "@/lib/product";
+import { PRODUCT_PAGES, productPageHref } from "@/lib/product-pages";
+import { releaseMinutes, waitLabel } from "@/lib/release";
 
 /** AI 검색(챗봇·AI 요약)이 이 사이트를 정확히 소개할 수 있게 하는 안내 파일. */
 export const dynamic = "force-static";
@@ -17,7 +19,8 @@ export function GET() {
 - [명리 이야기](${o}/story), [이용 안내](${o}/guide)
 
 ## 유료 감정서(PDF·HTML)
-- [감정서 목록](${o}/reports): 100년 종합 사주, 2027 신년 운세록, 연애·재물·커리어, 궁합, 택일, 주역, 자미두수, 작명
+- [감정서 목록](${o}/reports)
+${sellableProducts().map((p) => `- [${p.name}](${o}${productPageHref(p.id)}): ${won(p.price)}${PAGE_HINT[p.id] ? `, ${PAGE_HINT[p.id]}` : ""}, 결제 후 약 ${waitLabel(releaseMinutes(p.id))} 뒤 PDF·HTML로 제공. ${PRODUCT_PAGES[p.id].desc}`).join("\n")}
 
 ## 운영자 정보
 - 상호 ${BUSINESS.companyName}, 대표 ${BUSINESS.ceo}, 사업자등록번호 ${BUSINESS.bizNumber}, 통신판매업 ${BUSINESS.mailOrderNumber}

@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { CANONICAL_ORIGIN } from "@/lib/canonical";
 import { STORIES } from "@/lib/stories";
+import { sellableProducts } from "@/lib/product";
+import { productPageHref } from "@/lib/product-pages";
 
 /** 검색 엔진에 알릴 공개 페이지 목록 */
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -13,6 +15,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
   return [
     page("/", 1, "weekly"),
+    page("/reports", 0.9, "weekly"),
+    page("/fortune", 0.8, "weekly"),
+    ...sellableProducts().map((p) => page(productPageHref(p.id), 0.9, "monthly")),
     page("/today", 0.8, "daily"),
     page("/guide", 0.7, "monthly"),
     page("/gift", 0.6, "monthly"),

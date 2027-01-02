@@ -2227,3 +2227,16 @@ body:has(.site-bar)::before, body:has(.lp)::before {
   pointer-events: none;
   white-space: nowrap;
 }
+
+/* 상품 설명 페이지(/reports/<상품>) */
+.lp-more { display: inline-block; margin: 4px 0 12px; padding: 6px 0; font-size: 18px; font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.pd-hero { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 30%; border-radius: 16px; margin: 0 0 12px; }
+.pd-spec { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 18px; line-height: 1.65; word-break: keep-all; }
+.pd-spec th, .pd-spec td { padding: 14px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.pd-spec th { width: 96px; color: var(--accent); font-weight: 700; white-space: nowrap; }
+.pd-list { margin: 0 0 24px; padding-left: 24px; font-size: 19px; line-height: 1.85; word-break: keep-all; }
+.pd-qa { padding: 16px 0; border-top: 1px solid var(--border); }
+.pd-qa h3 { font-size: 20px; line-height: 1.5; margin: 0 0 6px; word-break: keep-all; }
+.pd-qa p { font-size: 18px; line-height: 1.8; margin: 0; color: var(--text-2); word-break: keep-all; }
+.pd-page .sample-preview { margin: 24px 0; }
+.pd-page .st-kind a, .pd-spec a { color: var(--accent); }
