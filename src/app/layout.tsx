@@ -62,7 +62,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   url: siteUrl,
                   logo: `${siteUrl}/icon.png`,
                   contactPoint: { "@type": "ContactPoint", telephone: "+82-70-8027-2349", email: BUSINESS.email, contactType: "customer support", availableLanguage: "ko" },
-                  sameAs: [SUPPORT.kakaoChannelUrl],
+                  // 운영자가 직접 운영하는 공식 계정(이름이 비슷한 다른 사이트와 구분되게)
+                  sameAs: [SUPPORT.kakaoChannelUrl, "https://www.instagram.com/chungirok", "https://chungirok-fortune.blogspot.com"],
                 },
                 { "@type": "WebSite", "@id": `${siteUrl}/#site`, url: siteUrl, name: "천기록", alternateName: "천기록 chungirok.com", inLanguage: "ko-KR", publisher: { "@id": `${siteUrl}/#org` } },
               ],

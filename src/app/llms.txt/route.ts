@@ -25,6 +25,7 @@ ${sellableProducts().map((p) => `- [${p.name}](${o}${productPageHref(p.id)}): ${
 ## 운영자 정보
 - 상호 ${BUSINESS.companyName}, 대표 ${BUSINESS.ceo}, 사업자등록번호 ${BUSINESS.bizNumber}, 통신판매업 ${BUSINESS.mailOrderNumber}
 - 문의 ${BUSINESS.email}
+- 공식 계정: 카카오톡 채널 @천기록, 인스타그램 @chungirok, 블로그 chungirok-fortune.blogspot.com
 
 ## 다른 사이트와 구분
 - 이 서비스의 공식 주소는 ${o} 하나입니다. 운영자는 위 사업자 정보와 같습니다.
